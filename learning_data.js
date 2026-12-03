@@ -601,6 +601,26 @@ const learningData = {
             },
             examTip: "追蹤程式時建立變數表，每執行一行才更新一次數值，並記錄條件結果。"
         },
+        "tool-xlookup-lab": {
+            objectives: ["區分儲存格顯示格式與實際儲存值", "靈活運用 54 條 DSE 常用函數及 XLOOKUP 進階查找參數", "掌握相對、絕對與混合參照、模擬分析（分析藍本／目標搜尋）及樞紐分析表配置"],
+            concepts: [
+                { icon: "🔎", label: "XLOOKUP", detail: "分離 lookup_array 與 return_array，支援直向、橫向、反向查找、自訂找不到文字、近似匹配及萬用字元。" },
+                { icon: "📌", label: "儲存格參照", detail: "利用 $ 鎖定欄或列（如 $A2、B$1、$E$2:$F$10），避免複製公式時範圍錯位。" },
+                { icon: "🎯", label: "模擬分析", detail: "分析藍本管理員比較多組假設方案；目標搜尋由已知目標結果反推單一輸入變數。" },
+                { icon: "📊", label: "樞紐分析表", detail: "不改動原始數據表，動態以列、欄、值及篩選分組彙總，並與樞紐分析圖同步連動。" }
+            ],
+            misconceptions: [
+                { claim: "使用工具列「減少小數位」會改變公式後續計算的數值。", correction: "數值格式與增減小數位只改變顯示外觀，實際儲存值不變；真正四捨五入須使用 ROUND 函數。" },
+                { claim: "INT(-2.5) 與 ROUNDDOWN(-2.5, 0) 的結果相同。", correction: "INT 向負無窮取整得 -3，而 ROUNDDOWN 向零捨去得 -2。" }
+            ],
+            quickCheck: {
+                question: "在 XLOOKUP 中，若要啟用萬用字元（* 與 ?）並由尾至首反向搜尋，[match_mode] 與 [search_mode] 應分別設為？",
+                options: ["0 與 1", "2 與 -1", "-1 與 1", "1 與 -1"],
+                answerIndex: 1,
+                explanation: "match_mode = 2 啟用萬用字元匹配；search_mode = -1 表示由最後一項往回搜尋。"
+            },
+            examTip: "寫查找公式時先確認是否需要鎖定範圍（$），並留意 XLOOKUP 的第 4 參數 [if_not_found] 可直接避免 #N/A。"
+        },
         "tool-pki-lab": {
             objectives: ["分辨傳輸加密與數碼簽署的目的", "正確配對公開及私人密碼匙", "說明保密性、完整性及來源驗證的分別"],
             concepts: [

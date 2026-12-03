@@ -365,6 +365,15 @@ const courseData = [
                 tags: ["DSE", "題庫", "評分準則", "圖像題", "資料回應", "練習"]
             },
             {
+                id: "tool-xlookup-lab",
+                title: "試算表與 XLOOKUP 互動溫習實驗室",
+                file: "spreadsheet_xlookup_lab.html",
+                desc: "8 大互動模組：54 條函數即時沙盒、XLOOKUP 深度實驗、儲存格參照、模擬分析、樞紐分析表及 DSE 題庫",
+                type: "tool",
+                syllabusRef: "A(d) · 試算表 & XLOOKUP",
+                tags: ["試算表", "Excel", "XLOOKUP", "函數", "模擬分析", "樞紐分析表"]
+            },
+            {
                 id: "tool-sql-simulator",
                 title: "SQL 互動學習平台",
                 file: "db_simulator.html",
