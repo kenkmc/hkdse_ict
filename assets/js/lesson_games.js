@@ -763,10 +763,10 @@
                 if (btn.dataset.rightId === state.selectedLeft) {
                     state.matched.add(state.selectedLeft);
                     state.selectedLeft = null;
-                    state.feedback = state.matched.size === pairs.length ? "全部配對完成！已掌握本課核心術語。" : "配對正確！繼續下一組。";
+                    state.feedback = state.matched.size === pairs.length ? "全部配對完成！已掌握本課核心術語。" : "🎉 配對正確！做得好，繼續下一組！";
                     state.lastExplain = pair?.explanation || "";
                 } else {
-                    state.feedback = "這組配對未符合，請再細看情境關鍵字。";
+                    state.feedback = "💡 差少少！再望望左邊的提示字，試多次一定得～";
                     state.lastExplain = "";
                 }
                 render();
@@ -853,7 +853,7 @@
                 state.checked = true;
                 const ok = state.items.filter((it, i) => it.correctIdx === i).length;
                 state.feedback = ok === correctSteps.length
-                    ? "全部順序正確！正在逐步播放運作流程動畫。"
+                    ? "🎉 太棒了！順序完全正確，即刻為你播放流程動畫！"
                     : `目前有 ${ok} / ${correctSteps.length} 個步驟位置正確，請調整標紅項目後再試。`;
                 state.animIdx = 0;
                 render();
@@ -927,9 +927,9 @@
                 state.attempts[state.index] += 1;
                 if (choice === round.answerIndex) {
                     state.earned[state.index] = state.attempts[state.index] === 1 ? 2 : 1;
-                    state.feedback = `判斷正確！本關取得 ${state.earned[state.index]} 分。`;
+                    state.feedback = `🎉 答對了！你很聰明，本關取得 ${state.earned[state.index]} 分。`;
                 } else {
-                    state.feedback = "答案未完全準確，請再檢視題目關鍵字並重試。";
+                    state.feedback = "💡 差少少！試下再望望題目關鍵字，再揀一次～";
                 }
                 render();
             }));

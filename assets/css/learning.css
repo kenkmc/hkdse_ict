@@ -331,3 +331,50 @@ body.maximized .lesson-companion { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .lesson-concept, .lesson-layer-progress i, .lesson-media-lab figure img, .lesson-zero-start > summary::after { transition: none; }
 }
+
+/* === Easy Step-by-Step Self-Study Card & Animations (2026-12-03) === */
+.easy-selfstudy-card {
+    max-width: 1100px;
+    margin: 18px auto 12px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #f0fdfa 100%);
+    border: 2px solid #c7d2fe;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+    font-family: "Noto Sans TC", system-ui, sans-serif;
+    color: #172033;
+}
+.easy-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.easy-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #4338ca; color: #fff; font-size: 0.78rem; font-weight: 800; }
+.easy-head h3 { margin: 6px 0 0; font-size: 1.25rem; color: #312e81; font-weight: 800; }
+.easy-head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.easy-bubble { display: flex; align-items: center; gap: 12px; background: #ffffff; border: 2px solid #99f6e4; border-radius: 14px; padding: 12px 15px; margin-bottom: 12px; }
+.easy-mascot { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, #4338ca, #0f766e); display: grid; place-items: center; font-size: 1.35rem; flex-shrink: 0; }
+.easy-bubble p { margin: 0; font-size: 1rem; font-weight: 700; color: #134e4a; line-height: 1.55; }
+.easy-progress { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-bottom: 14px; }
+.easy-progress-fill { height: 100%; background: linear-gradient(90deg, #4338ca, #0f766e); transition: width 0.35s ease; }
+.easy-stage-box { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+.easy-anim-svg { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto 10px; }
+.easy-dash-move { animation: easyDash 0.9s linear infinite; }
+@keyframes easyDash { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+.easy-step-card { display: flex; align-items: center; gap: 14px; background: #f8fafc; border-radius: 12px; padding: 12px 16px; border-left: 5px solid #4338ca; }
+.easy-step-emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.easy-step-card h4 { margin: 0 0 4px; font-size: 1.05rem; color: #312e81; font-weight: 800; }
+.easy-step-card p { margin: 0; font-size: 0.96rem; color: #334155; line-height: 1.6; }
+.easy-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.easy-dots { display: flex; gap: 8px; }
+.easy-dot { width: 32px; height: 32px; border-radius: 999px; border: 2px solid #cbd5e1; background: #fff; color: #475569; font-weight: 800; cursor: pointer; }
+.easy-dot.is-active { background: #4338ca; border-color: #4338ca; color: #fff; }
+.easy-btn { padding: 8px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff; color: #172033; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; min-height: 40px; transition: all 0.15s ease; }
+.easy-btn:hover:not(:disabled) { border-color: #4338ca; background: #eef2ff; }
+.easy-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.easy-btn.is-primary { background: #4338ca; border-color: #4338ca; color: #fff; }
+.easy-btn.is-primary:hover { background: #312e81; }
+.easy-btn.is-teal { background: #0f766e; border-color: #0f766e; color: #fff; }
+.easy-btn.is-teal:hover { background: #115e59; }
+body.easy-focus-mode main,
+body.easy-focus-mode > header:not(.platform-home-header) { display: none !important; }
+@media (max-width: 640px) {
+    .easy-selfstudy-card { margin: 12px 10px; padding: 14px; }
+    .easy-step-card { flex-direction: column; text-align: center; border-left: 0; border-top: 4px solid #4338ca; }
+}
