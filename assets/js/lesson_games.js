@@ -33,7 +33,10 @@
         "sql-missions": game.missions?.length * 2,
         "cpu-cycle-race": game.rounds?.length * 2,
         "cyber-defense": game.waves?.length * 2,
-        "algorithm-arena": game.rounds?.length * 2
+        "algorithm-arena": game.rounds?.length * 2,
+        "concept-match": game.pairs?.length * 2,
+        "scenario-quest": game.rounds?.length * 2,
+        "sequence-lab": game.steps?.length * 2
     };
     const total = Number(totalByType[game.type]) || 0;
 
@@ -710,6 +713,240 @@
         render();
     };
 
+
+    const renderConceptMatch = () => {
+        const pairs = game.pairs || [];
+        const rightOrder = pairs.map((p, i) => ({ id: p.id, text: p.right, orig: i }));
+        // Deterministic non-trivial shuffle so pairs aren't trivially aligned
+        rightOrder.sort((a, b) => ((a.orig * 3 + 1) % pairs.length) - ((b.orig * 3 + 1) % pairs.length));
+        const state = { selectedLeft: null, matched: new Set(), attempts: 0, feedback: "先點選左側一項情境，再點選右側對應的官方概念配對。", lastExplain: "" };
+
+        const render = () => {
+            updateScore(state.matched.size * 2);
+            const allDone = state.matched.size === pairs.length;
+            stage.innerHTML = `
+                <div class="lg-match-board">
+                    <div class="lg-match-col">
+                        <p class="lg-col-title">① 情境或特徵</p>
+                        ${pairs.map(p => {
+                            const done = state.matched.has(p.id);
+                            const sel = state.selectedLeft === p.id;
+                            return `<button type="button" class="lg-match-btn${done ? " is-matched" : ""}${sel ? " is-selected" : ""}" data-left-id="${escapeHTML(p.id)}" ${done ? "disabled" : ""}>${escapeHTML(p.left)}</button>`;
+                        }).join("")}
+                    </div>
+                    <div class="lg-match-col">
+                        <p class="lg-col-title">② 官方課程概念</p>
+                        ${rightOrder.map(r => {
+                            const done = state.matched.has(r.id);
+                            return `<button type="button" class="lg-match-btn${done ? " is-matched" : ""}" data-right-id="${escapeHTML(r.id)}" ${done ? "disabled" : ""}>${escapeHTML(r.text)}</button>`;
+                        }).join("")}
+                    </div>
+                </div>
+                <div class="lg-feedback-box${allDone ? " is-complete" : ""}" aria-live="polite">
+                    <p><strong>${escapeHTML(state.feedback)}</strong></p>
+                    ${state.lastExplain ? `<p>${escapeHTML(state.lastExplain)}</p>` : ""}
+                </div>
+            `;
+            stage.querySelectorAll("[data-left-id]").forEach(btn => btn.addEventListener("click", () => {
+                state.selectedLeft = btn.dataset.leftId;
+                state.feedback = "已選取左側項目，請點擊右側對應概念。";
+                render();
+            }));
+            stage.querySelectorAll("[data-right-id]").forEach(btn => btn.addEventListener("click", () => {
+                if (!state.selectedLeft) {
+                    state.feedback = "請先點選左側一項情境。";
+                    render();
+                    return;
+                }
+                state.attempts += 1;
+                const pair = pairs.find(p => p.id === state.selectedLeft);
+                if (btn.dataset.rightId === state.selectedLeft) {
+                    state.matched.add(state.selectedLeft);
+                    state.selectedLeft = null;
+                    state.feedback = state.matched.size === pairs.length ? "全部配對完成！已掌握本課核心術語。" : "配對正確！繼續下一組。";
+                    state.lastExplain = pair?.explanation || "";
+                } else {
+                    state.feedback = "這組配對未符合，請再細看情境關鍵字。";
+                    state.lastExplain = "";
+                }
+                render();
+            }));
+        };
+        resetCurrentGame = () => {
+            state.selectedLeft = null;
+            state.matched.clear();
+            state.attempts = 0;
+            state.feedback = "先點選左側一項情境，再點選右側對應的官方概念配對。";
+            state.lastExplain = "";
+            render();
+        };
+        render();
+    };
+
+    const renderSequenceLab = () => {
+        const correctSteps = game.steps || [];
+        const makeInitial = () => {
+            const arr = correctSteps.map((s, idx) => ({ ...s, correctIdx: idx }));
+            // Deterministic reversed-adjacent order so user always has work to do
+            return arr.slice().reverse();
+        };
+        const state = { items: makeInitial(), checked: false, animIdx: -1, timer: null, feedback: "調整以下步驟至正確先後次序，再按「檢查並播放動畫」。" };
+
+        const stopAnim = () => {
+            if (state.timer) window.clearInterval(state.timer);
+            state.timer = null;
+        };
+
+        const render = () => {
+            const correctCount = state.items.filter((it, i) => it.correctIdx === i).length;
+            if (state.checked) updateScore(correctCount * 2);
+            stage.innerHTML = `
+                <div class="lg-seq-pipeline" aria-label="流程動畫預覽">
+                    ${state.items.map((it, i) => `
+                        <div class="lg-seq-node${state.animIdx === i ? " is-pulse" : ""}${state.checked && it.correctIdx === i ? " is-ok" : ""}">
+                            <span class="lg-seq-num">步驟 ${i + 1}</span>
+                            <strong>${escapeHTML(it.label)}</strong>
+                        </div>
+                        ${i < state.items.length - 1 ? '<span class="lg-seq-arrow" aria-hidden="true">➔</span>' : ""}
+                    `).join("")}
+                </div>
+                <ol class="lg-seq-list">
+                    ${state.items.map((it, i) => `
+                        <li class="lg-seq-item${state.animIdx === i ? " is-pulse" : ""}${state.checked ? (it.correctIdx === i ? " is-ok" : " is-wrong") : ""}">
+                            <div class="lg-seq-copy">
+                                <strong>${i + 1}. ${escapeHTML(it.label)}</strong>
+                                <p>${escapeHTML(it.detail)}</p>
+                            </div>
+                            <div class="lg-seq-controls">
+                                <button type="button" data-move-up="${i}" ${i === 0 ? "disabled" : ""} aria-label="上移">↑</button>
+                                <button type="button" data-move-down="${i}" ${i === state.items.length - 1 ? "disabled" : ""} aria-label="下移">↓</button>
+                            </div>
+                        </li>
+                    `).join("")}
+                </ol>
+                <div class="lg-seq-actions">
+                    <button type="button" class="lg-btn-primary" data-seq-check>▶ 檢查並播放流程動畫</button>
+                    <button type="button" data-seq-solve>顯示標準流程</button>
+                </div>
+                <div class="lg-feedback-box${state.checked && correctCount === correctSteps.length ? " is-complete" : ""}" aria-live="polite">
+                    <p><strong>${escapeHTML(state.feedback)}</strong></p>
+                </div>
+            `;
+            stage.querySelectorAll("[data-move-up]").forEach(b => b.addEventListener("click", () => {
+                stopAnim();
+                const i = Number(b.dataset.moveUp);
+                [state.items[i - 1], state.items[i]] = [state.items[i], state.items[i - 1]];
+                state.checked = false;
+                state.animIdx = -1;
+                render();
+            }));
+            stage.querySelectorAll("[data-move-down]").forEach(b => b.addEventListener("click", () => {
+                stopAnim();
+                const i = Number(b.dataset.moveDown);
+                [state.items[i], state.items[i + 1]] = [state.items[i + 1], state.items[i]];
+                state.checked = false;
+                state.animIdx = -1;
+                render();
+            }));
+            stage.querySelector("[data-seq-check]")?.addEventListener("click", () => {
+                stopAnim();
+                state.checked = true;
+                const ok = state.items.filter((it, i) => it.correctIdx === i).length;
+                state.feedback = ok === correctSteps.length
+                    ? "全部順序正確！正在逐步播放運作流程動畫。"
+                    : `目前有 ${ok} / ${correctSteps.length} 個步驟位置正確，請調整標紅項目後再試。`;
+                state.animIdx = 0;
+                render();
+                state.timer = window.setInterval(() => {
+                    if (state.animIdx < state.items.length - 1) {
+                        state.animIdx += 1;
+                        render();
+                    } else {
+                        stopAnim();
+                    }
+                }, 900);
+            });
+            stage.querySelector("[data-seq-solve]")?.addEventListener("click", () => {
+                stopAnim();
+                state.items = correctSteps.map((s, idx) => ({ ...s, correctIdx: idx }));
+                state.checked = true;
+                state.animIdx = 0;
+                state.feedback = "已排列為標準課程流程，可逐項細閱運作原理。";
+                render();
+            });
+        };
+        resetCurrentGame = () => {
+            stopAnim();
+            state.items = makeInitial();
+            state.checked = false;
+            state.animIdx = -1;
+            state.feedback = "調整以下步驟至正確先後次序，再按「檢查並播放動畫」。";
+            updateScore(0);
+            render();
+        };
+        render();
+    };
+
+    const renderScenarioQuest = () => {
+        const rounds = game.rounds || [];
+        const state = { index: 0, attempts: rounds.map(() => 0), earned: rounds.map(() => null), lastChoice: -1, feedback: "" };
+
+        const render = () => {
+            const round = rounds[state.index];
+            const score = state.earned.reduce((sum, v) => sum + (v || 0), 0);
+            updateScore(score);
+            const answered = state.earned[state.index] !== null;
+            const pct = Math.round(((state.index + (answered ? 1 : 0)) / Math.max(1, rounds.length)) * 100);
+            stage.innerHTML = `
+                <div class="lg-quest-bar"><div class="lg-quest-fill" style="width:${pct}%"></div></div>
+                <div class="lg-quest-meta">
+                    <span>關卡 ${state.index + 1} / ${rounds.length}</span>
+                    <strong>${escapeHTML(round.title)}</strong>
+                </div>
+                <p class="lg-quest-prompt">${escapeHTML(round.prompt)}</p>
+                <div class="lg-quest-options">
+                    ${round.options.map((opt, idx) => {
+                        const isPicked = state.lastChoice === idx;
+                        const isCorrect = answered && idx === round.answerIndex;
+                        const isWrong = isPicked && !answered && idx !== round.answerIndex;
+                        return `<button type="button" class="lg-quest-opt${isCorrect ? " is-ok" : ""}${isWrong ? " is-wrong" : ""}" data-quest-opt="${idx}">${String.fromCharCode(65 + idx)}. ${escapeHTML(opt)}</button>`;
+                    }).join("")}
+                </div>
+                <div class="lg-feedback-box${answered ? " is-complete" : ""}" aria-live="polite">
+                    ${state.feedback ? `<p><strong>${escapeHTML(state.feedback)}</strong></p>` : "<p>請選出最符合香港中學文憑試課程指引的答案。</p>"}
+                    ${answered ? `<p>${escapeHTML(round.explanation)}</p>` : ""}
+                </div>
+                <div class="lg-seq-actions">
+                    ${state.index > 0 ? '<button type="button" data-quest-prev>← 上一關</button>' : ""}
+                    ${state.index < rounds.length - 1 ? `<button type="button" class="lg-btn-primary" data-quest-next ${answered ? "" : "disabled"}>下一關 →</button>` : ""}
+                </div>
+            `;
+            stage.querySelectorAll("[data-quest-opt]").forEach(btn => btn.addEventListener("click", () => {
+                const choice = Number(btn.dataset.questOpt);
+                state.lastChoice = choice;
+                state.attempts[state.index] += 1;
+                if (choice === round.answerIndex) {
+                    state.earned[state.index] = state.attempts[state.index] === 1 ? 2 : 1;
+                    state.feedback = `判斷正確！本關取得 ${state.earned[state.index]} 分。`;
+                } else {
+                    state.feedback = "答案未完全準確，請再檢視題目關鍵字並重試。";
+                }
+                render();
+            }));
+            stage.querySelector("[data-quest-prev]")?.addEventListener("click", () => {
+                state.index -= 1; state.lastChoice = -1; state.feedback = ""; render();
+            });
+            stage.querySelector("[data-quest-next]")?.addEventListener("click", () => {
+                state.index += 1; state.lastChoice = -1; state.feedback = ""; render();
+            });
+        };
+        resetCurrentGame = () => {
+            state.index = 0; state.attempts.fill(0); state.earned.fill(null); state.lastChoice = -1; state.feedback = "";
+            updateScore(0); render();
+        };
+        render();
+    };
+
     const renderers = {
         "formula-detective": renderFormulaDetective,
         "network-builder": renderNetworkBuilder,
@@ -717,7 +954,10 @@
         "sql-missions": renderSQLMissions,
         "cpu-cycle-race": renderCPUCycleRace,
         "cyber-defense": renderCyberDefense,
-        "algorithm-arena": renderAlgorithmArena
+        "algorithm-arena": renderAlgorithmArena,
+        "concept-match": renderConceptMatch,
+        "sequence-lab": renderSequenceLab,
+        "scenario-quest": renderScenarioQuest
     };
     const renderer = renderers[game.type];
     if (!renderer) {

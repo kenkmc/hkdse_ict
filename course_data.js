@@ -21,7 +21,7 @@ const siteConfig = {
         layeredLearning: true,
         tieredAssignments: 78,
         multimediaLessons: true,
-        interactiveLessonGames: 7,
+        interactiveLessonGames: 26,
         answerUpgradeLab: true,
         progressTracking: true,
         progressStorage: "local-only"
@@ -169,7 +169,7 @@ const courseData = [
     },
     {
         id: "core-d",
-        sectionTitle: "必修部分 D - 運算思維與程式編寫",
+        sectionTitle: "必修部分 D - 計算思維與程式編寫",
         sectionCode: "Core D",
         kind: "course",
         color: "bg-violet-50 text-violet-700",
@@ -215,7 +215,7 @@ const courseData = [
     },
     {
         id: "core-e",
-        sectionTitle: "必修部分 E - 資訊及通訊科技的社會影響",
+        sectionTitle: "必修部分 E - 資訊及通訊科技對社會的影響",
         sectionCode: "Core E",
         kind: "course",
         color: "bg-rose-50 text-rose-700",
@@ -267,7 +267,7 @@ const courseData = [
     },
     {
         id: "elective-b",
-        sectionTitle: "選修部分 B - 網頁應用程式開發",
+        sectionTitle: "選修部分 B - 網絡應用程式開發",
         sectionCode: "Paper 2B",
         recommendedHours: 38,
         selectionNote: "三選二",

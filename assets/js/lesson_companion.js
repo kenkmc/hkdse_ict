@@ -80,7 +80,7 @@
         : `<a class="lesson-practice-link" href="practice.html?topic=${encodeURIComponent(item.id)}">練習此課題 →</a>`;
 
     const scopeNote = page.scopeNote
-        ? `<p class="lesson-scope-note"><strong>課程界線：</strong>${escapeHTML(page.scopeNote)}</p>`
+        ? `<p class="lesson-scope-note"><strong>官方課程對照（EDB 2021 課程及評估指引 · 2025+ DSE）：</strong>${escapeHTML(page.scopeNote)}</p>`
         : "";
 
     const featuredPractice = featuredQuestion ? `

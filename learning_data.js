@@ -645,6 +645,42 @@ const learningData = {
 };
 
 const lessonVisualAssets = {
+    dataControl: {
+        src: "assets/images/lesson-visuals/core-a-data-control.webp",
+        alt: "數據分級（位元、欄、紀錄、檔案）經數據校驗與驗證保護罩進入儲存裝置的運作流程圖",
+        width: 1376,
+        height: 768
+    },
+    spreadsheetXlookup: {
+        src: "assets/images/lesson-visuals/core-a-spreadsheet-xlookup.webp",
+        alt: "試算表工作格、公式列、跨欄查找箭頭、樞紐分析摘要表與同步圖表的互動分析圖解",
+        width: 1376,
+        height: 768
+    },
+    systemSoftware: {
+        src: "assets/images/lesson-visuals/core-b-system-software.webp",
+        alt: "應用軟件、作業系統核心（排程、記憶體及檔案管理）與底層電腦硬件三層架構圖解",
+        width: 1376,
+        height: 768
+    },
+    protocolsWeb: {
+        src: "assets/images/lesson-visuals/core-c-protocols-web.webp",
+        alt: "瀏覽器網頁結構透過路由器、加密安全鎖與互聯網雲端向伺服器傳送封包的網絡協定圖解",
+        width: 1376,
+        height: 768
+    },
+    testingDebugging: {
+        src: "assets/images/lesson-visuals/core-d-testing-debugging.webp",
+        alt: "演算法流程圖、程式碼除錯放大鏡與追蹤表驗證計算思維與程式測試的圖解",
+        width: 1376,
+        height: 768
+    },
+    sqlNormalization: {
+        src: "assets/images/lesson-visuals/elective-a-sql-normalization.webp",
+        alt: "把單一冗餘數據表透過主鍵與外鍵正規化為多個關聯數據表的設計圖解",
+        width: 1376,
+        height: 768
+    },
     coreA: {
         src: "assets/images/lesson-visuals/core-a-data-information.webp",
         alt: "由條碼、鍵盤和感應器輸入數據，經電腦處理後形成圖表、數據表及支援決策的資訊",
@@ -986,6 +1022,710 @@ const dseExamFocusAssignments = {
  * 活動要求學生先作出選擇、預測或修正，再顯示答案；最佳分數只儲存在目前瀏覽器。
  */
 const lessonGameAssignments = {
+    "cha-1": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · A(a)",
+            "title": "IPO 周期與儲存程式排程室",
+            "intro": "按《課程及評估指引》A(a) 的輸入—處理—輸出周期與儲存程式概念，排列資訊系統處理數據的正確次序，並播放流程動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "輸入階段（Input）",
+                            "detail": "透過條碼掃描器、鍵盤或感應器收集原始數據並轉為電腦可處理訊號。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "載入儲存程式與數據",
+                            "detail": "把作業指令（儲存程式）與待處理數據載入主記憶體，免卻每次重新接線。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "處理階段（Process）",
+                            "detail": "中央處理器依儲存程式執行計算、排序、篩選或比較，把數據轉化為有意義資訊。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "輸出與儲存（Output & Storage）",
+                            "detail": "以報表、圖表或畫面呈現結果供決策使用，並把檔案儲存於輔助儲存裝置備用。"
+                    }
+            ]
+    },
+    "cha-2": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · A(b)",
+            "title": "數據組織與數據控制配對賽",
+            "intro": "把每個現實數據控制情境，配對至正確的官方課程術語（數據驗證、數據校驗、檢驗數位或檔案存取方式）。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "兩名輸入員各自輸入同一份表格，系統自動比對差異",
+                            "right": "數據驗證（雙重輸入）",
+                            "explanation": "數據驗證（Verification）檢查數據在輸入或轉移時是否抄錄準確，例如雙重輸入或目測核對。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "系統拒絕輸入「150 分」或把日期欄留空",
+                            "right": "數據校驗（範圍與存在檢查）",
+                            "explanation": "數據校驗（Validation）由電腦自動檢查數據是否合理，包括範圍、存在、類型、長度及格式檢查。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "用特定算式計算商品條碼最後一位數字以偵測換位錯誤",
+                            "right": "檢驗數位（Check Digit）",
+                            "explanation": "檢驗數位可有效偵測單一字元錯誤及相鄰數字對調（換位錯誤）。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "輸入學生編號後不需從頭掃描即可立即讀取該筆紀錄",
+                            "right": "直接存取（Direct Access）",
+                            "explanation": "直接存取透過索引或關鍵碼直接定位紀錄，適合即時查詢系統。"
+                    }
+            ]
+    },
+    "cha-3": {
+            "type": "scenario-quest",
+            "eyebrow": "互動情境闖關 · A(c)",
+            "title": "數據表示與多媒體編碼挑戰",
+            "intro": "完成 4 個核心數據表示任務，掌握二進制補碼、溢出判斷、字符編碼及多媒體檔案格式取捨。",
+            "rounds": [
+                    {
+                            "title": "關卡 1：8 位元二進制補碼範圍",
+                            "prompt": "使用 8 位元二進制補碼（Two's Complement）表示有符號整數時，可表示的最小與最大十進制數值為何？",
+                            "options": [
+                                    "-127 至 +127",
+                                    "-128 至 +127",
+                                    "0 至 255",
+                                    "-256 至 +255"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "8 位元二進制補碼的範圍為 -2⁷ 至 +(2⁷ - 1)，即 -128 至 +127，且 0 只有唯一表示法 00000000。"
+                    },
+                    {
+                            "title": "關卡 2：有符號加法溢出判斷",
+                            "prompt": "在 8 位元二進制補碼運算中，把兩個正數 01100000 (+96) 與 01000000 (+64) 相加得到 10100000，這代表什麼？",
+                            "options": [
+                                    "結果正確等於 +160",
+                                    "發生溢出（Overflow），因兩正數相加得出負數符號位",
+                                    "只需捨棄最高位即可修正",
+                                    "發生下溢（Underflow）"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "+96 + 64 = +160 超出 8 位元補碼上限 +127，兩正數相加得出符號位 1（負數），即屬溢出錯誤。"
+                    },
+                    {
+                            "title": "關卡 3：繁簡中文與多語網頁編碼",
+                            "prompt": "學校網站需同時正確顯示繁體中文、簡體中文、英文及日文，應選用哪種字符編碼標準？",
+                            "options": [
+                                    "7 位元 ASCII",
+                                    "Big5",
+                                    "Unicode（如 UTF-8）",
+                                    "GB2312"
+                            ],
+                            "answerIndex": 2,
+                            "explanation": "Unicode（UTF-8）涵蓋全球多種語言字元且向下兼容 ASCII，避免 Big5 與 GB 互轉出現亂碼。"
+                    },
+                    {
+                            "title": "關卡 4：多媒體檔案格式取捨",
+                            "prompt": "要把校慶相片上載至流動網頁加快載入速度，同時接受極輕微畫質損失，最適合由 BMP 轉換成哪種格式？",
+                            "options": [
+                                    "WAV",
+                                    "JPEG（有損壓縮）",
+                                    "TXT",
+                                    "未壓縮 BMP"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "JPEG 採用有損壓縮，可大幅縮減相片檔案體積並加快網頁下載，適合真實相片發布。"
+                    }
+            ]
+    },
+    "cha-5": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · A(d) 數據庫",
+            "title": "數據庫物件與關鍵碼配對賽",
+            "intro": "掌握必修部分 A(d) 數據庫核心物件與關鍵碼用途，把左側需求配對到正確的數據庫概念。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "在學生資料表中唯一識別每位學生且不可留空的欄位",
+                            "right": "主關鍵碼（Primary Key）",
+                            "explanation": "主關鍵碼確保每筆紀錄具唯一性（不可重複且不可為 NULL）。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "在借書紀錄表中用來對應圖書資料表主鍵的欄位",
+                            "right": "外來關鍵碼（Foreign Key）",
+                            "explanation": "外來關鍵碼建立兩個數據表之間的關聯，維護參照完整性。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "按「欠款 > 0」篩選並由大至小排列結果的數據庫物件",
+                            "right": "查詢（Query）",
+                            "explanation": "查詢可按指定準則從一個或多個數據表動態抽取、篩選、計算及排序紀錄。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "把查詢結果排版分組並加上總計，方便列印派發",
+                            "right": "報表（Report）",
+                            "explanation": "報表專為清晰呈現、分組彙總與列印輸出而設；表單（Form）則方便使用者輸入及編輯資料。"
+                    }
+            ]
+    },
+    "chb-2": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · B(b)",
+            "title": "作業系統與硬件互動流程排序",
+            "intro": "當學生在文字處理軟件按下「列印」時，作業系統、驅動程式與硬件如何協作？請排好正確流程並播放動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "應用軟件發出系統呼叫",
+                            "detail": "文字處理器向作業系統提交列印文件請求，本身不直接操控硬件。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "作業系統資源管理與多工排程",
+                            "detail": "作業系統把列印工作放入緩衝區（Spooling）排隊，同時分配 CPU 與主記憶體讓使用者繼續編輯。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "裝置驅動程式轉換指令",
+                            "detail": "印表機驅動程式（Device Driver）把作業系統的標準列印指令翻譯為該型號印表機專屬控制碼。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "硬件執行並回傳狀態",
+                            "detail": "印表機完成列印或偵測缺紙時，透過中斷訊號通知作業系統更新畫面提示。"
+                    }
+            ]
+    },
+    "chc-2": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · C(a)",
+            "title": "DNS 解析與 TCP/IP 分組交換動畫",
+            "intro": "由輸入網址到瀏覽器收到完整網頁，封包會經過哪些標準協定步驟？排列正確次序並觀看封包動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "DNS 網域名稱解析",
+                            "detail": "裝置向域名系統（DNS）查詢網址對應的 IP 位址。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "TCP 分段與加上序號",
+                            "detail": "傳輸控制協定（TCP）把較大資料切割成多個封包（Packets），並加上序號與錯誤檢查資訊。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "IP 定址與路由器轉發",
+                            "detail": "網際協定（IP）為每個封包加上來源與目的地 IP，各路由器依網絡狀況獨立選擇最佳路徑轉送。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "接收端重組與錯誤重傳",
+                            "detail": "目的地 TCP 按序號重新組合封包；若發現遺失或損毀，即要求傳送端重新傳送。"
+                    }
+            ]
+    },
+    "chc-3": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · C(b)",
+            "title": "互聯網服務、協定與雲端配對",
+            "intro": "配對各項日常互聯網應用背後的標準協定或雲端服務概念。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "無須安裝桌面程式，打開瀏覽器即可多人協作編輯文件",
+                            "right": "雲端運算（SaaS）",
+                            "explanation": "軟件即服務（SaaS）把應用程式託管於雲端伺服器，跨裝置登入瀏覽器即可協作。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "發送電子郵件至郵件伺服器，以及從伺服器同步收信",
+                            "right": "SMTP 與 IMAP",
+                            "explanation": "SMTP 負責傳送外寄郵件；IMAP 讓多部裝置與伺服器雙向同步收件匣。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "一邊下載一邊播放高清教學短片，並以緩衝減少停頓",
+                            "right": "串流（Streaming）",
+                            "explanation": "串流技術無須等整段影片下載完畢即可即時播放，緩衝區可平滑網絡波動。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "以加密通道安全地上載整個網站資料夾至主機",
+                            "right": "SFTP / FTPS",
+                            "explanation": "相比明文 FTP，SFTP/FTPS 在檔案傳輸過程中加密帳號密碼與檔案內容。"
+                    }
+            ]
+    },
+    "chc-4": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · C(c)",
+            "title": "基礎網頁編寫（HTML / CSS）配對",
+            "intro": "釐清 HTML 結構標籤、CSS 樣式表與無障礙設計在網頁編寫中的分工。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "用 <a href=\"...\"> 建立跳往另一頁面的超連結",
+                            "right": "HTML 超連結標籤",
+                            "explanation": "HTML 負責定義網頁的語意與內容結構，<a> 搭配 href 屬性建立超連結。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "只需修改一個樣式檔即可統一更新全站 30 頁字體與配色",
+                            "right": "外部 CSS 樣式表",
+                            "explanation": "外部 CSS 把內容結構與外觀表現分離，大幅提升全站一致性與維護效率。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "在 <img> 加入 alt 屬性描述圖片內容",
+                            "right": "網頁無障礙（Accessibility）",
+                            "explanation": "當圖片未能載入或視障人士使用螢幕閱讀器時，alt 文字能提供同等資訊。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "設定 viewport 與 @media 令網頁在手機與電腦皆易閱讀",
+                            "right": "響應式網頁設計（RWD）",
+                            "explanation": "響應式設計會依裝置螢幕寬度自動調整欄數、圖片大小與排版。"
+                    }
+            ]
+    },
+    "chd-1": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · D(a)",
+            "title": "計算思維與問題分析四步曲",
+            "intro": "依《課程及評估指引》D(a)，在動手寫程式前必須先運用計算思維分析問題。請排出正確順序並觀看動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "問題拆解（Decomposition）",
+                            "detail": "把龐大複雜的任務（如校運會計分系統）拆成多個較小且可獨立處理的子問題。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "模式識別（Pattern Recognition）",
+                            "detail": "觀察各子問題之間的共通規律與重複步驟（如不同項目的排名與計分規則）。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "抽象化（Abstraction）",
+                            "detail": "過濾無關細節，明確界定系統的輸入、處理邏輯、輸出及邊界條件（IPO 分析）。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "演算法設計（Algorithm Design）",
+                            "detail": "以流程圖或虛擬碼寫出清晰、有限且無歧義的解題步驟。"
+                    }
+            ]
+    },
+    "chd-3": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · D(c)",
+            "title": "程式開發核心結構配對挑戰",
+            "intro": "配對必修部分 D(c) 的控制結構、資料結構與模組化編程概念。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "依分數是否 >= 50 決定輸出「合格」或「不合格」",
+                            "right": "選擇結構（Selection）",
+                            "explanation": "if-else / switch 等選擇結構按布爾條件決定程式執行哪一條分支。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "反覆讀取輸入直至使用者輸入 -1 才結束",
+                            "right": "條件控制迭代（While Loop）",
+                            "explanation": "當重複次數事前未知、須依結束條件（哨兵值）判斷時，應使用 while 或 repeat-until 迴圈。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "以單一名稱與索引值儲存全班 35 位學生的測驗分數",
+                            "right": "陣列／串列（Array / List）",
+                            "explanation": "陣列以索引（Index）有系統地存取大量同類數據，方便配合迴圈處理。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "把計算平均分的程式碼獨立成可重複呼叫的模組",
+                            "right": "副程式／函數（Subprogram）",
+                            "explanation": "模組化編程可減少重複程式碼、方便團隊分工開發、測試與日後維護。"
+                    }
+            ]
+    },
+    "chd-4": {
+            "type": "scenario-quest",
+            "eyebrow": "互動除錯闖關 · D(d)",
+            "title": "程式測試與除錯實戰室",
+            "intro": "完成 4 個除錯與測試數據設計關卡，準確分辨三類程式錯誤與測試策略。",
+            "rounds": [
+                    {
+                            "title": "關卡 1：分辨錯誤類型",
+                            "prompt": "計算平均分的程式可順利執行，但寫成 total / count - 1 導致答案永遠少 1，這屬於哪類錯誤？",
+                            "options": [
+                                    "語法錯誤（Syntax Error）",
+                                    "邏輯錯誤（Logic Error）",
+                                    "執行期錯誤（Runtime Error）",
+                                    "編譯器錯誤"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "程式沒有違反語法也沒有當機，但輸出結果與預期不符，屬於邏輯錯誤，需靠追蹤表與測試數據找出。"
+                    },
+                    {
+                            "title": "關卡 2：執行期錯誤成因",
+                            "prompt": "當輸入紀錄筆數 count 為 0 時，執行 avg = total / count 令程式突然中止，這屬於？",
+                            "options": [
+                                    "執行期錯誤（Runtime Error，除以零）",
+                                    "語法錯誤",
+                                    "拼字錯誤",
+                                    "數據驗證成功"
+                            ],
+                            "answerIndex": 0,
+                            "explanation": "除以零或陣列索引越界會在程式運行期間觸發執行期錯誤，應先檢查 count > 0。"
+                    },
+                    {
+                            "title": "關卡 3：設計邊界測試數據",
+                            "prompt": "系統規定分數有效範圍為 0 至 100（包含 0 與 100）。以下哪組最能測試「邊界情況（Boundary Data）」？",
+                            "options": [
+                                    "45, 60, 75",
+                                    "-1, 0, 100, 101",
+                                    "ABC, ###",
+                                    "50, 50, 50"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "邊界測試會刻意選取臨界值及其相鄰值（-1, 0, 100, 101），專抓 < 與 <= 的離一錯誤（Off-by-one）。"
+                    },
+                    {
+                            "title": "關卡 4：有系統的除錯方法",
+                            "prompt": "要找出迴圈內變數在第幾次迭代開始出錯，最有效的方法是？",
+                            "options": [
+                                    "隨機刪減程式碼重試",
+                                    "使用追蹤表（Trace Table）或 IDE 中斷點逐行檢視變數值",
+                                    "只更換變數名稱",
+                                    "重新安裝作業系統"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "追蹤表與中斷點（Breakpoint）能逐步記錄每個變數的狀態變化，精準定位邏輯出錯行數。"
+                    }
+            ]
+    },
+    "che-1": {
+            "type": "scenario-quest",
+            "eyebrow": "互動情境分析 · E(a)",
+            "title": "科技創新與社會影響評核站",
+            "intro": "從人工智能、物聯網到數碼鴻溝，完成 4 個貼近香港與全球脈絡的評估任務。",
+            "rounds": [
+                    {
+                            "title": "關卡 1：AI 訓練數據偏差",
+                            "prompt": "某招聘 AI 因只用過去十年的歷史錄取紀錄訓練，導致系統偏低評分某特定群體，這反映哪個核心風險？",
+                            "options": [
+                                    "演算法與數據偏差（Algorithmic Bias）",
+                                    "硬件過熱",
+                                    "網絡頻寬不足",
+                                    "開源授權衝突"
+                            ],
+                            "answerIndex": 0,
+                            "explanation": "若訓練數據本身含歷史偏見或樣本不均，AI 模型會把偏差放大，因此高風險決策須保留人類覆核。"
+                    },
+                    {
+                            "title": "關卡 2：物聯網（IoT）私隱與保安",
+                            "prompt": "智能家居鏡頭與感應器 24 小時連網，除了帶來便利外，最直接的社會與保安風險為何？",
+                            "options": [
+                                    "預設弱密碼與未加密傳輸易致私隱外洩或成為殭屍網絡",
+                                    "會自動修正所有程式語法",
+                                    "必然消除數碼鴻溝",
+                                    "完全不需電力"
+                            ],
+                            "answerIndex": 0,
+                            "explanation": "大量 IoT 裝置若欠缺韌體更新與強密碼設定，既會洩露家庭私隱，也常被駭客入侵發動 DDoS 攻擊。"
+                    },
+                    {
+                            "title": "關卡 3：縮窄數碼鴻溝（Digital Divide）",
+                            "prompt": "以下哪項措施最能直接協助基層學生與長者縮窄數碼鴻溝？",
+                            "options": [
+                                    "全面取消所有紙本表格",
+                                    "提供裝置借用／資助、社區免費 Wi-Fi 及數碼技能培訓",
+                                    "把網站字體縮小以節省頻寬",
+                                    "只支援最新型號手機"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "數碼鴻溝涵蓋「硬件與連線存取」及「數碼素養技能」兩層面，須同步從設備、連線及培訓著手。"
+                    },
+                    {
+                            "title": "關卡 4：自動化對勞工市場的影響",
+                            "prompt": "面對人工智能與自動化取代部分重複性工序，社會與個人最合適的長遠應對策略是？",
+                            "options": [
+                                    "禁止企業採用電腦",
+                                    "推動終身學習與技能再培訓，強化創意、解難與人機協作能力",
+                                    "把所有資料改回手寫",
+                                    "停止更新軟件"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "科技會減少重複性職位，同時創造數據分析、系統維護與人機協作等新職能，持續進修至為關鍵。"
+                    }
+            ]
+    },
+    "che-2": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · E(b)",
+            "title": "健康使用科技與道德議題配對",
+            "intro": "把常見的數碼生活情景配對到正確的健康保護或資訊道德原則。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "調整螢幕頂端與視線齊平、保持手腕平直並每 20 分鐘遠眺",
+                            "right": "人體工學與預防勞損（RSI）",
+                            "explanation": "良好人體工學配置與定時休息可減低重複性勞損（RSI）、肩頸痛及眼睛疲勞。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "轉發網上消息前先查核發佈機構、日期與多方可靠來源",
+                            "right": "資訊素養（Information Literacy）",
+                            "explanation": "資訊素養要求批判性評估資訊真確性、客觀性與時效性，避免散播假資訊。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "未經同意把同學私密資料公開於討論區（起底）",
+                            "right": "侵犯個人資料私隱與網絡道德",
+                            "explanation": "未經授權披露他人個人資料既屬嚴重網絡欺凌，亦可能觸犯《個人資料（私隱）條例》。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "在社交平台留言與上載相片前先考慮長遠公開影響",
+                            "right": "管理數碼足跡（Digital Footprint）",
+                            "explanation": "網上發佈的內容可能被截圖或長期留存，影響個人聲譽與日後升學就業。"
+                    }
+            ]
+    },
+    "che-3": {
+            "type": "scenario-quest",
+            "eyebrow": "互動情境判官 · E(c)",
+            "title": "知識產權與軟件授權實戰",
+            "intro": "透過 4 個貼近校本評核（SBA）與日常創作的情境，掌握版權、創用 CC 與開源授權。",
+            "rounds": [
+                    {
+                            "title": "關卡 1：SBA 引用網上圖片",
+                            "prompt": "製作校本評核網站時，看到一張標示「CC BY-NC」的相片，以下哪項做法符合授權？",
+                            "options": [
+                                    "不可用於任何學校功課",
+                                    "非商業教學用途下使用，並清楚標示原作者姓名與來源連結",
+                                    "把相片拿去印成商品出售",
+                                    "移除原作者名稱直接當成自己拍攝"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "CC BY-NC 容許非商業（Non-Commercial）用途使用，但必須遵守姓名標示（Attribution）。"
+                    },
+                    {
+                            "title": "關卡 2：免費軟件 vs 開源軟件",
+                            "prompt": "軟件免費供人下載使用，但不公開原始碼亦禁止修改再分發，這屬於哪類軟件？",
+                            "options": [
+                                    "開源軟件（Open-source Software）",
+                                    "免費軟件（Freeware）",
+                                    "公有領域（Public Domain）",
+                                    "共享軟件（Shareware）試用期已過"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "免費軟件（Freeware）雖免收費用，但版權人仍保留原始碼與修改權；開源軟件則公開原始碼並容許依條款修改分發。"
+                    },
+                    {
+                            "title": "關卡 3：公平處理（Fair Dealing）誤解",
+                            "prompt": "下列哪項關於香港《版權條例》下教育用途「公平處理」的說法最準確？",
+                            "options": [
+                                    "只要是學校使用，整本教科書全部影印派發都必然合法",
+                                    "須考慮使用目的、作品性質、摘錄比例及會否影響原作品市場銷售",
+                                    "只要不收費就永遠不構成侵權",
+                                    "只適用於音樂，不適用於文字與圖片"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "教育用途並非無條件豁免；判斷是否屬公平處理須綜合考慮用途、摘錄份量及對版權人經濟利益的影響。"
+                    },
+                    {
+                            "title": "關卡 4：軟件授權與盜版風險",
+                            "prompt": "公司購買一套單機版商業軟件，卻安裝於辦公室 15 部電腦使用，會構成什麼問題？",
+                            "options": [
+                                    "合法的備份行為",
+                                    "違反軟件授權協議（軟件盜版），須承擔民事甚至刑事法律責任",
+                                    "屬於創用 CC 分享",
+                                    "只是技術設定問題"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "超出授權人數或裝置數目安裝商業軟件屬侵犯版權，企業在業務過程中使用盜版軟件更可負上刑責。"
+                    }
+            ]
+    },
+    "ea-1": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · 選修 A(a)",
+            "title": "關聯數據庫完整性與鍵配對賽",
+            "intro": "配對選修部分 A(a) 的關鍵碼、數據完整性規則與交易控制概念。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "主鍵欄位不允許出現重複值或 NULL 空值",
+                            "right": "實體完整性（Entity Integrity）",
+                            "explanation": "實體完整性確保數據表中每一筆紀錄都能被主鍵唯一且確定地識別。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "刪除已被訂單表參照的客戶紀錄時被 DBMS 阻止",
+                            "right": "參照完整性（Referential Integrity）",
+                            "explanation": "參照完整性防止外鍵指向不存在的主鍵紀錄，避免出現孤立紀錄（Orphan Record）。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "同時包含學生編號與課程編號才能唯一決定成績紀錄",
+                            "right": "複合主鍵（Composite Primary Key）",
+                            "explanation": "當單一屬性不足以唯一識別紀錄時，可組合兩個或以上屬性成為複合主鍵。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "銀行轉帳扣款成功但入帳失敗，系統撤銷整筆交易回到原狀",
+                            "right": "回滾（Rollback）",
+                            "explanation": "交易具原子性（Atomicity），中途失敗時執行 Rollback 可維持數據庫一致性。"
+                    }
+            ]
+    },
+    "ea-3": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · 選修 A(c)",
+            "title": "ER 建模與正規化（1NF → 3NF）流程",
+            "intro": "把雜亂且充滿更新異常的原始表格，逐步設計並正規化至第三正規形式（3NF），排出正確次序並觀看動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "實體關係建模（ERD）",
+                            "detail": "從業務情境辨識實體、屬性、主鍵及一對一／一對多／多對多關係（並拆解 M:N 為關聯表）。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "第一正規形式（1NF）",
+                            "detail": "消除重複群組與多值欄位，確保每一格只存單一原子值（Atomic Value）並訂立主鍵。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "第二正規形式（2NF）",
+                            "detail": "符合 1NF 且消除非主鍵屬性對複合主鍵的「部分函數相依」，拆出獨立數據表。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "第三正規形式（3NF）",
+                            "detail": "符合 2NF 且消除非主鍵屬性之間的「遞移相依」，大幅減少數據冗餘與插入／更新／刪除異常。"
+                    }
+            ]
+    },
+    "eb-1": {
+            "type": "scenario-quest",
+            "eyebrow": "互動情境闖關 · 選修 B(a)",
+            "title": "網絡服務與 HTTP 架構實戰",
+            "intro": "完成 4 個選修部分 B(a) 實戰情境，精準區分 HTTP GET/POST、連接埠、DHCP 與代理伺服器。",
+            "rounds": [
+                    {
+                            "title": "關卡 1：登入表單應選 GET 還是 POST？",
+                            "prompt": "網站登入表單需傳送帳號與密碼至伺服器驗證，應選用哪種 HTTP 方法並配合什麼傳輸安全措施？",
+                            "options": [
+                                    "HTTP GET（參數顯示於網址列）",
+                                    "HTTPS POST（資料置於請求主體並加密傳輸）",
+                                    "FTP 明文傳送",
+                                    "只用瀏覽器書籤保存密碼"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "POST 把表單資料放在 HTTP 請求主體而非 URL，不會留存於瀏覽紀錄與伺服器 URL 日誌，配合 HTTPS 加密更安全。"
+                    },
+                    {
+                            "title": "關卡 2：常見網絡服務連接埠（Port）",
+                            "prompt": "學校防火牆要開放安全加密網頁（HTTPS）與網域名稱解析（DNS），應允許哪組標準連接埠？",
+                            "options": [
+                                    "Port 80 與 Port 21",
+                                    "Port 443 與 Port 53",
+                                    "Port 25 與 Port 110",
+                                    "Port 22 與 Port 3306"
+                            ],
+                            "answerIndex": 1,
+                            "explanation": "HTTPS 預設使用 Port 443，DNS 預設使用 Port 53（HTTP 為 80，FTP 為 21）。"
+                    },
+                    {
+                            "title": "關卡 3：校園百部電腦自動配發 IP",
+                            "prompt": "學校電腦室新增 40 部筆記簿電腦，網管不想逐部手動輸入 IP、子網遮罩與預設閘道，應部署哪項服務？",
+                            "options": [
+                                    "DHCP 伺服器",
+                                    "SMTP 伺服器",
+                                    "FTP 伺服器",
+                                    "純靜態網頁伺服器"
+                            ],
+                            "answerIndex": 0,
+                            "explanation": "DHCP（動態主機設定協定）會自動為連網裝置動態分配 IP 位址及網絡設定，避免 IP 衝突。"
+                    },
+                    {
+                            "title": "關卡 4：代理伺服器（Proxy Server）功能",
+                            "prompt": "學校在校園出口架設網頁代理伺服器，最主要的兩大好處是？",
+                            "options": [
+                                    "加快常用網頁載入（快取）並執行內容過濾／存取記錄",
+                                    "取代所有電腦的 CPU",
+                                    "自動把 HTTP 變成 SQL",
+                                    "令無線訊號穿牆能力倍增"
+                            ],
+                            "answerIndex": 0,
+                            "explanation": "代理伺服器可快取熱門靜態資源以節省對外頻寬，同時集中實行網站過濾與存取控管。"
+                    }
+            ]
+    },
+    "eb-2": {
+            "type": "concept-match",
+            "eyebrow": "互動配對遊戲 · 選修 B(b)",
+            "title": "前後端腳本與網頁應用配對賽",
+            "intro": "掌握選修部分 B(b) 中客戶端腳本、伺服器端腳本、表單驗證及狀態保存的正確分工。",
+            "pairs": [
+                    {
+                            "id": "p1",
+                            "left": "使用者尚未按提交，輸入框旁即提示「電郵格式不正確」",
+                            "right": "客戶端腳本（JavaScript）驗證",
+                            "explanation": "客戶端腳本於瀏覽器即時回饋，提升體驗並減少無效請求送往伺服器。"
+                    },
+                    {
+                            "id": "p2",
+                            "left": "防止惡意使用者關閉 JS 後直接偽造表單或注入 SQL 攻擊",
+                            "right": "伺服器端驗證與參數化查詢",
+                            "explanation": "客戶端驗證可被繞過，所有寫入數據庫的資料必須在伺服器端再次嚴格驗證。"
+                    },
+                    {
+                            "id": "p3",
+                            "left": "在伺服器端保存已登入使用者身份，避免敏感權限寫在瀏覽器",
+                            "right": "會話（Session）",
+                            "explanation": "Session 資料存放於伺服器，瀏覽器僅保存 Session ID Cookie，較直接把權限存於 Cookie 安全。"
+                    },
+                    {
+                            "id": "p4",
+                            "left": "在瀏覽器本機記住使用者的深淺色主題或語言偏好",
+                            "right": "Cookie / Web Storage",
+                            "explanation": "非敏感的個人化介面設定適合保存在瀏覽器端的 Cookie 或 localStorage。"
+                    }
+            ]
+    },
+    "ec-2": {
+            "type": "sequence-lab",
+            "eyebrow": "互動流程動畫遊戲 · 選修 C(b)",
+            "title": "感應器與事件驅動實體裝置控制迴圈",
+            "intro": "在智能溫室自動散熱風扇系統中，感應器、微控制器程式與馬達如何透過事件迴圈運作？請排序並播放動畫。",
+            "steps": [
+                    {
+                            "id": "s1",
+                            "label": "感應器量度物理環境",
+                            "detail": "溫度與濕度感應器持續偵測溫室內的實際物理變化並輸出電壓訊號。"
+                    },
+                    {
+                            "id": "s2",
+                            "label": "數碼化讀取與數據平滑",
+                            "detail": "微控制器透過輸入引腳（ADC/數位介面）讀取數值，必要時取多次平均以過濾雜訊。"
+                    },
+                    {
+                            "id": "s3",
+                            "label": "事件條件與演算法判斷",
+                            "detail": "程式比較讀數與預設門檻（如溫度 > 30°C），決定是否觸發散熱事件及設定轉速（PWM）。"
+                    },
+                    {
+                            "id": "s4",
+                            "label": "驅動致動器與回饋顯示",
+                            "detail": "透過輸出引腳啟動散熱馬達及點亮警示 LED，並持續監測直至溫度回落至安全區間。"
+                    }
+            ]
+    },
     "cha-4": {
         type: "formula-detective",
         eyebrow: "Spreadsheet formula detective",
