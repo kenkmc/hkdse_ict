@@ -6,7 +6,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "cha.1.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "cha-2",
@@ -14,7 +14,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "cha.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "cha-3",
@@ -22,7 +22,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "cha.3.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "cha-4",
@@ -38,7 +38,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "cha.5.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chb-1",
@@ -54,7 +54,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chb.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chc-1",
@@ -70,7 +70,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chc.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chc-3",
@@ -78,7 +78,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chc.3.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chc-4",
@@ -86,7 +86,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chc.4.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chc-5",
@@ -102,7 +102,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chd.1.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chd-2",
@@ -118,7 +118,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chd.3.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "chd-4",
@@ -126,7 +126,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "chd.4.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "che-1",
@@ -134,7 +134,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "che.1.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "che-2",
@@ -142,7 +142,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "che.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "che-3",
@@ -150,7 +150,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "che.3.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "ea-1",
@@ -158,7 +158,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "ea.1.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "ea-2",
@@ -174,7 +174,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "ea.3.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "eb-1",
@@ -182,7 +182,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "eb.1.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "eb-2",
@@ -190,7 +190,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "eb.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "ec-1",
@@ -206,7 +206,7 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "file": "ec.2.html",
     "type": "lesson",
     "layers": 3,
-    "game": false
+    "game": true
   },
   {
     "id": "tool-my-learning",
@@ -260,6 +260,14 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "id": "tool-dse-practice",
     "title": "DSE 題型練習",
     "file": "practice.html",
+    "type": "tool",
+    "layers": 0,
+    "game": false
+  },
+  {
+    "id": "tool-xlookup-lab",
+    "title": "試算表與 XLOOKUP 互動溫習實驗室",
+    "file": "spreadsheet_xlookup_lab.html",
     "type": "tool",
     "layers": 0,
     "game": false

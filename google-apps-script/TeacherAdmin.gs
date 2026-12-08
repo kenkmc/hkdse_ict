@@ -64,19 +64,73 @@ function teacherAdminReadData_(spreadsheet, request, read) {
   const students = read('students');
   const allowed = definition.headers.filter(field => !['AccountKey', 'RecentMocksJson'].includes(field));
   const studentMap = new Map(students.map(row => [String(row.StudentId), row]));
+  const groupMemberSet = request.groupId && !definition.headers.includes('GroupId')
+    ? new Set(read('groupMembers').filter(m => String(m.GroupId) === String(request.groupId) && truthy_(m.Active)).map(m => String(m.StudentId)))
+    : null;
   const filtered = rows.filter(row => {
     const student = request.table === 'students' ? row : studentMap.get(String(row.StudentId));
     if (request.className && (!student || String(student.Class) !== String(request.className))) return false;
     if (request.studentId && String(row.StudentId) !== String(request.studentId)) return false;
-    if (request.groupId && String(row.GroupId) !== String(request.groupId)) return false;
+    if (request.groupId) {
+      if (groupMemberSet) { if (!groupMemberSet.has(String(row.StudentId))) return false; }
+      else if (String(row.GroupId) !== String(request.groupId)) return false;
+    }
     if (request.assignmentId && String(row.AssignmentId) !== String(request.assignmentId)) return false;
     return !query || allowed.some(field => String(row[field] || '').toLowerCase().includes(query))
       || Boolean(student && [student.ChineseName, student.EnglishName, student.Class].some(value => String(value || '').toLowerCase().includes(query)));
   });
+  let analytics = null;
+  if (request.table === 'dashboard') {
+    const latestMap = new Map(read('latest').map(row => [String(row.StudentId), row]));
+    const buckets = [0, 0, 0, 0, 0];
+    const completion = { completed: 0, inProgress: 0, notStarted: 0, overdue: 0 };
+    const classAgg = new Map();
+    const ranked = filtered.map(row => {
+      const sid = String(row.StudentId || '');
+      const l = latestMap.get(sid) || null;
+      const score = computeLearningScore_(l, row);
+      const acc = Math.round(Number(l && l.Accuracy || 0));
+      const mins = Math.round(Number(row.ActiveMinutes || 0));
+      const pages = Number(l && l.VisitedLessons || row.PagesVisited || 0);
+      const attempts = Number(l && l.QuestionAttempts || row.ExerciseAttempts || 0);
+      const doneA = Number(row.AssignmentsCompleted || 0);
+      const totA = Number(row.AssignmentsTotal || 0);
+      const overdueA = Number(row.OverdueAssignments || 0);
+      buckets[Math.min(4, Math.floor(Math.max(0, score) / 20))] += 1;
+      if (overdueA > 0) completion.overdue += 1;
+      else if (totA > 0 && doneA >= totA) completion.completed += 1;
+      else if (doneA > 0 || attempts > 0 || mins > 0) completion.inProgress += 1;
+      else completion.notStarted += 1;
+      const cls = String(row.Class || '未分班');
+      const curCls = classAgg.get(cls) || { className: cls, count: 0, scoreSum: 0 };
+      curCls.count += 1; curCls.scoreSum += score;
+      classAgg.set(cls, curCls);
+      return {
+        studentId: sid, className: cls, classNo: String(row.ClassNo || ''),
+        name: String(row.ChineseName || row.EnglishName || sid),
+        score, accuracy: acc, activeMinutes: mins, pagesVisited: pages,
+        attempts, doneA, totA, synced: Boolean(l || mins > 0 || attempts > 0)
+      };
+    }).sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || b.attempts - a.attempts);
+    const n = ranked.length || 1;
+    analytics = {
+      totalStudents: ranked.length,
+      syncedStudents: ranked.filter(r => r.synced).length,
+      avgScore: Math.round(ranked.reduce((s, r) => s + r.score, 0) / n),
+      avgAccuracy: Math.round(ranked.reduce((s, r) => s + r.accuracy, 0) / n),
+      avgMinutes: Math.round(ranked.reduce((s, r) => s + r.activeMinutes, 0) / n),
+      avgAttempts: Math.round(ranked.reduce((s, r) => s + r.attempts, 0) / n),
+      scoreBuckets: buckets,
+      completion,
+      classBreakdown: Array.from(classAgg.values()).map(c => ({ className: c.className, count: c.count, avgScore: Math.round(c.scoreSum / (c.count || 1)) })).sort((a, b) => a.className.localeCompare(b.className)),
+      ranking: ranked.slice(0, 30)
+    };
+  }
   const size = Math.max(10, Math.min(100, Math.floor(Number(request.pageSize) || 50)));
   const page = Math.max(1, Math.min(Math.ceil(filtered.length / size) || 1, Math.floor(Number(request.page) || 1)));
   const result = filtered.slice((page - 1) * size, page * size).map(row => teacherAdminPublicRow_(request.table, row));
   return { rows: result, total: filtered.length, page, pageSize: size, lookups: teacherAdminLookups_(spreadsheet, read),
+    analytics,
     studentCount: definition.headers.includes('StudentId') ? new Set(filtered.filter(row => row.StudentId).map(row => String(row.StudentId))).size : null,
     fetchedAt: new Date().toISOString(),
     counts: { students: students.length, activeStudents: students.filter(row => row.Status === 'ACTIVE').length,
