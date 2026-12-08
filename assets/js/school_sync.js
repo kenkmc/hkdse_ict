@@ -386,8 +386,24 @@
             pendingFingerprint,
             lastAttemptAt: new Date().toISOString()
         });
+        const submitBtn = document.querySelector('#school-sync-form button[type="submit"]');
+        if (submitBtn) {
+            if (submitBtn.dataset.syncing === "1") {
+                event.preventDefault();
+                return;
+            }
+            submitBtn.dataset.syncing = "1";
+            submitBtn.disabled = true;
+            const originalLabel = submitBtn.textContent;
+            submitBtn.textContent = "正在傳送同步資料……";
+            window.setTimeout(() => {
+                submitBtn.dataset.syncing = "0";
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+            }, 4000);
+        }
         const output = document.getElementById("school-sync-output");
-        if (output) output.textContent = "正在開啟校方同步頁面；成功後請按『返回學習網站』完成確認。";
+        if (output) output.textContent = "正在開啟校方同步頁面；看到『同步完成』後請務必按『返回學習網站』完成確認。";
     }
 
     function bindProgressPanel() {

@@ -153,7 +153,7 @@ function syncProgress_(event) {
   if (googleIdentity && (!student.GoogleEmail || accountKey_(googleTeacherEmail_(student.GoogleEmail), settings.accountKeySecret) !== accountKey)) throw new Error('學生電郵配對已更改，請重新登入或聯絡老師。');
   const syncedAt = new Date();
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(25000);
   try {
     // Re-check after acquiring the same lock used by teacher binding corrections.
     const current = findStudentByAccountKey_(spreadsheet, accountKey);
