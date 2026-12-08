@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 試算表與 XLOOKUP 輕鬆互動實驗室：生活化比喻、一步一步動畫演示與闖關小遊戲。">
+<title>試算表與 XLOOKUP 輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ez-brand: #4338ca;
+    --ez-brand-dark: #312e81;
+    --ez-brand-soft: #eef2ff;
+    --ez-teal: #0f766e;
+    --ez-teal-soft: #f0fdfa;
+    --ez-amber: #d97706;
+    --ez-amber-soft: #fffbeb;
+    --ez-rose: #e11d48;
+    --ez-ink: #172033;
+    --ez-muted: #64748b;
+    --ez-border: #e2e8f0;
+    --ez-bg: #f8fafc;
+    --ez-radius: 16px;
+  }
+  body.platform-page {
+    margin: 0;
+    font-family: "Noto Sans TC", system-ui, sans-serif;
+    background: var(--ez-bg);
+    color: var(--ez-ink);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .ez-wrap {
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    flex: 1 1 auto;
+  }
+  /* Hero + Progress */
+  .ez-hero {
+    background: linear-gradient(125deg, #eef2ff 0%, #ffffff 55%, #f0fdfa 100%);
+    border: 1px solid #c7d2fe;
+    border-radius: var(--ez-radius);
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  }
+  .ez-hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .ez-hero h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    color: var(--ez-brand-dark);
+  }
+  .ez-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ez-brand);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .ez-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .ez-bar-bg {
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .ez-bar-fill {
+    height: 100%;
+    width: 16%;
+    background: linear-gradient(90deg, var(--ez-brand), var(--ez-teal));
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(.22,1,.36,1);
+  }
+  .ez-stars {
+    font-weight: 800;
+    color: var(--ez-amber);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* Stepper Dots */
+  .ez-stepper {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .ez-step-btn {
+    border: 2px solid var(--ez-border);
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px 6px;
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ez-muted);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .ez-step-btn:hover { border-color: var(--ez-brand); color: var(--ez-brand); transform: translateY(-2px); }
+  .ez-step-btn.is-active {
+    background: var(--ez-brand);
+    border-color: var(--ez-brand);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(67, 56, 202, 0.24);
+  }
+  .ez-step-btn.is-done {
+    background: var(--ez-teal-soft);
+    border-color: var(--ez-teal);
+    color: var(--ez-teal);
+  }
+  .ez-step-emoji { font-size: 1.35rem; line-height: 1; }
+
+  /* Card & Speech Bubble */
+  .ez-stage {
+    display: none;
+    background: #fff;
+    border: 1px solid var(--ez-border);
+    border-radius: var(--ez-radius);
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    animation: ezFadeUp 0.28s ease;
+  }
+  .ez-stage.is-active { display: block; }
+  @keyframes ezFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .ez-bubble {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--ez-brand-soft);
+    border: 2px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .ez-mascot {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--ez-brand), var(--ez-teal));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(67, 56, 202, 0.25);
+  }
+  .ez-bubble-text { font-size: 1.02rem; line-height: 1.65; }
+  .ez-bubble-text strong { color: var(--ez-brand-dark); }
+
+  /* Interactive Visual Box */
+  .ez-visual-box {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .ez-visual-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--ez-teal);
+    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Interactive Grid */
+  .ez-grid {
+    border-collapse: collapse;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  .ez-grid th, .ez-grid td {
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 16px;
+    min-width: 78px;
+    text-align: center;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+  .ez-grid th { background: #e2e8f0; color: #334155; font-weight: 800; }
+  .ez-grid th.hl-head { background: var(--ez-brand); color: #fff; }
+  .ez-grid td.clickable { cursor: pointer; font-weight: 700; }
+  .ez-grid td.clickable:hover { background: var(--ez-brand-soft); transform: scale(1.03); }
+  .ez-grid td.is-picked { background: #c7d2fe; outline: 3px solid var(--ez-brand); outline-offset: -3px; color: var(--ez-brand-dark); }
+  .ez-grid td.is-scan { background: #fef08a !important; transform: scale(1.04); }
+  .ez-grid td.is-hit { background: #bbf7d0 !important; outline: 3px solid var(--ez-teal); font-weight: 800; }
+
+  /* Buttons */
+  .ez-btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; }
+  .ez-btn {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: var(--ez-ink);
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ez-btn:hover { border-color: var(--ez-brand); background: var(--ez-brand-soft); transform: translateY(-1px); }
+  .ez-btn.is-primary { background: var(--ez-brand); border-color: var(--ez-brand); color: #fff; }
+  .ez-btn.is-primary:hover { background: var(--ez-brand-dark); }
+  .ez-btn.is-teal { background: var(--ez-teal); border-color: var(--ez-teal); color: #fff; }
+  .ez-btn.is-active { background: var(--ez-brand); border-color: var(--ez-brand); color: #fff; }
+
+  /* Mini Game Box */
+  .ez-game {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border: 2px solid #fcd34d;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .ez-game-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #92400e;
+  }
+  .ez-feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: none;
+  }
+  .ez-feedback.show { display: block; animation: ezPop 0.3s ease; }
+  .ez-feedback.ok { background: #dcfce7; color: #166534; border: 2px solid #4ade80; }
+  .ez-feedback.hint { background: #fef3c7; color: #92400e; border: 2px solid #fbbf24; }
+  @keyframes ezPop { 0% { transform: scale(0.92); opacity: 0; } 60% { transform: scale(1.03); } 100% { transform: scale(1); opacity: 1; } }
+
+  /* Nav Footer */
+  .ez-nav-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ez-border);
+    flex-wrap: wrap;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  /* Wardrobe / X-Ray */
+  .ez-xray {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: #fff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1.5px solid #cbd5e1;
+  }
+  .ez-box-card {
+    padding: 12px 18px;
+    border-radius: 12px;
+    min-width: 150px;
+  }
+  .ez-formula-pill {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-weight: 800;
+    font-size: 1rem;
+    margin: 3px;
+  }
+  .ez-cheat {
+    margin-top: 22px;
+    background: #fff;
+    border: 1px solid var(--ez-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+  .ez-cheat summary { cursor: pointer; font-weight: 800; color: var(--ez-brand-dark); }
+  .ez-cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .ez-cheat-item {
+    background: #f8fafc;
+    border: 1px solid var(--ez-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+  @media (max-width: 700px) {
+    .ez-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ez-stage { padding: 16px; }
+    .ez-grid th, .ez-grid td { padding: 8px 10px; min-width: 58px; font-size: 0.86rem; }
+  }
+</style>
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">🎮 一步一步輕鬆自學 · HKDSE ICT 試算表</span>
+        <h1 style="margin-top:8px;">試算表與 XLOOKUP 輕鬆自學室</h1>
+      </div>
+      <a href="cha.4.html" class="ez-btn" style="text-decoration:none;">← 回 4. 試算表課頁</a>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <div class="ez-stars" id="ezStars">⭐ 已過關 0 / 6 關</div>
+    </div>
+  </section>
+
+  <!-- 6-Step Bar -->
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" onclick="goStep(1)"><span class="ez-step-emoji">🏢</span>1. 格子門牌</button>
+    <button class="ez-step-btn" onclick="goStep(2)"><span class="ez-step-emoji">👕</span>2. 數字變裝</button>
+    <button class="ez-step-btn" onclick="goStep(3)"><span class="ez-step-emoji">🧮</span>3. 自動計數</button>
+    <button class="ez-step-btn" onclick="goStep(4)"><span class="ez-step-emoji">🔒</span>4. 魔法鎖 $</button>
+    <button class="ez-step-btn" onclick="goStep(5)"><span class="ez-step-emoji">🔍</span>5. XLOOKUP</button>
+    <button class="ez-step-btn" onclick="goStep(6)"><span class="ez-step-emoji">📊</span>6. 圖表總結</button>
+  </nav>
+
+  <!-- ==================== STEP 1 ==================== -->
+  <section class="ez-stage is-active" id="ez-step-1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 1 步：認識 Excel 格子（就像大廈門牌！）</strong><br>
+        直行是 <strong>A、B、C（座數）</strong>，橫行是 <strong>1、2、3（樓層）</strong>。點一點下面的格子，看看門牌怎樣發亮！
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">👆 點擊任意格子試試看</div>
+      <div style="margin-bottom:10px;font-weight:800;font-size:1.05rem;">目前門牌（名稱方塊）：<span id="s1Addr" class="ez-formula-pill" style="background:#eef2ff;color:#312e81;">點一個格</span></div>
+      <table class="ez-grid" id="s1Grid">
+        <tr><th></th><th id="s1cA">A 座</th><th id="s1cB">B 座</th><th id="s1cC">C 座</th></tr>
+        <tr><th id="s1r1">1 樓</th><td class="clickable" onclick="pickS1('A',1,this)">🍎 蘋果</td><td class="clickable" onclick="pickS1('B',1,this)">🍌 香蕉</td><td class="clickable" onclick="pickS1('C',1,this)">🍊 橙</td></tr>
+        <tr><th id="s1r2">2 樓</th><td class="clickable" onclick="pickS1('A',2,this)">🥛 牛奶</td><td class="clickable" onclick="pickS1('B',2,this)">🍞 麵包</td><td class="clickable" onclick="pickS1('C',2,this)">🎁 寶箱</td></tr>
+        <tr><th id="s1r3">3 樓</th><td class="clickable" onclick="pickS1('A',3,this)">✏️ 鉛筆</td><td class="clickable" onclick="pickS1('B',3,this)">📘 筆記</td><td class="clickable" onclick="pickS1('C',3,this)">⭐ 貼紙</td></tr>
+      </table>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head">
+        <span>🎮 小遊戲：幫阿格搵門牌！</span>
+        <span id="g1Status">目標：點擊 <strong>C2</strong> 找到寶箱</span>
+      </div>
+      <div class="ez-feedback" id="g1Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <span style="color:var(--ez-muted);font-size:0.86rem;">小概念 1 / 6</span>
+      <button class="ez-btn is-primary" onclick="goStep(2)">明白啦！去第 2 關 ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 2 ==================== -->
+  <section class="ez-stage" id="ez-step-2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 2 步：幫數字換衫（格式 ≠ 真身）</strong><br>
+        加上 <strong>$</strong> 或 <strong>%</strong> 只是幫數字「換件衫」好看點，裡面真身沒有變！電話或學號開頭有 <strong>0</strong>，要設成<strong>「文字」</strong>才不會被吃掉。
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">👕 按下面按鈕幫 0.5 換衫，再看右邊 X 光機！</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn is-active" onclick="wearOutfit('raw', this)">原本樣子</button>
+        <button class="ez-btn" onclick="wearOutfit('pct', this)">穿百分比衫 (%)</button>
+        <button class="ez-btn" onclick="wearOutfit('hkd', this)">穿金錢衫 (HK$)</button>
+        <button class="ez-btn" onclick="wearOutfit('dec', this)">只看整數（藏起小數）</button>
+      </div>
+      <div class="ez-xray">
+        <div class="ez-box-card" style="background:#eef2ff;border:2px solid #4338ca;">
+          <div style="font-size:0.8rem;color:#4338ca;font-weight:700;">👀 螢幕看到的樣子</div>
+          <div id="s2Shown" class="mono" style="font-size:1.8rem;font-weight:800;color:#312e81;margin-top:4px;">0.5</div>
+        </div>
+        <div style="font-size:1.5rem;">🩻</div>
+        <div class="ez-box-card" style="background:#f0fdfa;border:2px solid #0f766e;">
+          <div style="font-size:0.8rem;color:#0f766e;font-weight:700;">🧠 電腦記住的真身</div>
+          <div class="mono" style="font-size:1.8rem;font-weight:800;color:#0f766e;margin-top:4px;">0.5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head"><span>🎮 小遊戲：這個資料應該設為「文字」定「數字」？</span></div>
+      <p style="margin:0 0 10px;font-weight:700;" id="g2Prompt">題目 1 / 2：學生編號 <span class="mono" style="background:#eef2ff;padding:2px 8px;border-radius:6px;">034930</span>（不想開頭的 0 消失！）</p>
+      <div class="ez-btn-row" style="justify-content:flex-start;">
+        <button class="ez-btn" onclick="ansG2('text')">🔤 設為「文字」格式</button>
+        <button class="ez-btn" onclick="ansG2('num')">🔢 設為「數字」格式</button>
+      </div>
+      <div class="ez-feedback" id="g2Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn is-primary" onclick="goStep(3)">明白啦！去第 3 關 ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 3 ==================== -->
+  <section class="ez-stage" id="ez-step-3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 3 步：自動計數機（公式由 = 開始）</strong><br>
+        只要開頭寫 <strong>=</strong>，Excel 就會自動幫你計數！改一改下面小食部價錢，右邊 4 條常用公式會<strong>即時跳動</strong>！
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🍱 互動小食部（按 + / - 改價錢，看公式自動變！）</div>
+      <table class="ez-grid" style="margin-bottom:14px;">
+        <tr><th>格子</th><th>小食</th><th>價錢 ($)</th><th>調整</th></tr>
+        <tr><td class="mono">B1</td><td>🍙 飯糰</td><td class="mono" id="s3v1">12</td><td><button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(0,-2)">-</button> <button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(0,2)">+</button></td></tr>
+        <tr><td class="mono">B2</td><td>🧃 果汁</td><td class="mono" id="s3v2">8</td><td><button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(1,-2)">-</button> <button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(1,2)">+</button></td></tr>
+        <tr><td class="mono">B3</td><td>🍮 布甸</td><td class="mono" id="s3v3">10</td><td><button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(2,-2)">-</button> <button class="ez-btn" style="padding:4px 10px;" onclick="chgS3(2,2)">+</button></td></tr>
+      </table>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;text-align:left;">
+        <div style="background:#fff;border:1.5px solid #c7d2fe;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:0.78rem;color:#4338ca;font-weight:700;">➕ 加起來（總數）</div>
+          <div class="mono" style="font-size:0.84rem;">=SUM(B1:B3)</div>
+          <div id="s3Sum" style="font-size:1.35rem;font-weight:800;color:#312e81;">$30</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid #99f6e4;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:0.78rem;color:#0f766e;font-weight:700;">⚖️ 平均每樣</div>
+          <div class="mono" style="font-size:0.84rem;">=AVERAGE(B1:B3)</div>
+          <div id="s3Avg" style="font-size:1.35rem;font-weight:800;color:#0f766e;">$10.0</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid #fde68a;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:0.78rem;color:#b45309;font-weight:700;">🏆 最貴那樣</div>
+          <div class="mono" style="font-size:0.84rem;">=MAX(B1:B3)</div>
+          <div id="s3Max" style="font-size:1.35rem;font-weight:800;color:#b45309;">$12</div>
+        </div>
+        <div style="background:#fff;border:1.5px solid #fecdd3;border-radius:12px;padding:10px 12px;">
+          <div style="font-size:0.78rem;color:#be123c;font-weight:700;">🎁 滿 $30 送貼紙？</div>
+          <div class="mono" style="font-size:0.8rem;">=IF(SUM>=30,"送!","差啲")</div>
+          <div id="s3If" style="font-size:1.2rem;font-weight:800;color:#be123c;">送貼紙！🎉</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head"><span>🎮 小遊戲：想找出全班「最高分」，應該用哪個函數？</span></div>
+      <div class="ez-btn-row" style="justify-content:flex-start;">
+        <button class="ez-btn mono" onclick="ansG3('SUM')">=SUM(A1:A10)</button>
+        <button class="ez-btn mono" onclick="ansG3('MAX')">=MAX(A1:A10)</button>
+        <button class="ez-btn mono" onclick="ansG3('MIN')">=MIN(A1:A10)</button>
+      </div>
+      <div class="ez-feedback" id="g3Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn is-primary" onclick="goStep(4)">明白啦！去第 4 關 ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 4 ==================== -->
+  <section class="ez-stage" id="ez-step-4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 4 步：魔法鎖 <span class="mono">$</span>（像大力膠紙黐實！）</strong><br>
+        往下拉公式時，格子會跟著往下滑。只要幫固定不變的折扣格加上 <strong>$</strong>（變成 <span class="mono">$E$1</span>），它就會被膠紙黐死不走位！
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 動畫比較：按按鈕看往下拉公式會發生什麼！</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="playLockDemo(false)">❌ 沒貼 $ 膠紙（往下拉！）</button>
+        <button class="ez-btn is-teal" onclick="playLockDemo(true)">✅ 貼上 $E$1 膠紙（往下拉！）</button>
+      </div>
+      <div id="s4AnimBox" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head"><span>🎮 小遊戲：全部零食都打 9 折（寫在 E1），想往下拉不走位，E1 要怎樣寫？</span></div>
+      <div class="ez-btn-row" style="justify-content:flex-start;">
+        <button class="ez-btn mono" onclick="ansG4('E1')">=B2*E1</button>
+        <button class="ez-btn mono" onclick="ansG4('$E$1')">=B2*$E$1</button>
+        <button class="ez-btn mono" onclick="ansG4('$B$2')">=$B$2*E1</button>
+      </div>
+      <div class="ez-feedback" id="g4Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn is-primary" onclick="goStep(5)">明白啦！去第 5 關 ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 5 ==================== -->
+  <section class="ez-stage" id="ez-step-5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 5 步：超能偵探 XLOOKUP（就像去名單搵人！）</strong><br>
+        告訴偵探 4 件事：<strong>① 搵邊個</strong>、<strong>② 去邊欄搵</strong>、<strong>③ 帶邊欄答案返嚟</strong>、<strong>④ 搵唔到顯示咩</strong>，它就會自動掃描幫你找出來！
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🔎 點選一個名字，觀看 XLOOKUP 偵探掃描動畫！</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn is-primary" onclick="runXAnim('小明')">🔍 搵「小明」</button>
+        <button class="ez-btn is-primary" onclick="runXAnim('小美')">🔍 搵「小美」</button>
+        <button class="ez-btn is-primary" onclick="runXAnim('阿強')">🔍 搵「阿強」</button>
+        <button class="ez-btn" onclick="runXAnim('阿偉')">❓ 搵「阿偉」（不在名單）</button>
+      </div>
+
+      <div style="margin:10px 0;">
+        <span class="ez-formula-pill" style="background:#eef2ff;color:#312e81;">=XLOOKUP(</span>
+        <span class="ez-formula-pill" id="xArg1" style="background:#fef3c7;color:#92400e;">"小明"</span>,
+        <span class="ez-formula-pill" style="background:#e0f2fe;color:#0369a1;">A2:A4</span>,
+        <span class="ez-formula-pill" style="background:#dcfce7;color:#166534;">B2:B4</span>,
+        <span class="ez-formula-pill" style="background:#fce7f3;color:#9d174d;">"查無此人"</span>
+        <span class="ez-formula-pill" style="background:#eef2ff;color:#312e81;">)</span>
+      </div>
+
+      <table class="ez-grid" id="xTable">
+        <tr><th>列</th><th>A 欄（名單）</th><th>B 欄（分數）</th></tr>
+        <tr id="xr0"><td class="mono">2</td><td id="xa0">小明</td><td id="xb0" class="mono">85 分</td></tr>
+        <tr id="xr1"><td class="mono">3</td><td id="xa1">小美</td><td id="xb1" class="mono">92 分</td></tr>
+        <tr id="xr2"><td class="mono">4</td><td id="xa2">阿強</td><td id="xb2" class="mono">78 分</td></tr>
+      </table>
+      <div id="xResultBanner" style="margin-top:12px;font-size:1.1rem;font-weight:800;color:#312e81;">👆 按上方按鈕派出偵探！</div>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head"><span>🎮 小遊戲：如果名單裡找不到「阿偉」，第 4 個參數 "查無此人" 會令格子顯示什麼？</span></div>
+      <div class="ez-btn-row" style="justify-content:flex-start;">
+        <button class="ez-btn" onclick="ansG5('na')">顯示難懂的 #N/A</button>
+        <button class="ez-btn" onclick="ansG5('msg')">溫柔顯示「查無此人」</button>
+        <button class="ez-btn" onclick="ansG5('zero')">自動變成 0</button>
+      </div>
+      <div class="ez-feedback" id="g5Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn is-primary" onclick="goStep(6)">明白啦！去最後一關 ➔</button>
+    </div>
+  </section>
+
+  <!-- ==================== STEP 6 ==================== -->
+  <section class="ez-stage" id="ez-step-6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🤖</div>
+      <div class="ez-bubble-text">
+        <strong>第 6 步：一秒看懂大堆數字（樞紐總表 ＋ 圖表）</strong><br>
+        <strong>樞紐分析表</strong>就像「自動分積木機」，把零散單據自動分類加總；再用<strong>圖表</strong>畫出來，一眼就知道誰最受歡迎！
+      </div>
+    </div>
+
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">📊 按按鈕切換圖表，看看哪種圖表最容易比大小／看比例！</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn is-active" onclick="drawEzChart('bar', this)">📊 直條圖（比高低）</button>
+        <button class="ez-btn" onclick="drawEzChart('pie', this)">🥧 圓形圖（看百分比）</button>
+        <button class="ez-btn" onclick="drawEzChart('line', this)">📈 折線圖（看每天變化）</button>
+      </div>
+      <div id="ezChartBox" style="margin-top:8px;"></div>
+      <p id="ezChartTip" style="margin:8px 0 0;font-weight:700;color:#0f766e;"></p>
+    </div>
+
+    <div class="ez-game">
+      <div class="ez-game-head"><span>🏆 終極通關題：想看「零用錢花在食物、交通、文具各佔多少百分比」，選哪種圖表最好？</span></div>
+      <div class="ez-btn-row" style="justify-content:flex-start;">
+        <button class="ez-btn" onclick="ansG6('pie')">🥧 圓形圖（Pie Chart）</button>
+        <button class="ez-btn" onclick="ansG6('line')">📈 折線圖（Line Chart）</button>
+      </div>
+      <div class="ez-feedback" id="g6Fb"></div>
+    </div>
+
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a href="practice.html?topic=cha-4" class="ez-btn is-teal" style="text-decoration:none;">🚀 去試算表練習區挑戰</a>
+    </div>
+  </section>
+
+  <!-- Optional collapsible quick reference for teachers / stronger students -->
+  <details class="ez-cheat">
+    <summary>📖 常用試算表函數速查卡（給想進階溫習的同學）</summary>
+    <div class="ez-cheat-grid">
+      <div class="ez-cheat-item"><strong class="mono">SUM(範圍)</strong><br>把全部數字加起來。</div>
+      <div class="ez-cheat-item"><strong class="mono">AVERAGE(範圍)</strong><br>計算平均數。</div>
+      <div class="ez-cheat-item"><strong class="mono">MAX / MIN(範圍)</strong><br>找出最大或最小值。</div>
+      <div class="ez-cheat-item"><strong class="mono">COUNT / COUNTA</strong><br>COUNT 只數數字；COUNTA 數全部非空格。</div>
+      <div class="ez-cheat-item"><strong class="mono">IF(條件, 對, 錯)</strong><br>按條件決定顯示哪個結果。</div>
+      <div class="ez-cheat-item"><strong class="mono">COUNTIF / SUMIF</strong><br>只數或只加符合條件的格。</div>
+      <div class="ez-cheat-item"><strong class="mono">XLOOKUP(搵, 邊欄, 帶邊欄, 搵唔到)</strong><br>新一代全能查找，左右上下都找得到。</div>
+      <div class="ez-cheat-item"><strong class="mono">$A$1（絕對參照）</strong><br>貼上「膠紙」鎖死欄和列，複製不走位。</div>
+    </div>
+  </details>
+
+</main>
+
+<script>
+(function() {
+  "use strict";
+  const doneSteps = new Set();
+  let curStep = 1;
+
+  function updateProgress() {
+    const pct = Math.max(16, Math.round((doneSteps.size / 6) * 100));
+    document.getElementById("ezBarFill").style.width = pct + "%";
+    document.getElementById("ezStars").textContent = `⭐ 已過關 ${doneSteps.size} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach((b, idx) => {
+      const n = idx + 1;
+      b.classList.toggle("is-active", n === curStep);
+      b.classList.toggle("is-done", doneSteps.has(n) && n !== curStep);
+    });
+  }
+
+  window.goStep = function(n) {
+    curStep = n;
+    document.querySelectorAll(".ez-stage").forEach((s, i) => s.classList.toggle("is-active", i + 1 === n));
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-feedback show " + (ok ? "ok" : "hint");
+    el.innerHTML = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+
+  /* Step 1: Cell Address */
+  window.pickS1 = function(col, row, td) {
+    document.querySelectorAll("#s1Grid th").forEach(h => h.classList.remove("hl-head"));
+    document.querySelectorAll("#s1Grid td").forEach(c => c.classList.remove("is-picked"));
+    document.getElementById("s1c" + col).classList.add("hl-head");
+    document.getElementById("s1r" + row).classList.add("hl-head");
+    td.classList.add("is-picked");
+    const addr = col + row;
+    document.getElementById("s1Addr").textContent = addr;
+    if (addr === "C2") {
+      showFb("g1Fb", true, "🎉 答對了！你一眼就找到 C 座 2 樓（C2）的寶箱！", 1);
+    } else {
+      showFb("g1Fb", false, `💡 你點了 ${addr}（${col} 座 ${row} 樓），寶箱在 <strong>C 座 2 樓（C2）</strong>，再點一次試試！`);
+    }
+  };
+
+  /* Step 2: Outfit / Format */
+  window.wearOutfit = function(mode, btn) {
+    btn.parentElement.querySelectorAll(".ez-btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    const map = { raw: "0.5", pct: "50%", hkd: "HK$0.50", dec: "1" };
+    document.getElementById("s2Shown").textContent = map[mode];
+  };
+  let g2Step = 1;
+  window.ansG2 = function(choice) {
+    if (g2Step === 1) {
+      if (choice === "text") {
+        g2Step = 2;
+        showFb("g2Fb", true, "🎉 做得好！設成「文字」就會原原本本保留開頭的 0！準備好答第 2 題嗎？");
+        document.getElementById("g2Prompt").innerHTML = '題目 2 / 2：測驗分數 <span class="mono" style="background:#eef2ff;padding:2px 8px;border-radius:6px;">85</span>（之後要拿來計平均分！）';
+      } else {
+        showFb("g2Fb", false, "💡 如果設為數字，Excel 會以為開頭的 0 多餘而刪掉變成 34930 喔！試試另一個按鈕～");
+      }
+    } else {
+      if (choice === "num") {
+        showFb("g2Fb", true, "🎉 兩題全對！要計數的用「數字」，編號/電話用「文字」，太厲害了！", 2);
+      } else {
+        showFb("g2Fb", false, "💡 分數需要用來加減平均，設成「數字」才能自動計算喔！");
+      }
+    }
+  };
+
+  /* Step 3: Live Bento Calculator */
+  const s3Vals = [12, 8, 10];
+  function renderS3() {
+    const sum = s3Vals[0] + s3Vals[1] + s3Vals[2];
+    const avg = (sum / 3).toFixed(1);
+    const max = Math.max(...s3Vals);
+    document.getElementById("s3v1").textContent = s3Vals[0];
+    document.getElementById("s3v2").textContent = s3Vals[1];
+    document.getElementById("s3v3").textContent = s3Vals[2];
+    document.getElementById("s3Sum").textContent = "$" + sum;
+    document.getElementById("s3Avg").textContent = "$" + avg;
+    document.getElementById("s3Max").textContent = "$" + max;
+    document.getElementById("s3If").textContent = sum >= 30 ? "送貼紙！🎉" : "差一點點～";
+  }
+  window.chgS3 = function(idx, delta) {
+    s3Vals[idx] = Math.max(2, Math.min(40, s3Vals[idx] + delta));
+    renderS3();
+  };
+  window.ansG3 = function(fn) {
+    if (fn === "MAX") showFb("g3Fb", true, "🎉 滿分！MAX 就是 Maximum（最大），一秒找出全班最高分！", 3);
+    else showFb("g3Fb", false, "💡 提示：SUM 是加總，MIN 是最小，想找「最高」要選哪個呢？");
+  };
+
+  /* Step 4: $ Lock Animation */
+  window.playLockDemo = function(locked) {
+    const box = document.getElementById("s4AnimBox");
+    if (!locked) {
+      box.innerHTML = `<table class="ez-grid">
+        <tr><th>商品</th><th>原價</th><th>往下拉後的公式</th><th>結果</th></tr>
+        <tr><td>薯片</td><td class="mono">$10</td><td class="mono">=B2*E1 (0.9)</td><td class="mono">$9</td></tr>
+        <tr style="background:#fef2f2;"><td>朱古力</td><td class="mono">$20</td><td class="mono" style="color:#dc2626;">=B3*E2 (空格 0!)</td><td class="mono" style="color:#dc2626;font-weight:800;">$0 😱 走位了！</td></tr>
+      </table>`;
+    } else {
+      box.innerHTML = `<table class="ez-grid">
+        <tr><th>商品</th><th>原價</th><th>貼上 $ 膠紙後的公式</th><th>結果</th></tr>
+        <tr style="background:#f0fdfa;"><td>薯片</td><td class="mono">$10</td><td class="mono">=B2*<strong>$E$1</strong></td><td class="mono" style="color:#0f766e;font-weight:800;">$9 ✅</td></tr>
+        <tr style="background:#f0fdfa;"><td>朱古力</td><td class="mono">$20</td><td class="mono">=B3*<strong>$E$1</strong> 🔒</td><td class="mono" style="color:#0f766e;font-weight:800;">$18 ✅ 穩陣！</td></tr>
+      </table>`;
+    }
+  };
+  window.ansG4 = function(ans) {
+    if (ans === "$E$1") showFb("g4Fb", true, "🎉 恭喜過關！貼上 $E$1 膠紙後，往下拉百行也不會走位！", 4);
+    else showFb("g4Fb", false, "💡 記得我們要鎖死「折扣格 E1」，所以在 E 和 1 前面都要加上 $ 喔！");
+  };
+
+  /* Step 5: XLOOKUP Detective Animation */
+  let xTimer = null;
+  window.runXAnim = function(name) {
+    if (xTimer) clearInterval(xTimer);
+    document.getElementById("xArg1").textContent = `"${name}"`;
+    const rows = [{ n: "小明", s: "85 分" }, { n: "小美", s: "92 分" }, { n: "阿強", s: "78 分" }];
+    const clearHL = () => {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById("xa" + i).classList.remove("is-scan", "is-hit");
+        document.getElementById("xb" + i).classList.remove("is-scan", "is-hit");
+      }
+    };
+    clearHL();
+    let i = 0;
+    const banner = document.getElementById("xResultBanner");
+    banner.textContent = `🔎 偵探出發！正在名單逐行搜尋「${name}」...`;
+    xTimer = setInterval(() => {
+      clearHL();
+      if (i < rows.length) {
+        document.getElementById("xa" + i).classList.add("is-scan");
+        if (rows[i].n === name) {
+          clearInterval(xTimer);
+          document.getElementById("xa" + i).classList.remove("is-scan");
+          document.getElementById("xa" + i).classList.add("is-hit");
+          document.getElementById("xb" + i).classList.add("is-hit");
+          banner.innerHTML = `✅ 找到了！「${name}」的分數是 <span style="color:#0f766e;font-size:1.3rem;">${rows[i].s}</span>！`;
+          return;
+        }
+        i++;
+      } else {
+        clearInterval(xTimer);
+        banner.innerHTML = `💬 掃描完畢找不到「${name}」，啟動第 4 參數顯示：<span style="color:#9d174d;">「查無此人」</span>！`;
+      }
+    }, 520);
+  };
+  window.ansG5 = function(ans) {
+    if (ans === "msg") showFb("g5Fb", true, "🎉 完全正確！XLOOKUP 的第 4 參數可以自訂溫柔提示，再也不怕看到 #N/A！", 5);
+    else showFb("g5Fb", false, "💡 看看上面粉紅色積木寫了什麼？找不到時會直接顯示我們寫好的文字喔！");
+  };
+
+  /* Step 6: Visual Charts */
+  window.drawEzChart = function(type, btn) {
+    if (btn) {
+      btn.parentElement.querySelectorAll(".ez-btn").forEach(b => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+    }
+    const box = document.getElementById("ezChartBox");
+    const tip = document.getElementById("ezChartTip");
+    if (type === "bar") {
+      box.innerHTML = `<svg viewBox="0 0 360 150" style="max-width:360px;width:100%;height:auto;">
+        <line x1="30" y1="120" x2="330" y2="120" stroke="#64748b" stroke-width="2"/>
+        <rect x="60" y="55" width="46" height="65" rx="6" fill="#4338ca"/><text x="83" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">65</text><text x="83" y="138" text-anchor="middle" font-size="12">🍎 蘋果</text>
+        <rect x="155" y="30" width="46" height="90" rx="6" fill="#0f766e"/><text x="178" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">90</text><text x="178" y="138" text-anchor="middle" font-size="12">🍌 香蕉</text>
+        <rect x="250" y="75" width="46" height="45" rx="6" fill="#d97706"/><text x="273" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">45</text><text x="273" y="138" text-anchor="middle" font-size="12">🍊 橙</text>
+      </svg>`;
+      tip.textContent = "📊 直條圖：一眼比高低，馬上看到香蕉賣得最多！";
+    } else if (type === "pie") {
+      box.innerHTML = `<svg viewBox="0 0 320 150" style="max-width:320px;width:100%;height:auto;">
+        <circle cx="95" cy="75" r="56" fill="#0f766e"/>
+        <path d="M95,75 L95,19 A56,56 0 0,1 148,93 Z" fill="#4338ca"/>
+        <path d="M95,75 L148,93 A56,56 0 0,1 65,122 Z" fill="#d97706"/>
+        <rect x="180" y="38" width="12" height="12" rx="3" fill="#0f766e"/><text x="198" y="48" font-size="12" font-weight="700">香蕉 45%</text>
+        <rect x="180" y="68" width="12" height="12" rx="3" fill="#4338ca"/><text x="198" y="78" font-size="12" font-weight="700">蘋果 32.5%</text>
+        <rect x="180" y="98" width="12" height="12" rx="3" fill="#d97706"/><text x="198" y="108" font-size="12" font-weight="700">橙 22.5%</text>
+      </svg>`;
+      tip.textContent = "🥧 圓形圖：像切薄餅一樣，一眼看清每項佔全部的百分比！";
+    } else {
+      box.innerHTML = `<svg viewBox="0 0 360 150" style="max-width:360px;width:100%;height:auto;">
+        <line x1="30" y1="120" x2="330" y2="120" stroke="#64748b" stroke-width="2"/>
+        <polyline points="60,95 140,70 220,80 300,32" fill="none" stroke="#4338ca" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="95" r="6" fill="#0f766e"/><text x="60" y="138" text-anchor="middle" font-size="11">星期一</text>
+        <circle cx="140" cy="70" r="6" fill="#0f766e"/><text x="140" y="138" text-anchor="middle" font-size="11">星期二</text>
+        <circle cx="220" cy="80" r="6" fill="#0f766e"/><text x="220" y="138" text-anchor="middle" font-size="11">星期三</text>
+        <circle cx="300" cy="32" r="6" fill="#0f766e"/><text x="300" y="138" text-anchor="middle" font-size="11">星期四</text>
+      </svg>`;
+      tip.textContent = "📈 折線圖：最適合看「隨時間上升或下降」的趨勢！";
+    }
+  };
+  window.ansG6 = function(ans) {
+    if (ans === "pie") showFb("g6Fb", true, "🏆 太棒了！全部 6 關通關成功！你已經掌握試算表與 XLOOKUP 的核心精髓！", 6);
+    else showFb("g6Fb", false, "💡 折線圖用來「看時間變化」；想看「各項佔全部幾多%」，選像切薄餅的圓形圖喔！");
+  };
+
+  window.addEventListener("load", function() {
+    renderS3();
+    playLockDemo(true);
+    drawEzChart("bar");
+    updateProgress();
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>

@@ -153,7 +153,7 @@ function syncProgress_(event) {
   if (googleIdentity && (!student.GoogleEmail || accountKey_(googleTeacherEmail_(student.GoogleEmail), settings.accountKeySecret) !== accountKey)) throw new Error('學生電郵配對已更改，請重新登入或聯絡老師。');
   const syncedAt = new Date();
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
+  lock.waitLock(25000);
   try {
     // Re-check after acquiring the same lock used by teacher binding corrections.
     const current = findStudentByAccountKey_(spreadsheet, accountKey);
@@ -342,6 +342,90 @@ function saveAssignmentProgress_(spreadsheet, studentId, items, syncedAt) {
   });
 }
 
+
+function computeLearningScore_(latestRow, dashRow) {
+  const visited = Number(latestRow && latestRow.VisitedLessons || (dashRow && dashRow.PagesVisited) || 0);
+  const attempts = Number(latestRow && latestRow.QuestionAttempts || (dashRow && dashRow.ExerciseAttempts) || 0);
+  const accuracy = Number(latestRow && latestRow.Accuracy || 0);
+  const minutes = Number(dashRow && dashRow.ActiveMinutes || 0);
+  const doneAssign = Number(dashRow && dashRow.AssignmentsCompleted || 0);
+  const totalAssign = Number(dashRow && dashRow.AssignmentsTotal || 0);
+  const visitPts = Math.min(25, visited * 2.5);
+  const attemptPts = Math.min(25, attempts * 1.25);
+  const accPts = Math.min(25, (accuracy / 100) * 25);
+  const engagePts = totalAssign > 0
+    ? Math.min(25, (doneAssign / totalAssign) * 25)
+    : Math.min(25, minutes * 0.5);
+  return Math.round(visitPts + attemptPts + accPts + engagePts);
+}
+
+function buildGroupAnalytics_(spreadsheet, studentId, groups) {
+  if (!groups || !groups.length) return [];
+  const allMembers = objects_(ensureSheet_(spreadsheet, SCHOOL_SYNC_SHEETS.groupMembers)).filter(row => truthy_(row.Active));
+  const activeStudents = new Set(objects_(ensureSheet_(spreadsheet, SCHOOL_SYNC_SHEETS.students))
+    .filter(row => String(row.Status || '').toUpperCase() === 'ACTIVE')
+    .map(row => String(row.StudentId || '')));
+  const latestMap = new Map(objects_(ensureSheet_(spreadsheet, SCHOOL_SYNC_SHEETS.latest)).map(row => [String(row.StudentId || ''), row]));
+  const dashMap = new Map(objects_(ensureSheet_(spreadsheet, SCHOOL_SYNC_SHEETS.dashboard)).map(row => [String(row.StudentId || ''), row]));
+
+  return groups.map(group => {
+    const memberIds = Array.from(new Set(allMembers
+      .filter(row => String(row.GroupId || '') === group.groupId && activeStudents.has(String(row.StudentId || '')))
+      .map(row => String(row.StudentId || ''))));
+    if (!memberIds.includes(studentId)) memberIds.push(studentId);
+    const records = memberIds.map(id => {
+      const l = latestMap.get(id) || null;
+      const d = dashMap.get(id) || null;
+      const score = computeLearningScore_(l, d);
+      return {
+        id,
+        synced: Boolean(l || (d && (Number(d.ActiveMinutes || 0) > 0 || Number(d.ExerciseAttempts || 0) > 0))),
+        score,
+        visitedLessons: Number(l && l.VisitedLessons || (d && d.PagesVisited) || 0),
+        questionAttempts: Number(l && l.QuestionAttempts || (d && d.ExerciseAttempts) || 0),
+        accuracy: Math.round(Number(l && l.Accuracy || 0)),
+        activeMinutes: Math.round(Number(d && d.ActiveMinutes || 0))
+      };
+    });
+    records.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || b.questionAttempts - a.questionAttempts);
+    const mine = records.find(r => r.id === studentId) || { score: 0, visitedLessons: 0, questionAttempts: 0, accuracy: 0, activeMinutes: 0 };
+    const betterCount = records.filter(r => r.score > mine.score).length;
+    const myRank = betterCount + 1;
+    const n = records.length || 1;
+    const lowerOrEqual = records.filter(r => r.score <= mine.score).length;
+    const myPercentile = Math.round((lowerOrEqual / n) * 100);
+    const avg = fn => Math.round(records.reduce((s, r) => s + fn(r), 0) / n);
+    const buckets = [0, 0, 0, 0, 0];
+    records.forEach(r => { buckets[Math.min(4, Math.floor(Math.max(0, r.score) / 20))] += 1; });
+    const myBucket = Math.min(4, Math.floor(Math.max(0, mine.score) / 20));
+    return {
+      groupId: group.groupId,
+      groupName: group.name,
+      memberCount: n,
+      syncedCount: records.filter(r => r.synced).length,
+      myRank,
+      myPercentile,
+      myScore: mine.score,
+      groupAvgScore: avg(r => r.score),
+      groupTopScore: records[0] ? records[0].score : 0,
+      myBucket,
+      distribution: buckets,
+      myMetrics: {
+        visitedLessons: mine.visitedLessons,
+        questionAttempts: mine.questionAttempts,
+        accuracy: mine.accuracy,
+        activeMinutes: mine.activeMinutes
+      },
+      groupAvgMetrics: {
+        visitedLessons: avg(r => r.visitedLessons),
+        questionAttempts: avg(r => r.questionAttempts),
+        accuracy: avg(r => r.accuracy),
+        activeMinutes: avg(r => r.activeMinutes)
+      }
+    };
+  });
+}
+
 function buildSchoolData_(spreadsheet, studentId) {
   const student = objects_(spreadsheet.getSheetByName(SCHOOL_SYNC_SHEETS.students.name)).find(row => row.StudentId === studentId);
   if (!student) throw new Error('找不到學生資料。');
@@ -371,11 +455,13 @@ function buildSchoolData_(spreadsheet, studentId) {
         required: truthy_(item.Required), directUrl: safeSiteUrl_(item.DirectUrl)
       }))
     }));
+  const groupAnalytics = buildGroupAnalytics_(spreadsheet, studentId, groups);
   return {
     schemaVersion: 1,
     student: { studentId, className: safeText_(student.Class, 20), classNo: safeText_(student.ClassNo, 12), chineseName: safeText_(student.ChineseName, 60), englishName: safeText_(student.EnglishName, 80) },
     groups,
     assignments,
+    groupAnalytics,
     issuedAt: new Date().toISOString()
   };
 }

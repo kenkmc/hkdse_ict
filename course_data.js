@@ -21,7 +21,7 @@ const siteConfig = {
         layeredLearning: true,
         tieredAssignments: 78,
         multimediaLessons: true,
-        interactiveLessonGames: 7,
+        interactiveLessonGames: 26,
         answerUpgradeLab: true,
         progressTracking: true,
         progressStorage: "local-only"
@@ -169,7 +169,7 @@ const courseData = [
     },
     {
         id: "core-d",
-        sectionTitle: "必修部分 D - 運算思維與程式編寫",
+        sectionTitle: "必修部分 D - 計算思維與程式編寫",
         sectionCode: "Core D",
         kind: "course",
         color: "bg-violet-50 text-violet-700",
@@ -215,7 +215,7 @@ const courseData = [
     },
     {
         id: "core-e",
-        sectionTitle: "必修部分 E - 資訊及通訊科技的社會影響",
+        sectionTitle: "必修部分 E - 資訊及通訊科技對社會的影響",
         sectionCode: "Core E",
         kind: "course",
         color: "bg-rose-50 text-rose-700",
@@ -267,7 +267,7 @@ const courseData = [
     },
     {
         id: "elective-b",
-        sectionTitle: "選修部分 B - 網頁應用程式開發",
+        sectionTitle: "選修部分 B - 網絡應用程式開發",
         sectionCode: "Paper 2B",
         recommendedHours: 38,
         selectionNote: "三選二",
@@ -363,6 +363,15 @@ const courseData = [
                 type: "tool",
                 syllabusRef: "Paper 1 / Paper 2",
                 tags: ["DSE", "題庫", "評分準則", "圖像題", "資料回應", "練習"]
+            },
+            {
+                id: "tool-xlookup-lab",
+                title: "試算表與 XLOOKUP 互動溫習實驗室",
+                file: "spreadsheet_xlookup_lab.html",
+                desc: "8 大互動模組：54 條函數即時沙盒、XLOOKUP 深度實驗、儲存格參照、模擬分析、樞紐分析表及 DSE 題庫",
+                type: "tool",
+                syllabusRef: "A(d) · 試算表 & XLOOKUP",
+                tags: ["試算表", "Excel", "XLOOKUP", "函數", "模擬分析", "樞紐分析表"]
             },
             {
                 id: "tool-sql-simulator",

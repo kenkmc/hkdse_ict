@@ -68,11 +68,15 @@ function googleHash_(value) {
 
 function googleRandom_() { return Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, ''); }
 
-/** Bind state/tickets to the native Workspace session without using its email as the OAuth identity. */
+/** Bind state/tickets to the native Workspace session when present; allow cross-site POST under Anyone deployment via PKCE + 256-bit single-use token. */
 function googleCallerKey_() {
   const key = String(Session.getTemporaryActiveUserKey() || '');
-  if (!key) throw new Error('無法確認本次 Google 工作階段，請使用只登入校園帳戶的瀏覽器再試。');
-  return googleHash_(key);
+  return key ? googleHash_(key) : '';
+}
+
+function googleCallerMismatch_(expectedKey) {
+  const currentKey = googleCallerKey_();
+  return Boolean(expectedKey && currentKey && expectedKey !== currentKey);
 }
 
 function googleLoginPage_(test) {
@@ -101,7 +105,7 @@ function googleOAuthCallback_(event) {
     const stored = cache.get(stateKey);
     if (!stored) throw new Error('Google 登入已逾時或已使用，請重新開始。');
     const value = JSON.parse(stored);
-    if (value.callerKey !== googleCallerKey_()) throw new Error('登入工作階段不相符，請在原本的瀏覽器重新開始登入。');
+    if (googleCallerMismatch_(value.callerKey)) throw new Error('登入工作階段不相符，請在原本的瀏覽器重新開始登入。');
     cache.remove(stateKey); // One-use state, including cancellation and failed exchanges.
     return value;
   });
@@ -139,6 +143,9 @@ function googleOAuthCallback_(event) {
       if (matches[0].AccountKey && matches[0].AccountKey !== accountKey) throw new Error('名冊綁定不一致，請通知老師在後台修正電郵。');
       writeStudentFields_(spreadsheet.getSheetByName('Students'), matches[0].rowNumber, { AccountKey: accountKey });
       return googleConnectedPage_(spreadsheet, matches[0], identity);
+    }
+    if (matches.length === 0 && email === String(Session.getEffectiveUser().getEmail() || '').trim().toLowerCase()) {
+      return page_('已偵測到部署老師帳戶', '你目前開啟的是學生登入入口，因此系統會要求未在名冊中的帳戶配對班別及學號。<br>老師管理組別、課業與數據分析，請直接前往老師管理介面。', config.redirectUri + '?admin=1', '前往老師管理介面');
     }
     const ticket = googleRandom_();
     cache.put('google-register-' + googleHash_(ticket), JSON.stringify(identity), 600);
@@ -183,7 +190,7 @@ function registerGoogleStudent_(event) {
     const stored = cache.get(key);
     if (!stored) throw new Error('首次配對已逾時或已使用，請重新登入。');
     const identity = JSON.parse(stored);
-    if (identity.callerKey !== googleCallerKey_() || identity.authEpoch !== PropertiesService.getScriptProperties().getProperty('GOOGLE_LOGIN_EPOCH')) throw new Error('登入工作階段已更改，請重新登入。');
+    if (googleCallerMismatch_(identity.callerKey) || identity.authEpoch !== PropertiesService.getScriptProperties().getProperty('GOOGLE_LOGIN_EPOCH')) throw new Error('登入工作階段已更改，請重新登入。');
     if (input.confirmOwnRoster !== 'yes') throw new Error('請先確認這是自己的名冊。');
     const className = String(input.className || '').trim().toUpperCase();
     const classNo = String(input.classNo || '').trim();
@@ -218,7 +225,7 @@ function verifyGoogleConnection_(token) {
   const stored = CacheService.getScriptCache().get(cacheKey);
   if (!stored) throw new Error('Google 登入連接已過期，請重新登入。');
   const identity = JSON.parse(stored);
-  if (identity.authMode !== 'google' || identity.authEpoch !== PropertiesService.getScriptProperties().getProperty('GOOGLE_LOGIN_EPOCH') || identity.callerKey !== googleCallerKey_()) throw new Error('Google 登入工作階段已更改，請重新登入。');
+  if (identity.authMode !== 'google' || identity.authEpoch !== PropertiesService.getScriptProperties().getProperty('GOOGLE_LOGIN_EPOCH') || googleCallerMismatch_(identity.callerKey)) throw new Error('Google 登入工作階段已更改，請重新登入。');
   return Object.assign(identity, { cacheKey });
 }
 

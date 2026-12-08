@@ -40,7 +40,7 @@
         ? ""
         : '<a class="platform-action platform-action-primary" href="practice.html">DSE 練習</a>';
     const manualId = currentItem?.type === "lesson" ? currentItem.id : ({
-        "tool-sba-prep":"tool-sba-prep", "tool-sql-simulator":"ea-2",
+        "tool-sba-prep":"tool-sba-prep", "tool-xlookup-lab":"cha-4", "tool-sql-simulator":"ea-2",
         "tool-python-converter":"chd-3", "tool-pki-lab":"chc-5"
     })[currentItem?.id];
     const manualAction = `<a class="platform-action" href="course-manual/index.html${manualId ? '?unit=' + manualId : ''}">${manualId ? '本課課文與教學' : '課文與教學'}</a>`;

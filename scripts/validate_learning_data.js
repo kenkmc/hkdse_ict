@@ -20,13 +20,32 @@ let layeredLessonCount = 0;
 let dseFocusCount = 0;
 let lessonGameCount = 0;
 const expectedGames = new Map([
+    ["cha-1", "sequence-lab"],
+    ["cha-2", "concept-match"],
+    ["cha-3", "scenario-quest"],
     ["cha-4", "formula-detective"],
+    ["cha-5", "concept-match"],
     ["chb-1", "cpu-cycle-race"],
+    ["chb-2", "sequence-lab"],
     ["chc-1", "network-builder"],
+    ["chc-2", "sequence-lab"],
+    ["chc-3", "concept-match"],
+    ["chc-4", "concept-match"],
     ["chc-5", "cyber-defense"],
+    ["chd-1", "sequence-lab"],
     ["chd-2", "trace-debugger"],
+    ["chd-3", "concept-match"],
+    ["chd-4", "scenario-quest"],
+    ["che-1", "scenario-quest"],
+    ["che-2", "concept-match"],
+    ["che-3", "scenario-quest"],
+    ["ea-1", "concept-match"],
     ["ea-2", "sql-missions"],
-    ["ec-1", "algorithm-arena"]
+    ["ea-3", "sequence-lab"],
+    ["eb-1", "scenario-quest"],
+    ["eb-2", "concept-match"],
+    ["ec-1", "algorithm-arena"],
+    ["ec-2", "sequence-lab"]
 ]);
 
 if (!learning?.pages) {

@@ -216,3 +216,18 @@ body.maximized > .platform-footer { display: none; }
 @media (prefers-reduced-motion: reduce) {
     .platform-action { transition: none; }
 }
+
+/* === Unified Site-Wide Design Tokens & Consistency (2026-12-03) === */
+body.platform-page {
+    font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: var(--platform-soft);
+    color: var(--platform-ink);
+}
+
+/* Harmonize legacy per-page headers directly below .platform-shell-nav */
+body.platform-page > header.bg-indigo-700,
+body.platform-page > header.bg-blue-700,
+body.platform-page > header.bg-slate-800 {
+    background: linear-gradient(120deg, #312e81, #4338ca 65%, #0f766e) !important;
+    border-bottom: 1px solid rgb(255 255 255 / 0.14);
+}

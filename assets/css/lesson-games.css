@@ -215,3 +215,44 @@
         animation: none !important;
     }
 }
+
+/* === Unified Styles for All-26 Interactive Games & Flow Animations (2026-12-03) === */
+.lg-match-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 12px; }
+.lg-match-col { display: flex; flex-direction: column; gap: 8px; }
+.lg-col-title { margin: 0 0 4px; font-size: 0.85rem; font-weight: 800; color: #312e81; }
+.lg-match-btn, .lg-quest-opt {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #cbd5e1; background: #ffffff; color: #172033;
+    font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: all 0.16s ease;
+}
+.lg-match-btn:hover:not(:disabled), .lg-quest-opt:hover { border-color: #4338ca; background: #eef2ff; }
+.lg-match-btn.is-selected { border-color: #4338ca; background: #e0e7ff; box-shadow: 0 0 0 2px rgba(67,56,202,0.22); }
+.lg-match-btn.is-matched, .lg-quest-opt.is-ok { border-color: #0f766e; background: #ecfdf5; color: #065f46; font-weight: 700; }
+.lg-quest-opt.is-wrong { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+.lg-seq-pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 12px; }
+.lg-seq-node { flex: 1 1 130px; padding: 8px 10px; border-radius: 10px; background: #ffffff; border: 2px solid #cbd5e1; font-size: 0.84rem; transition: all 0.25s ease; }
+.lg-seq-node.is-pulse { border-color: #4338ca; background: #eef2ff; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(67,56,202,0.18); }
+.lg-seq-node.is-ok { border-color: #0f766e; background: #f0fdfa; }
+.lg-seq-num { display: block; font-size: 0.72rem; font-weight: 800; color: #4338ca; }
+.lg-seq-arrow { font-weight: 800; color: #64748b; }
+.lg-seq-list { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.lg-seq-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; background: #ffffff; transition: all 0.2s ease; }
+.lg-seq-item.is-pulse { border-color: #4338ca; background: #eef2ff; }
+.lg-seq-item.is-ok { border-color: #0f766e; background: #f0fdfa; }
+.lg-seq-item.is-wrong { border-color: #dc2626; background: #fef2f2; }
+.lg-seq-copy p { margin: 4px 0 0; font-size: 0.84rem; color: #475569; }
+.lg-seq-controls { display: flex; gap: 6px; flex-shrink: 0; }
+.lg-seq-controls button, .lg-seq-actions button { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #172033; font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; min-height: 36px; }
+.lg-seq-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.lg-btn-primary { background: #4338ca !important; border-color: #4338ca !important; color: #ffffff !important; }
+.lg-btn-primary:hover:not(:disabled) { background: #312e81 !important; }
+.lg-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.lg-quest-bar { height: 8px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-bottom: 10px; }
+.lg-quest-fill { height: 100%; background: linear-gradient(90deg, #4338ca, #0f766e); transition: width 0.3s ease; }
+.lg-quest-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.85rem; color: #4338ca; margin-bottom: 8px; }
+.lg-quest-prompt { font-weight: 700; margin: 0 0 10px; color: #172033; }
+.lg-quest-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.lg-feedback-box { padding: 10px 14px; border-radius: 10px; border-left: 4px solid #4338ca; background: #eef2ff; font-size: 0.88rem; color: #1e293b; }
+.lg-feedback-box.is-complete { border-left-color: #0f766e; background: #f0fdfa; }
+.lg-feedback-box p { margin: 4px 0; }

@@ -112,3 +112,25 @@
 @media print {
     .school-sync-reminder, .school-sync-actions { display: none !important; }
 }
+
+/* === Student Group Visual Analytics (2026-12-08) === */
+.school-analytics-section { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+.sga-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sga-tab { padding: 6px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff; color: #334155; font: 700 12px/1.2 "Noto Sans TC", sans-serif; cursor: pointer; }
+.sga-tab.is-active { background: #4338ca; border-color: #4338ca; color: #fff; }
+.sga-group-pill { font-size: 13px; color: #334155; margin-bottom: 10px; }
+.sga-rank-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(120deg, #eef2ff, #f0fdfa); border: 1.5px solid #c7d2fe; margin-bottom: 12px; }
+.sga-rank-num { font-size: 16px; font-weight: 800; color: #312e81; }
+.sga-rank-num strong { font-size: 28px; color: #4338ca; }
+.sga-rank-num small { font-size: 13px; color: #64748b; }
+.sga-rank-meta { font-size: 13px; color: #0f766e; font-weight: 700; }
+.sga-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.sga-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+.sga-card h4 { margin: 0 0 8px; font-size: 13px; color: #312e81; font-weight: 800; }
+.sga-svg { display: block; width: 100%; height: auto; }
+.sga-comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.sga-comp-head { display: flex; justify-content: space-between; font-size: 12px; color: #334155; margin-bottom: 5px; }
+.sga-bar-track { height: 9px; border-radius: 99px; background: #e2e8f0; overflow: hidden; margin-bottom: 4px; }
+.sga-bar-track.is-avg { height: 6px; }
+.sga-bar-me { height: 100%; background: linear-gradient(90deg, #4338ca, #0f766e); border-radius: 99px; }
+.sga-bar-avg { height: 100%; background: #94a3b8; border-radius: 99px; }
