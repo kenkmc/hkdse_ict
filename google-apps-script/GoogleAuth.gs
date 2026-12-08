@@ -144,6 +144,9 @@ function googleOAuthCallback_(event) {
       writeStudentFields_(spreadsheet.getSheetByName('Students'), matches[0].rowNumber, { AccountKey: accountKey });
       return googleConnectedPage_(spreadsheet, matches[0], identity);
     }
+    if (matches.length === 0 && email === String(Session.getEffectiveUser().getEmail() || '').trim().toLowerCase()) {
+      return page_('已偵測到部署老師帳戶', '你目前開啟的是學生登入入口，因此系統會要求未在名冊中的帳戶配對班別及學號。<br>老師管理組別、課業與數據分析，請直接前往老師管理介面。', config.redirectUri + '?admin=1', '前往老師管理介面');
+    }
     const ticket = googleRandom_();
     cache.put('google-register-' + googleHash_(ticket), JSON.stringify(identity), 600);
     return googleRegistrationPage_(students, identity, ticket);

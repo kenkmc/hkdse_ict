@@ -77,7 +77,7 @@ const descriptions = {
 const labels = {StudentId:'學生',Class:'班別',ClassNo:'學號',ChineseName:'中文姓名',EnglishName:'英文姓名',Status:'狀態',FirstLinkedAt:'首次連接',LastLoginAt:'最近登入',GroupId:'群組',GroupName:'群組名稱',GroupType:'群組類型',AcademicYear:'學年',Active:'啟用',RecordKey:'紀錄代碼',AssignmentId:'課業',Title:'課業名稱',Instructions:'指示',StartAt:'開始時間',DueAt:'截止時間',TargetType:'派發類型',TargetId:'派發對象',ItemId:'要求代碼',ItemOrder:'排序',RequirementType:'要求類型',ResourceId:'教材／範圍',TargetValue:'目標值',MinimumPercentage:'最低百分比',Required:'必須完成',DirectUrl:'教材連結',CompletedItems:'已完成項目',TotalItems:'項目總數',Percentage:'完成／得分 %',LastSyncedAt:'最近同步',CompletedAt:'完成時間',SyncedAt:'同步時間',LastActivityAt:'最近活動',VisitedLessons:'已瀏覽課題',QuestionAttempts:'作答次數',Accuracy:'正確率 %',DueReviews:'到期重練',CompletedLayers:'分層完成',CompletedGames:'遊戲完成',MockAttempts:'模擬考次數',LatestTopicId:'最近課題',WeakestTopicId:'較弱課題',WeakestTopicPercentage:'較弱課題 %',ClientSchemaVersion:'資料版本',TopicId:'課題',Attempts:'次數',Score:'得分',MaxScore:'滿分',Correct:'答對',SessionId:'學習時段',StartedAt:'開始時間',LastActiveAt:'最近活動',ActiveSeconds:'有效秒數',PageCount:'瀏覽數',PageId:'頁面',FirstOpenedAt:'首次瀏覽',ViewCount:'瀏覽次數',AttemptId:'練習代碼',ActivityType:'練習類型',ExerciseId:'練習',AttemptedAt:'作答時間',ActiveMinutes:'有效分鐘',PagesVisited:'頁面紀錄數',ExerciseAttempts:'練習次數',AssignmentsCompleted:'完成課業',AssignmentsTotal:'已同步課業',OverdueAssignments:'已同步逾期課業'};
 const enums = {Status:[['ACTIVE','啟用'],['INACTIVE','停用']],GroupType:[['CUSTOM','年級／班別／自訂'],['LEVEL','程度：高／中／低'],['ELECTIVE','選修 A／B／C']],TargetType:[['GROUP','群組'],['STUDENT','指定學生'],['ALL','全體學生']],RequirementType:[['VISIT_PAGE','瀏覽教材頁面'],['ACTIVE_MINUTES','有效學習分鐘'],['PRACTICE_ATTEMPTS','練習次數'],['MIN_ACCURACY','正確率'],['COMPLETE_LAYER','完成分層課業'],['COMPLETE_GAME','完成課題遊戲'],['MOCK_ATTEMPT','完成模擬考']]};
 const statusNames={ACTIVE:'啟用',INACTIVE:'停用',DRAFT:'草稿',PUBLISHED:'已發佈',ARCHIVED:'已封存',NOT_STARTED:'未開始',IN_PROGRESS:'進行中',COMPLETED:'已完成'};
-const state = {table:'dashboard',page:1,pageSize:50,total:0,rows:[],tables:[],lookups:{students:[],groups:[],members:[],assignments:[]},resources:[],token:'',studentId:'',undo:'',busy:false,editor:null,dirty:false,preview:!window.google?.script?.run};
+const state = {table:'dashboard',page:1,pageSize:50,total:0,rows:[],tables:[],lookups:{students:[],groups:[],members:[],assignments:[]},resources:[],token:'',studentId:'',undo:'',busy:false,lastAnalytics:null,editor:null,dirty:false,preview:!window.google?.script?.run};
 const pageCache = new Map(); // Private data stays in this tab's memory, expires after 30 seconds.
 const PAGE_CACHE_MS = 30000;
 const $ = id => document.getElementById(id);
@@ -101,7 +101,13 @@ function renderActions(){
   if(model?.editable.length)container.append(button('＋ 新增',()=>openEditor(null),'primary'));
   if(state.table==='students'){container.append(button('貼上名冊',openImport));const link=document.createElement('a');link.className='button';link.textContent='Google 登入設定';link.href=state.authSettingsUrl||'#';container.append(link);}
   if(['groups','groupMembers'].includes(state.table))container.append(button('批量加入成員',()=>openMembers(),'primary'));
-  if(state.table==='dashboard')container.append(button('更新班級摘要',()=>action('teacherAdminRefresh',{})));
+  if(state.table==='dashboard'){
+    container.append(button('📥 匯出目前分析 (CSV)',()=>exportCurrentAnalyticsCsv(),'primary'));
+    container.append(button('📊 匯出全部組別統計 (CSV)',()=>exportAllGroupsCsv()));
+    container.append(button('🖨️ 列印／PDF 報告',()=>printAnalyticsReport()));
+    container.append(button('更新班級摘要',()=>action('teacherAdminRefresh',{})));
+  }
+  if(state.table==='groups')container.append(button('📊 匯出全部組別統計 (CSV)',()=>exportAllGroupsCsv()));
   if(state.undo)container.append(button('復原移除',()=>action('teacherAdminUndo',{undo:state.undo}),''));
   container.append(button('重新整理',()=>loadRows({force:true})));
 }
@@ -162,10 +168,84 @@ function renderRows(){
 }
 function updatePager(){const pages=Math.max(1,Math.ceil(state.total/state.pageSize));$('page-label').textContent=`${state.page} / ${pages}`;$('row-count').textContent=`符合篩選 ${state.total} 筆${Number.isInteger(state.studentCount)?` · ${state.studentCount} 位學生`:''} · 本頁 ${state.rows.length} 筆`;$('prev-page').disabled=state.page<=1;$('next-page').disabled=state.page>=pages;}
 
+
+function csvCell(v){
+  const s=String(v ?? '').replace(/"/g,'""');
+  return /[",\n\r]/.test(s)?`"${s}"`:s;
+}
+function downloadCsv(filename, rows){
+  const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function dateStamp(){
+  const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+function exportCurrentAnalyticsCsv(){
+  const a=state.lastAnalytics;
+  if(!a||!a.totalStudents){notify('目前篩選沒有可匯出的統計數據。',true);return;}
+  const gId=$('relation-filter').dataset.type==='groups'?$('relation-filter').value:'';
+  const gName=gId?(state.lookups.groups.find(g=>g.id===gId)?.name||gId):($('class-filter').value||'全校');
+  const rows=[
+    ['HKDSE ICT 組別／班別數據分析報告'],
+    ['檢視範圍',gName,'匯出時間',new Date().toLocaleString('zh-HK')],
+    [],
+    ['總人數','已同步人數','平均綜合分(0-100)','平均正確率(%)','平均有效學習(分鐘)','平均練習次數','已完成課業人數','進行中人數','逾期人數','未開始人數'],
+    [a.totalStudents,a.syncedStudents,a.avgScore,a.avgAccuracy,a.avgMinutes,a.avgAttempts,a.completion.completed,a.completion.inProgress,a.completion.overdue,a.completion.notStarted],
+    [],
+    ['分數區間分佈','0-19分','20-39分','40-59分','60-79分','80-100分'],
+    ['人數',...a.scoreBuckets],
+    [],
+    ['組內排名','班別','學號','姓名','綜合學習分數','答題正確率(%)','練習次數','已瀏覽課數','有效學習(分鐘)','已完成課業','已同步課業總數','已同步']
+  ];
+  a.ranking.forEach((st,i)=>rows.push([i+1,st.className,st.classNo,st.name,st.score,st.accuracy,st.attempts,st.pagesVisited,st.activeMinutes,st.doneA,st.totA,st.synced?'是':'否']));
+  downloadCsv(`HKDSE_ICT_${gName}_數據分析_${dateStamp()}.csv`,rows);
+  notify(`已匯出「${gName}」統計數據與排名（CSV，支援 Excel 直接開啟）。`);
+}
+async function exportAllGroupsCsv(){
+  if(state.busy)return;
+  setBusy(true);notify('正在彙總全部組別統計數據……');
+  try{
+    const data=await rpc('teacherAdminExportGroups',{});
+    const rows=[
+      ['HKDSE ICT 全部組別統計與數據分析總覽'],
+      ['匯出時間（香港）',data.exportedAt],
+      [],
+      ['=== 一、各組別統計摘要 ==='],
+      ['組別名稱','組別類型','學年','總人數','已同步人數','同步率(%)','平均綜合分','中位數','最高分','最低分','平均正確率(%)','平均有效分鐘','平均練習次數','平均瀏覽課數','已完成人數','進行中人數','逾期人數','未開始人數','0-19分','20-39分','40-59分','60-79分','80-100分']
+    ];
+    (data.groupSummary||[]).forEach(g=>rows.push([
+      g.groupName,g.groupType,g.academicYear,g.memberCount,g.syncedCount,g.syncRatePct,
+      g.avgScore,g.medianScore,g.topScore,g.lowScore,g.avgAccuracy,g.avgMinutes,g.avgAttempts,g.avgPages,
+      g.completedCount,g.inProgressCount,g.overdueCount,g.notStartedCount,...(g.scoreBuckets||[0,0,0,0,0])
+    ]));
+    rows.push([],['=== 二、各組別學生排名明細 ==='],['組別名稱','組內排名','班別','學號','中文姓名','英文姓名','綜合分數','正確率(%)','有效學習(分鐘)','已瀏覽課數','練習次數','完成課業','課業總數','逾期課業','已同步']);
+    (data.memberDetails||[]).forEach(m=>rows.push([
+      m.groupName,m.rank,m.className,m.classNo,m.chineseName,m.englishName,
+      m.score,m.accuracy,m.activeMinutes,m.pagesVisited,m.attempts,
+      m.assignmentsCompleted,m.assignmentsTotal,m.overdueAssignments,m.synced?'是':'否'
+    ]));
+    downloadCsv(`HKDSE_ICT_全部組別統計分析_${dateStamp()}.csv`,rows);
+    notify(`已匯出全部 ${data.groupSummary?.length||0} 個組別的統計摘要與學生明細（CSV）。`);
+  }catch(error){notify(error.message,true);}finally{setBusy(false);}
+}
+function printAnalyticsReport(){
+  const box=$('teacher-analytics');
+  if(!box||box.hidden){notify('目前沒有可列印的圖表數據。',true);return;}
+  const gId=$('relation-filter').dataset.type==='groups'?$('relation-filter').value:'';
+  const gName=gId?(state.lookups.groups.find(g=>g.id===gId)?.name||gId):($('class-filter').value||'全校');
+  const w=window.open('','_blank');
+  if(!w){notify('瀏覽器封鎖了彈出視窗，請允許彈出視窗後再試。',true);return;}
+  w.document.write(`<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>HKDSE ICT 數據分析報告 - ${esc(gName)}</title><style>body{font-family:"Noto Sans TC",system-ui,sans-serif;color:#172033;margin:24px}h1{font-size:20px;margin:0 0 6px}.meta{color:#64748b;font-size:12px;margin-bottom:18px}.ta-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.ta-kpi{border:1px solid #cbd5e1;border-radius:10px;padding:10px}.ta-kpi span{display:block;font-size:11px;color:#64748b}.ta-kpi strong{font-size:20px;color:#312e81}.ta-charts{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:14px}.ta-chart-card{border:1px solid #cbd5e1;border-radius:10px;padding:12px;break-inside:avoid}.ta-chart-card h3{margin:0 0 8px;font-size:13px}.ta-rank-row{display:grid;grid-template-columns:34px 140px 1fr 50px;align-items:center;gap:8px;font-size:12px;margin:5px 0}.ta-rank-bar-bg{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}.ta-rank-bar-fill{height:100%;background:#4338ca}.badge{display:inline-block;padding:2px 8px;border-radius:6px;background:#eef2ff;color:#312e81;font-size:11px}@media print{button{display:none}}</style></head><body><h1>HKDSE ICT 數據分析報告：${esc(gName)}</h1><div class="meta">匯出時間：${esc(new Date().toLocaleString('zh-HK'))}</div>${box.innerHTML}<p style="margin-top:16px"><button onclick="window.print()">列印／另存 PDF</button></p></body></html>`);
+  w.document.close();
+}
+
 function renderTeacherAnalytics(result){
   const box=$('teacher-analytics');
   if(!box)return;
-  if(state.table!=='dashboard'||!result.analytics||!result.analytics.totalStudents){box.hidden=true;box.innerHTML='';return;}
+  state.lastAnalytics=result.analytics||null;if(state.table!=='dashboard'||!result.analytics||!result.analytics.totalStudents){box.hidden=true;box.innerHTML='';return;}
   const a=result.analytics;
   box.hidden=false;
   const maxB=Math.max(1,...a.scoreBuckets);

@@ -223,6 +223,95 @@ function teacherAdminImportStudents(request) {
   });
 }
 
+
+function teacherAdminExportGroups(request) {
+  assertDeploymentOwner_();
+  teacherAdminAuthorize_(request || {});
+  const spreadsheet = activeOrConfiguredSpreadsheet_();
+  const read = teacherAdminReader_(spreadsheet);
+  const groups = read('groups').filter(row => truthy_(row.Active));
+  const members = read('groupMembers').filter(row => truthy_(row.Active));
+  const students = read('students').filter(row => String(row.Status || '').toUpperCase() === 'ACTIVE');
+  const studentMap = new Map(students.map(row => [String(row.StudentId || ''), row]));
+  const latestMap = new Map(read('latest').map(row => [String(row.StudentId || ''), row]));
+  const dashMap = new Map(read('dashboard').map(row => [String(row.StudentId || ''), row]));
+  const targetGroupId = String(request && request.groupId || '').trim();
+  const selectedGroups = targetGroupId ? groups.filter(g => String(g.GroupId) === targetGroupId) : groups;
+
+  const groupSummary = [];
+  const memberDetails = [];
+
+  selectedGroups.forEach(group => {
+    const gid = String(group.GroupId || '');
+    const gname = String(group.GroupName || gid);
+    const memberIds = Array.from(new Set(
+      members.filter(m => String(m.GroupId) === gid && studentMap.has(String(m.StudentId))).map(m => String(m.StudentId))
+    ));
+    const records = memberIds.map(sid => {
+      const st = studentMap.get(sid);
+      const l = latestMap.get(sid) || null;
+      const d = dashMap.get(sid) || null;
+      const score = computeLearningScore_(l, d);
+      const accuracy = Math.round(Number(l && l.Accuracy || 0));
+      const activeMinutes = Math.round(Number(d && d.ActiveMinutes || 0));
+      const pagesVisited = Number(l && l.VisitedLessons || (d && d.PagesVisited) || 0);
+      const attempts = Number(l && l.QuestionAttempts || (d && d.ExerciseAttempts) || 0);
+      const doneA = Number(d && d.AssignmentsCompleted || 0);
+      const totA = Number(d && d.AssignmentsTotal || 0);
+      const overdueA = Number(d && d.OverdueAssignments || 0);
+      const synced = Boolean(l || activeMinutes > 0 || attempts > 0);
+      return {
+        studentId: sid, className: String(st.Class || ''), classNo: String(st.ClassNo || ''),
+        chineseName: String(st.ChineseName || ''), englishName: String(st.EnglishName || ''),
+        score, accuracy, activeMinutes, pagesVisited, attempts,
+        assignmentsCompleted: doneA, assignmentsTotal: totA, overdueAssignments: overdueA, synced
+      };
+    }).sort((a, b) => b.score - a.score || b.accuracy - a.accuracy || b.attempts - a.attempts);
+
+    const n = records.length;
+    const scores = records.map(r => r.score).sort((a, b) => a - b);
+    const median = !n ? 0 : (n % 2 ? scores[(n - 1) / 2] : Math.round((scores[n / 2 - 1] + scores[n / 2]) / 2));
+    const avg = fn => !n ? 0 : Math.round(records.reduce((s, r) => s + fn(r), 0) / n);
+    const syncedCount = records.filter(r => r.synced).length;
+    let completedCount = 0, inProgressCount = 0, overdueCount = 0, notStartedCount = 0;
+    const buckets = [0, 0, 0, 0, 0];
+    records.forEach((r, idx) => {
+      buckets[Math.min(4, Math.floor(Math.max(0, r.score) / 20))] += 1;
+      if (r.overdueAssignments > 0) overdueCount += 1;
+      else if (r.assignmentsTotal > 0 && r.assignmentsCompleted >= r.assignmentsTotal) completedCount += 1;
+      else if (r.assignmentsCompleted > 0 || r.attempts > 0 || r.activeMinutes > 0) inProgressCount += 1;
+      else notStartedCount += 1;
+      memberDetails.push(Object.assign({ groupId: gid, groupName: gname, rank: idx + 1 }, r));
+    });
+
+    groupSummary.push({
+      groupId: gid,
+      groupName: gname,
+      groupType: String(group.GroupType || ''),
+      academicYear: String(group.AcademicYear || ''),
+      memberCount: n,
+      syncedCount,
+      syncRatePct: n ? Math.round((syncedCount / n) * 100) : 0,
+      avgScore: avg(r => r.score),
+      medianScore: median,
+      topScore: n ? scores[n - 1] : 0,
+      lowScore: n ? scores[0] : 0,
+      avgAccuracy: avg(r => r.accuracy),
+      avgMinutes: avg(r => r.activeMinutes),
+      avgAttempts: avg(r => r.attempts),
+      avgPages: avg(r => r.pagesVisited),
+      completedCount,
+      inProgressCount,
+      overdueCount,
+      notStartedCount,
+      scoreBuckets: buckets
+    });
+  });
+
+  const hkNow = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 19).replace('T', ' ');
+  return { exportedAt: hkNow, groupSummary, memberDetails };
+}
+
 function teacherAdminRefresh(request) {
   assertDeploymentOwner_();
   teacherAdminAuthorize_(request);
