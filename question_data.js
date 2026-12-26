@@ -957,6 +957,763 @@ const questionData = [
         answer: "A",
         markingScheme: [{ marks: 1, criterion: "指出 range 的終止值 4 不會包括在序列內。" }],
         explanation: "range(1, 4) 依次產生 1、2、3，不包括 4。"
+    },
+    {
+        "id": "q-a-xlookup-001",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在試算表公式 =XLOOKUP(E2, A2:A10, C2:C10, \"找不到\") 中，參數 A2:A10 代表甚麼？",
+        "options": [
+            {
+                "value": "A",
+                "label": "要搜尋的值（lookup_value）"
+            },
+            {
+                "value": "B",
+                "label": "搜尋範圍（lookup_array）"
+            },
+            {
+                "value": "C",
+                "label": "傳回結果的範圍（return_array）"
+            },
+            {
+                "value": "D",
+                "label": "找不到項目時顯示的提示文字"
+            }
+        ],
+        "answer": "B",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確指出第二個參數是搜尋範圍（lookup_array）。"
+            }
+        ],
+        "explanation": "XLOOKUP 的基本語法為 XLOOKUP(查找值, 搜尋範圍, 傳回範圍, [找不到時顯示])；第二個參數 A2:A10 是用來配對查找值的範圍。"
+    },
+    {
+        "id": "q-a-xlookup-002",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在試算表工作表中，A 欄存放「學生姓名」，B 欄存放「學生編號」。若要輸入學生編號並查找對應的學生姓名，使用哪一個函數最直接而無需重新排列欄位？",
+        "options": [
+            {
+                "value": "A",
+                "label": "XLOOKUP"
+            },
+            {
+                "value": "B",
+                "label": "VLOOKUP"
+            },
+            {
+                "value": "C",
+                "label": "COUNT"
+            },
+            {
+                "value": "D",
+                "label": "SUM"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確指出 XLOOKUP 支援向左查找而無需重排欄位。"
+            }
+        ],
+        "explanation": "VLOOKUP 只能由最左欄向右查找；XLOOKUP 分開指定搜尋範圍（B 欄）與傳回範圍（A 欄），可直接向左查找。"
+    },
+    {
+        "id": "q-a-xlookup-003",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "若使用 =XLOOKUP(\"S999\", A2:A20, B2:B20, \"查無此人\")，而儲存格範圍 A2:A20 內沒有 \"S999\"，儲存格會顯示甚麼？",
+        "options": [
+            {
+                "value": "A",
+                "label": "#N/A"
+            },
+            {
+                "value": "B",
+                "label": "0"
+            },
+            {
+                "value": "C",
+                "label": "查無此人"
+            },
+            {
+                "value": "D",
+                "label": "#REF!"
+            }
+        ],
+        "answer": "C",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "指出第四個參數會在找不到目標時取代 #N/A 並顯示指定文字。"
+            }
+        ],
+        "explanation": "XLOOKUP 的第四個參數（if_not_found）容許自訂找不到資料時顯示的文字，因此會顯示「查無此人」而非 #N/A。"
+    },
+    {
+        "id": "q-a-xlookup-004",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在不填寫可選的「配對模式」參數時，XLOOKUP 與 VLOOKUP 的預設配對方式有甚麼分別？",
+        "options": [
+            {
+                "value": "A",
+                "label": "XLOOKUP 預設為完全符合（精確配對）；VLOOKUP 預設為近似符合"
+            },
+            {
+                "value": "B",
+                "label": "XLOOKUP 預設為近似符合；VLOOKUP 預設為完全符合"
+            },
+            {
+                "value": "C",
+                "label": "兩者預設均為近似符合"
+            },
+            {
+                "value": "D",
+                "label": "兩者預設均只支援數值排序後查找"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "分辨 XLOOKUP 預設精確配對，而 VLOOKUP 預設近似配對。"
+            }
+        ],
+        "explanation": "XLOOKUP 預設進行完全符合（精確配對），較不易出錯；VLOOKUP 若省略第四個參數 FALSE，預設會採用近似符合。"
+    },
+    {
+        "id": "q-a-xlookup-005",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在試算表中把公式 =XLOOKUP(E2, $A$2:$A$30, $C$2:$C$30) 向下複製到 E3 及 E4 對應列時，為甚麼要為 A2:A30 及 C2:C30 加上 $ 符號？",
+        "options": [
+            {
+                "value": "A",
+                "label": "把文字轉換為貨幣格式"
+            },
+            {
+                "value": "B",
+                "label": "鎖定查找表範圍（絕對儲存格參照），避免複製公式時範圍移位"
+            },
+            {
+                "value": "C",
+                "label": "加快試算表開啟速度"
+            },
+            {
+                "value": "D",
+                "label": "強制函數只搜尋數值"
+            }
+        ],
+        "answer": "B",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "指出絕對儲存格參照可防止向下複製公式時查找範圍跟著下移。"
+            }
+        ],
+        "explanation": "加上 $ 成為絕對參照後，向下複製公式時查找值會由 E2 變成 E3、E4，但對照表範圍保持在 A2:A30 及 C2:C30。"
+    },
+    {
+        "id": "q-a-xlookup-006",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "小食部價目表中，A2:A15 是「貨品編號」，B2:B15 是「貨品名稱」，C2:C15 是「單價」。若在 F2 輸入貨品編號，要在 G2 找出對應單價，下列哪一條公式正確？",
+        "options": [
+            {
+                "value": "A",
+                "label": "=XLOOKUP(F2, A2:A15, C2:C15)"
+            },
+            {
+                "value": "B",
+                "label": "=XLOOKUP(A2:A15, F2, C2:C15)"
+            },
+            {
+                "value": "C",
+                "label": "=XLOOKUP(F2, C2:C15, A2:A15)"
+            },
+            {
+                "value": "D",
+                "label": "=XLOOKUP(G2, A2:A15, C2:C15)"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "選出參數順序正確的 XLOOKUP 公式：查找值 F2、搜尋範圍 A2:A15、傳回範圍 C2:C15。"
+            }
+        ],
+        "explanation": "公式順序為 XLOOKUP(查找值, 搜尋範圍, 傳回範圍)，因此應在 A2:A15 尋找 F2，並傳回 C2:C15 的對應單價。"
+    },
+    {
+        "id": "q-a-xlookup-007",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "學校圖書館試算表中，A2:A50 為「圖書編號」，B2:B50 為「書名」，C2:C50 為「借閱狀態」。若在 E2 輸入圖書編號，請寫出一條 XLOOKUP 公式在 F2 顯示其「借閱狀態」，並在找不到該編號時顯示「無此圖書」。",
+        "answer": "=XLOOKUP(E2, A2:A50, C2:C50, \"無此圖書\")",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確寫出 XLOOKUP 的查找值 E2、搜尋範圍 A2:A50 及傳回範圍 C2:C50。",
+                "anyOf": [
+                    "XLOOKUP(E2,A2:A50,C2:C50",
+                    "XLOOKUP(E2,$A$2:$A$50,$C$2:$C$50"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "正確加入第四個參數 \"無此圖書\" 以處理找不到資料的情況。",
+                "anyOf": [
+                    "無此圖書"
+                ]
+            }
+        ],
+        "explanation": "XLOOKUP(E2, A2:A50, C2:C50, \"無此圖書\") 會先在 A2:A50 搜尋 E2，找到後傳回 C2:C50 對應狀態，找不到則顯示「無此圖書」。"
+    },
+    {
+        "id": "q-a-xlookup-008",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "standard",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "與傳統的 VLOOKUP 相比，舉出使用 XLOOKUP 的兩項優點。",
+        "answer": "第一，XLOOKUP 可直接向左查找，毋須把查找欄放在表格最左方；第二，XLOOKUP 預設為精確配對，並內置找不到項目時的自訂顯示參數，毋須額外配合 IFERROR。",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "指出可向左查找或毋須局限於表格最左欄，或在插入新欄時不易因欄數改變而出錯。",
+                "anyOf": [
+                    "向左",
+                    "最左",
+                    "插入欄",
+                    "欄數"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "指出預設精確配對，或內置找不到時顯示的參數（毋須額外用 IFERROR）。",
+                "anyOf": [
+                    "精確",
+                    "完全符合",
+                    "IFERROR",
+                    "找不到",
+                    "錯誤"
+                ]
+            }
+        ],
+        "explanation": "XLOOKUP 解決了 VLOOKUP 不能向左查找、插入欄易令欄號失效及預設近似配對等常見痛點。"
+    },
+    {
+        "id": "q-a-xlookup-009",
+        "topicId": "cha-4",
+        "syllabusRef": "A(d)",
+        "difficulty": "foundation",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "某學生使用公式 =VLOOKUP(E2, A2:C20, 3, FALSE) 查找價格，但發現當他在 A 欄與 C 欄之間插入一欄「分類」後，公式傳回錯誤資料。解釋原因，並說明改用 XLOOKUP 如何避免此問題。",
+        "answer": "VLOOKUP 使用固定欄號 3，插入新欄後原本的第 3 欄變成第 4 欄，公式仍只讀取第 3 欄；XLOOKUP 直接指定傳回範圍（如 C2:C20），插入新欄時試算表會自動更新為 D2:D20。",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "說明 VLOOKUP 依賴固定欄號（3），插入新欄後目標欄位置改變導致讀錯。",
+                "anyOf": [
+                    "固定",
+                    "欄號",
+                    "第3欄",
+                    "第 3 欄",
+                    "移位"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "說明 XLOOKUP 直接參照傳回範圍，插入欄位時參照會自動調整。",
+                "anyOf": [
+                    "傳回範圍",
+                    "自動更新",
+                    "自動調整",
+                    "範圍"
+                ]
+            }
+        ],
+        "explanation": "XLOOKUP 不需要手數欄號，因此修改工作表欄結構時比 VLOOKUP 更穩陣。"
+    },
+    {
+        "id": "q-a-a-003",
+        "topicId": "cha-1",
+        "syllabusRef": "A(a)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在學校智能點名系統中，學生拍卡讀取學生編號屬於輸入－處理－輸出（IPO）周期的哪一個階段？",
+        "options": [
+            {
+                "value": "A",
+                "label": "輸入（Input）"
+            },
+            {
+                "value": "B",
+                "label": "處理（Processing）"
+            },
+            {
+                "value": "C",
+                "label": "輸出（Output）"
+            },
+            {
+                "value": "D",
+                "label": "備份（Backup）"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "辨認拍卡讀取學生編號屬於輸入階段。"
+            }
+        ],
+        "explanation": "拍卡把原始數據送入電腦系統，屬於輸入（Input）；系統計算遲到人數屬處理，顯示出席名單屬輸出。"
+    },
+    {
+        "id": "q-a-a-004",
+        "topicId": "cha-1",
+        "syllabusRef": "A(a)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "下列哪一項最能反映「垃圾進，垃圾出」（GIGO）的意思？",
+        "options": [
+            {
+                "value": "A",
+                "label": "電腦記憶體不足時會自動刪除舊檔案"
+            },
+            {
+                "value": "B",
+                "label": "若輸入的原始數據錯誤，即使程式正確，輸出的資訊亦會不準確"
+            },
+            {
+                "value": "C",
+                "label": "打印機缺紙時會停止列印文件"
+            },
+            {
+                "value": "D",
+                "label": "過期網頁會自動從搜尋引擎消失"
+            }
+        ],
+        "answer": "B",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確解釋 GIGO 指錯誤輸入會導致錯誤輸出。"
+            }
+        ],
+        "explanation": "GIGO（Garbage In, Garbage Out）強調輸入數據的準確性直接決定輸出資訊的質素。"
+    },
+    {
+        "id": "q-a-b-003",
+        "topicId": "cha-2",
+        "syllabusRef": "A(b)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "網上報名表要求學生輸入「測驗分數」（必須介乎 0 至 100）。當學生誤輸入 150 時系統立即拒絕。這是哪一種數據有效性檢驗（data validation）？",
+        "options": [
+            {
+                "value": "A",
+                "label": "範圍檢查（Range check）"
+            },
+            {
+                "value": "B",
+                "label": "存在檢查（Presence check）"
+            },
+            {
+                "value": "C",
+                "label": "長度檢查（Length check）"
+            },
+            {
+                "value": "D",
+                "label": "雙重輸入（Double entry）"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "辨認檢查數值是否在 0 至 100 之間屬於範圍檢查。"
+            }
+        ],
+        "explanation": "範圍檢查用來核對數值是否落在指定上下限之內（例如 0 至 100）。雙重輸入則屬於數據驗證（verification）。"
+    },
+    {
+        "id": "q-a-b-004",
+        "topicId": "cha-2",
+        "syllabusRef": "A(b)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "註冊新帳戶時，系統要求用戶輸入密碼兩次以防手誤打錯字。這項措施屬於甚麼？",
+        "options": [
+            {
+                "value": "A",
+                "label": "數據驗證（Data verification）中的雙重輸入"
+            },
+            {
+                "value": "B",
+                "label": "數據有效性檢驗（Data validation）中的格式檢查"
+            },
+            {
+                "value": "C",
+                "label": "檔案壓縮"
+            },
+            {
+                "value": "D",
+                "label": "數據加密"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "辨認輸入兩次核對一致屬於數據驗證（雙重輸入）。"
+            }
+        ],
+        "explanation": "雙重輸入透過比較兩次輸入是否完全相同來減少抄錄或打字錯誤，屬於數據驗證（verification）。"
+    },
+    {
+        "id": "q-a-b-005",
+        "topicId": "cha-2",
+        "syllabusRef": "A(b)",
+        "difficulty": "foundation",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "學校活動報名表設有「聯絡電話（必須為 8 位數字）」及「學生姓名（不可留空）」兩個欄位。分別建議一項合適的數據有效性檢驗（validation check）。",
+        "answer": "「聯絡電話」可使用長度檢查（檢查是否剛好 8 個字符）或類型／格式檢查；「學生姓名」可使用存在檢查（確保欄位沒有留空）。",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "為「聯絡電話」建議長度檢查、類型檢查或格式檢查。",
+                "anyOf": [
+                    "長度檢查",
+                    "格式檢查",
+                    "類型檢查",
+                    "length",
+                    "format",
+                    "type"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "為「學生姓名」建議存在檢查。",
+                "anyOf": [
+                    "存在檢查",
+                    "presence"
+                ]
+            }
+        ],
+        "explanation": "8 位數字適合用長度／格式／類型檢查；必填欄位不可留空則必須使用存在檢查。"
+    },
+    {
+        "id": "q-a-c-004",
+        "topicId": "cha-3",
+        "syllabusRef": "A(c)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "二進制數 1010₂ 相等於哪一個十進制數？",
+        "options": [
+            {
+                "value": "A",
+                "label": "8"
+            },
+            {
+                "value": "B",
+                "label": "10"
+            },
+            {
+                "value": "C",
+                "label": "12"
+            },
+            {
+                "value": "D",
+                "label": "14"
+            }
+        ],
+        "answer": "B",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確換算 1×8 + 0×4 + 1×2 + 0×1 = 10。"
+            }
+        ],
+        "explanation": "由右至左位值為 1、2、4、8，因此 1010₂ = 8 + 2 = 10。"
+    },
+    {
+        "id": "q-a-c-005",
+        "topicId": "cha-3",
+        "syllabusRef": "A(c)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "把一張點陣圖（bitmap）放大至原來尺寸的 4 倍後，圖像邊緣出現明顯鋸齒。為甚麼會出現此現象？",
+        "options": [
+            {
+                "value": "A",
+                "label": "點陣圖由固定數量的像素組成，放大時每個像素被拉大"
+            },
+            {
+                "value": "B",
+                "label": "點陣圖以數學公式繪製線條"
+            },
+            {
+                "value": "C",
+                "label": "點陣圖不支援儲存顏色"
+            },
+            {
+                "value": "D",
+                "label": "螢幕無法顯示大於 1 MB 的圖片"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "指出點陣圖由固定像素組成，放大後像素變大而失真。"
+            }
+        ],
+        "explanation": "點陣圖記錄每格像素的顏色，放大時容易失真起格；向量圖（vector graphics）以數學公式描述圖形，放大不會失真。"
+    },
+    {
+        "id": "q-a-c-006",
+        "topicId": "cha-3",
+        "syllabusRef": "A(c)",
+        "difficulty": "foundation",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "把十進制數 13 轉換為 4 位元無符號二進制數，並簡述為何電腦內部採用二進制（0 和 1）來表示數據。",
+        "answer": "13 的 4 位元二進制數是 1101₂（8 + 4 + 1）。電腦內部由大量電子開關／電路組成，只需分辨「開／關」或「高／低電壓」兩種穩定狀態，因此採用二進制最可靠。",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確寫出 1101 或 1101₂。",
+                "anyOf": [
+                    "1101"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "指出電子開關或電路容易分辨兩種穩定狀態（開／關或高／低電壓）。",
+                "anyOf": [
+                    "開關",
+                    "兩種狀態",
+                    "高電",
+                    "低電",
+                    "穩定",
+                    "開和關",
+                    "開與關"
+                ]
+            }
+        ],
+        "explanation": "13 = 8 + 4 + 0 + 1 = 1101₂；雙態電路抗干擾能力高，設計簡單且可靠。"
+    },
+    {
+        "id": "q-a-e-003",
+        "topicId": "cha-5",
+        "syllabusRef": "A(e)",
+        "difficulty": "foundation",
+        "marks": 2,
+        "type": "short-answer",
+        "question": "在學校「學生」數據表中，包含欄位：學生編號、姓名、班別、電話。哪一個欄位最適合作為主鍵（primary key）？說明原因。",
+        "answer": "「學生編號」最適合作為主鍵，因為每位學生的編號都是獨一無二且不會留空，能夠唯一識別每一條記錄；而姓名或班別都可能重複。",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確指出「學生編號」適合作為主鍵。",
+                "anyOf": [
+                    "學生編號"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "說明其值獨一無二（不會重複）且不為空值，可唯一識別記錄。",
+                "anyOf": [
+                    "獨一無二",
+                    "唯一",
+                    "不會重複",
+                    "不重複"
+                ]
+            }
+        ],
+        "explanation": "主鍵必須具備唯一性（unique）及非空值（NOT NULL）；姓名、班別均可能相同，不適合作主鍵。"
+    },
+    {
+        "id": "q-ea-f-001",
+        "topicId": "ea-1",
+        "syllabusRef": "Elective A(a)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在關聯式數據庫中，「借閱記錄」表內的「學生編號」欄位用來對應「學生」表的主鍵「學生編號」。在「借閱記錄」表中，這個欄位稱為什麼？",
+        "options": [
+            {
+                "value": "A",
+                "label": "外鍵（Foreign key）"
+            },
+            {
+                "value": "B",
+                "label": "備用鍵（Alternate key）"
+            },
+            {
+                "value": "C",
+                "label": "索引值（Index value）"
+            },
+            {
+                "value": "D",
+                "label": "數據類型（Data type）"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "正確辨認指向另一數據表主鍵的欄位為外鍵（Foreign key）。"
+            }
+        ],
+        "explanation": "外鍵用來建立兩個數據表之間的關聯，並維持參照完整性。"
+    },
+    {
+        "id": "q-ea-f-002",
+        "topicId": "ea-1",
+        "syllabusRef": "Elective A(a)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "在設計「學生」數據表時，以下哪一個欄位最適合使用「文字（Text / VARCHAR）」而非「整數（Integer）」作為數據類型？",
+        "options": [
+            {
+                "value": "A",
+                "label": "電話號碼（例如 23456789 或 00852...）"
+            },
+            {
+                "value": "B",
+                "label": "中文科測驗分數"
+            },
+            {
+                "value": "C",
+                "label": "缺席日數"
+            },
+            {
+                "value": "D",
+                "label": "圖書借閱次數"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "指出電話號碼不需要進行數學運算且可能包含開頭的 0，應使用文字類型。"
+            }
+        ],
+        "explanation": "電話號碼、學生編號等不需要加減運算且可能以 0 開頭或含符號的欄位，均應儲存為文字類型。"
+    },
+    {
+        "id": "q-ea-f-003",
+        "topicId": "ea-2",
+        "syllabusRef": "Elective A(b)",
+        "difficulty": "foundation",
+        "marks": 1,
+        "type": "mcq",
+        "question": "要在 STUDENT 數據表中找出所有就讀 '4A' 班的學生姓名（SName），下列哪一句 SQL 指令正確？",
+        "options": [
+            {
+                "value": "A",
+                "label": "SELECT SName FROM STUDENT WHERE SClass = '4A';"
+            },
+            {
+                "value": "B",
+                "label": "SELECT STUDENT FROM SName WHERE SClass = '4A';"
+            },
+            {
+                "value": "C",
+                "label": "WHERE SClass = '4A' SELECT SName FROM STUDENT;"
+            },
+            {
+                "value": "D",
+                "label": "FIND SName IN STUDENT IF SClass = '4A';"
+            }
+        ],
+        "answer": "A",
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "選出語法及子句順序正確的 SELECT ... FROM ... WHERE 查詢。"
+            }
+        ],
+        "explanation": "標準 SQL 查詢順序為 SELECT 欄位 FROM 數據表 WHERE 篩選條件。"
+    },
+    {
+        "id": "q-ea-f-004",
+        "topicId": "ea-2",
+        "syllabusRef": "Elective A(b)",
+        "difficulty": "foundation",
+        "marks": 3,
+        "type": "sql",
+        "question": "BOOK 數據表包含欄位 BookID、Title、Category 及 Price。寫出一句 SQL 查詢，顯示所有分類（Category）為 'ICT' 且價錢（Price）少於 100 元的書名（Title）。",
+        "answer": "SELECT Title FROM BOOK WHERE Category = 'ICT' AND Price < 100;",
+        "acceptedAnswers": [
+            "SELECT Title FROM BOOK WHERE Category = 'ICT' AND Price < 100;",
+            "SELECT Title FROM BOOK WHERE Category='ICT' AND Price<100",
+            "SELECT Title FROM BOOK WHERE Price < 100 AND Category = 'ICT';"
+        ],
+        "markingScheme": [
+            {
+                "marks": 1,
+                "criterion": "SELECT 正確欄位 Title 及 FROM 正確數據表 BOOK。",
+                "anyOf": [
+                    "SELECTTITLEFROMBOOK"
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "WHERE 條件正確篩選 Category = 'ICT'。",
+                "anyOf": [
+                    "CATEGORY='ICT'",
+                    "CATEGORY=\"ICT\""
+                ]
+            },
+            {
+                "marks": 1,
+                "criterion": "以 AND 結合條件 Price < 100。",
+                "anyOf": [
+                    "PRICE<100"
+                ]
+            }
+        ],
+        "explanation": "兩個條件必須同時成立，因此使用 AND 連接 Category = 'ICT' 與 Price < 100。"
     }
 ];
 

@@ -144,7 +144,7 @@ save('assignmentItems',requirement);
 assert.equal(rows('assignmentItems')[0].DirectUrl,'chc.1.html');
 expectNoWrite(()=>save('assignmentItems',{...requirement,ResourceId:'nonexistent'}),/目錄/);
 expectNoWrite(()=>save('assignmentItems',{...requirement,DirectUrl:'https://evil.example/x'}),/本網站/);
-expectNoWrite(()=>save('assignmentItems',{...requirement,RequirementType:'COMPLETE_GAME',ResourceId:'cha-1'}),/沒有.*遊戲/);
+expectNoWrite(()=>save('assignmentItems',{...requirement,RequirementType:'COMPLETE_GAME',ResourceId:'tool-sql-simulator'}),/沒有.*遊戲/);
 expectNoWrite(()=>save('assignmentItems',{...requirement,RequirementType:'PRACTICE_ATTEMPTS',ResourceId:''}),/一個課題/);
 expectNoWrite(()=>save('assignmentItems',{...requirement,MinimumPercentage:80}),/只適用/);
 save('assignmentItems',{...requirement,ItemOrder:2,RequirementType:'MIN_ACCURACY',MinimumPercentage:60});
@@ -163,7 +163,7 @@ assert.equal(rows('assignmentItems').length,2);
 rpc('teacherAdminUndo',{undo:removed.undo});assert.equal(rows('assignmentItems').length,3);
 expectNoWrite(()=>rpc('teacherAdminUndo',{undo:removed.undo}),/時限/);
 assert.equal(locks,0);
-assert.equal(context.resources.filter(resource=>resource.game).length,7);
+assert.equal(context.resources.filter(resource=>resource.game).length,26);
 assert.equal(context.resources.filter(resource=>resource.layers).length,26);
 for (const key of ['groupMembers','assignmentTargets','assignmentItems']) {
   assert(context.teacherAdminRows_(spreadsheet,key).every(row=>row.rowNumber<=5),'Checkbox padding must not push writes to row 1001: '+key);
