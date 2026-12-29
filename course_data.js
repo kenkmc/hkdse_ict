@@ -374,6 +374,24 @@ const courseData = [
                 tags: ["試算表", "Excel", "XLOOKUP", "函數", "模擬分析", "樞紐分析表"]
             },
             {
+                id: "tool-data-representation-lab",
+                title: "數據表示與二進制輕鬆自學室",
+                file: "data_representation_lab.html",
+                desc: "6 關互動微課：電燈二進制開關、8 位元換算、補碼與溢出、ASCII/Unicode、點陣像素與壓縮比較",
+                type: "tool",
+                syllabusRef: "A(c) · 數據表示",
+                tags: ["二進制", "補碼", "溢出", "Unicode", "點陣圖", "壓縮", "輕鬆自學"]
+            },
+            {
+                id: "tool-data-control-lab",
+                title: "數據組織與數據控制輕鬆自學室",
+                file: "data_control_lab.html",
+                desc: "6 關互動微課：數據層級、校驗與驗證分辨、表單校驗模擬、檢驗數位防手誤、雙重輸入與檔案存取",
+                type: "tool",
+                syllabusRef: "A(b) · 數據控制",
+                tags: ["數據校驗", "數據驗證", "檢驗數位", "雙重輸入", "直接存取", "輕鬆自學"]
+            },
+            {
                 id: "tool-sql-simulator",
                 title: "SQL 互動學習平台",
                 file: "db_simulator.html",

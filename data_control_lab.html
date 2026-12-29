@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 數據組織與數據控制輕鬆互動實驗室：數據層級、數據校驗與驗證、檢驗數位及檔案存取方式。">
+<title>數據組織與數據控制輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link rel="stylesheet" href="assets/css/easy-lab.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">🛡️ 必修 A(b) · 輕鬆一步步自學</span>
+        <h1>數據組織與數據控制輕鬆自學室</h1>
+      </div>
+      <span class="ez-stars" id="ezStarCount">⭐ 已收集 0 / 6 顆星星</span>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <strong id="ezProgressText" style="font-size:0.86rem;color:var(--ez-brand-dark);">第 1 / 6 關</strong>
+    </div>
+  </section>
+
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" data-step="1"><span class="ez-step-emoji">🗂️</span><span>1. 數據層級</span></button>
+    <button class="ez-step-btn" data-step="2"><span class="ez-step-emoji">🛡️</span><span>2. 校驗 vs 驗證</span></button>
+    <button class="ez-step-btn" data-step="3"><span class="ez-step-emoji">📏</span><span>3. 表單校驗實戰</span></button>
+    <button class="ez-step-btn" data-step="4"><span class="ez-step-emoji">🔢</span><span>4. 檢驗數位</span></button>
+    <button class="ez-step-btn" data-step="5"><span class="ez-step-emoji">✍️</span><span>5. 雙重輸入</span></button>
+    <button class="ez-step-btn" data-step="6"><span class="ez-step-emoji">⚡</span><span>6. 存取方式</span></button>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="ez-stage is-active" data-stage="1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🗂️</div>
+      <div class="ez-bubble-text">
+        <strong>電腦儲存資料像整理文件櫃，由細到大一共有 5 層！</strong><br>
+        <strong>位元（Bit）→ 字符（Byte）→ 欄位（Field）→ 記錄（Record）→ 檔案（File）</strong>。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 點選每一層，看學校「學生名單」例子</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showTier(1)">1. 位元 Bit</button>
+        <button class="ez-btn" onclick="showTier(2)">2. 字符 Byte</button>
+        <button class="ez-btn" onclick="showTier(3)">3. 欄位 Field</button>
+        <button class="ez-btn" onclick="showTier(4)">4. 記錄 Record</button>
+        <button class="ez-btn" onclick="showTier(5)">5. 檔案 File</button>
+      </div>
+      <div id="tierBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.95rem;">
+        點選上方按鈕，由最細看到最大！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：學生表格入面「陳大文」這一整列資料（包含編號、姓名、班別、電話）屬於哪一層？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG1(false)">欄位（Field）</button>
+        <button class="ez-btn" onclick="ansG1(true)">記錄（Record）</button>
+        <button class="ez-btn" onclick="ansG1(false)">位元（Bit）</button>
+      </div>
+      <div class="ez-fb" id="g1Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <span></span>
+      <button class="ez-btn primary" onclick="goStep(2)">下一關：校驗 vs 驗證 →</button>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="ez-stage" data-stage="2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🛡️</div>
+      <div class="ez-bubble-text">
+        <strong>兩個好易撈亂嘅詞，用一句記住：</strong><br>
+        • <strong>數據校驗（Validation）</strong>＝電腦自動檢查「合唔合理」（例如分數唔可以 150 分）。<br>
+        • <strong>數據驗證（Verification）</strong>＝人手核對「有冇抄錯打錯」（例如密碼輸入兩次）。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試分辨：以下情境屬於校驗定驗證？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showVV('val')">🔍 例子：系統拒絕「年齡 = -5」</button>
+        <button class="ez-btn" onclick="showVV('ver')">✍️ 例子：註冊時輸入新密碼兩次</button>
+      </div>
+      <div id="vvBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;">
+        按上方按鈕查看解析。
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：系統自動檢查報名表嘅「出生日期」是否符合 YYYY-MM-DD 格式，屬於甚麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG2(true)">數據校驗（Validation）</button>
+        <button class="ez-btn" onclick="ansG2(false)">數據驗證（Verification）</button>
+      </div>
+      <div class="ez-fb" id="g2Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(3)">下一關：表單校驗實戰 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="ez-stage" data-stage="3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📏</div>
+      <div class="ez-bubble-text">
+        <strong>親自試玩學校網上報名表！</strong><br>
+        試下故意輸入留空姓名、9 位電話或 150 分，睇下電腦點樣即刻用<strong>存在檢查、長度檢查、範圍檢查</strong>攔截！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 互動表單校驗模擬器</div>
+      <div class="ez-form-demo">
+        <div>
+          <label for="fName">學生姓名（存在檢查：不可留空）</label>
+          <input id="fName" type="text" placeholder="例如：陳大文" value="">
+        </div>
+        <div>
+          <label for="fPhone">香港聯絡電話（長度與類型檢查：必須剛好 8 位數字）</label>
+          <input id="fPhone" type="text" placeholder="例如：23456789" value="2345">
+        </div>
+        <div>
+          <label for="fScore">ICT 測驗分數（範圍檢查：0 至 100）</label>
+          <input id="fScore" type="number" placeholder="0 - 100" value="150">
+        </div>
+        <button class="ez-btn primary" type="button" onclick="runFormCheck()">🔍 執行數據校驗</button>
+        <div id="formOut" style="font-size:0.9rem;"></div>
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：要防止學生把「測驗分數」輸入成 150，應該用哪一種校驗？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG3(true)">範圍檢查（Range check）</button>
+        <button class="ez-btn" onclick="ansG3(false)">存在檢查（Presence check）</button>
+        <button class="ez-btn" onclick="ansG3(false)">長度檢查（Length check）</button>
+      </div>
+      <div class="ez-fb" id="g3Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(4)">下一關：檢驗數位 →</button>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="ez-stage" data-stage="4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔢</div>
+      <div class="ez-bubble-text">
+        <strong>檢驗數位（Check Digit）係編號最尾嗰一位「防手誤密碼」！</strong><br>
+        香港身份證括號入面嘅數字、圖書 ISBN 同商品條碼都靠佢，一旦打錯一個數字或者前後對調（換位錯誤），算式即刻唔吻合！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試下故意對調相鄰數字，睇檢驗數位點樣捉錯！</div>
+      <p style="font-size:0.95rem;margin:0 0 10px;">正確學生編號：<strong>2 4 6 8</strong>（加權檢驗數位＝<strong>4</strong>）</p>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="testCD('2468', 4)">✅ 正常輸入：2468(4)</button>
+        <button class="ez-btn" onclick="testCD('2648', 4)">⚠️ 對調數字（換位）：2648(4)</button>
+        <button class="ez-btn" onclick="testCD('2469', 4)">⚠️ 打錯一位：2469(4)</button>
+      </div>
+      <div id="cdOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.93rem;">
+        按上方按鈕測試不同輸入！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：檢驗數位（Check Digit）最主要用來偵測哪類輸入錯誤？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG4(true)">單一數字打錯及相鄰數字對調（換位錯誤）</button>
+        <button class="ez-btn" onclick="ansG4(false)">電腦硬碟容量不足</button>
+      </div>
+      <div class="ez-fb" id="g4Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(5)">下一關：雙重輸入 →</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="ez-stage" data-stage="5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">✍️</div>
+      <div class="ez-bubble-text">
+        <strong>注意陷阱！數據校驗唔能夠保證數據百分百正確！</strong><br>
+        例如原本分數係 <strong>87</strong>，老師手誤打成 <strong>78</strong>：78 依然喺 0–100 範圍內，校驗會照放行，必須靠<strong>數據驗證（雙重輸入／目測核對）</strong>捉出嚟！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 雙重輸入模擬：試輸入兩次分數 87</div>
+      <div class="ez-form-demo">
+        <div><label for="v1">第一次輸入</label><input id="v1" type="text" value="87"></div>
+        <div><label for="v2">第二次輸入（試改成 78 睇結果）</label><input id="v2" type="text" value="78"></div>
+        <button class="ez-btn primary" type="button" onclick="checkDouble()">🔍 比對兩次輸入</button>
+        <div id="vOut" style="font-size:0.9rem;"></div>
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：輸入員把 87 分誤打成 78 分，為何「範圍檢查（0–100）」無法發現這個錯誤？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG5(true)">因為 78 仍在 0 至 100 的合理範圍內，校驗無法判斷是否抄錯</button>
+        <button class="ez-btn" onclick="ansG5(false)">因為電腦不懂比較兩個數字大小</button>
+      </div>
+      <div class="ez-fb" id="g5Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(6)">下一關：存取方式 →</button>
+    </div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="ez-stage" data-stage="6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">⚡</div>
+      <div class="ez-bubble-text">
+        <strong>檔案存取分兩種：</strong><br>
+        • <strong>順序存取（Sequential）</strong>＝像舊式錄音帶，要由第 1 條慢慢掃到第 500 條（適合月尾一次過出糧單）。<br>
+        • <strong>直接存取（Direct Access）</strong>＝像圖書館拍卡，直接跳去第 500 條記錄（適合即時查詢）。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 比較尋找第 500 位學生的速度</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showAccess('seq')">📼 順序存取（Sequential）</button>
+        <button class="ez-btn" onclick="showAccess('dir')">⚡ 直接存取（Direct Access）</button>
+      </div>
+      <div id="accBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 最終挑戰：學校圖書館要學生拍卡後即時顯示其借書記錄，應採用哪一種檔案存取方式？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG6(false)">順序存取（Sequential access）</button>
+        <button class="ez-btn" onclick="ansG6(true)">直接存取（Direct access）</button>
+      </div>
+      <div class="ez-fb" id="g6Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a class="ez-btn primary" href="cha.2.html" style="text-decoration:none;">回到 A2 數據控制課題頁 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const doneSteps = new Set();
+  function updateProgress(activeStep) {
+    document.getElementById("ezStarCount").textContent = `⭐ 已收集 ${doneSteps.size} / 6 顆星星`;
+    const pct = Math.max(16, Math.round((doneSteps.size / 6) * 100));
+    document.getElementById("ezBarFill").style.width = pct + "%";
+    if (activeStep) document.getElementById("ezProgressText").textContent = `第 ${activeStep} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach(btn => {
+      btn.classList.toggle("is-done", doneSteps.has(Number(btn.dataset.step)));
+    });
+  }
+  window.goStep = function(step) {
+    document.querySelectorAll(".ez-stage").forEach(el => el.classList.toggle("is-active", Number(el.dataset.stage) === step));
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.step) === step));
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  document.querySelectorAll(".ez-step-btn").forEach(btn => btn.addEventListener("click", () => goStep(Number(btn.dataset.step))));
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-fb " + (ok ? "ok" : "err");
+    el.textContent = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+
+  const tiers = {
+    1: "<strong>位元（Bit）</strong>：最細單位，只有 <code>0</code> 或 <code>1</code>。",
+    2: "<strong>字符／位元組（Byte）</strong>：8 個位元組成一個英文字母或符號，例如 <code>4</code>、<code>A</code>。",
+    3: "<strong>欄位（Field）</strong>：單一項資料，例如「姓名」或「班別（4A）」。",
+    4: "<strong>記錄（Record）</strong>：同一對象的一整列完整資料（例如陳大文的編號、姓名、班別、電話）。",
+    5: "<strong>檔案（File）</strong>：全校所有學生的記錄集合而成的完整數據表。"
+  };
+  window.showTier = function(t) { document.getElementById("tierBox").innerHTML = tiers[t]; };
+  window.ansG1 = function(ok) {
+    if (ok) showFb("g1Fb", true, "🌟 正確！同一位學生的一整列資料就是一條「記錄（Record）」！", 1);
+    else showFb("g1Fb", false, "💡 單一格（如姓名）才是欄位；一整列包含多個欄位就叫「記錄（Record）」！");
+  };
+
+  window.showVV = function(kind) {
+    const box = document.getElementById("vvBox");
+    box.innerHTML = kind === "val"
+      ? `<span class="ez-badge-ok">數據校驗（Validation）</span><p style="margin:8px 0 0;">年齡不可能是負數，電腦自動按規則拒絕不合理數值。</p>`
+      : `<span class="ez-badge-ok">數據驗證（Verification）</span><p style="margin:8px 0 0;">透過輸入兩次再比對是否一致，防止人手打錯字。</p>`;
+  };
+  window.ansG2 = function(ok) {
+    if (ok) showFb("g2Fb", true, "🌟 答啱了！由電腦檢查格式是否合理，屬於數據校驗（Validation）！", 2);
+    else showFb("g2Fb", false, "💡 檢查日期格式由電腦自動執行，屬於「數據校驗（Validation）」喔！");
+  };
+
+  window.runFormCheck = function() {
+    const name = document.getElementById("fName").value.trim();
+    const phone = document.getElementById("fPhone").value.trim();
+    const score = Number(document.getElementById("fScore").value);
+    const errs = [];
+    if (!name) errs.push("❌ <strong>存在檢查失敗</strong>：學生姓名不可留空。");
+    if (!/^\d{8}$/.test(phone)) errs.push("❌ <strong>長度／類型檢查失敗</strong>：電話必須剛好為 8 位數字。");
+    if (Number.isNaN(score) || score < 0 || score > 100) errs.push("❌ <strong>範圍檢查失敗</strong>：測驗分數必須介乎 0 至 100。");
+    document.getElementById("formOut").innerHTML = errs.length
+      ? `<div style="color:#be123c;line-height:1.6;">${errs.join("<br>")}</div>`
+      : `<span class="ez-badge-ok">✅ 全部數據校驗通過！</span>`;
+  };
+  window.ansG3 = function(ok) {
+    if (ok) showFb("g3Fb", true, "🌟 正確！範圍檢查（Range check）用來限制數值在 0 至 100 之間！", 3);
+    else showFb("g3Fb", false, "💡 檢查數值有冇超出上下限（0–100），要用「範圍檢查（Range check）」！");
+  };
+
+  window.testCD = function(digits, expectedCd) {
+    const weights = [4, 3, 2, 1];
+    let sum = 0;
+    for (let i = 0; i < 4; i++) sum += Number(digits[i]) * weights[i];
+    const calc = sum % 10;
+    const ok = calc === expectedCd;
+    document.getElementById("cdOut").innerHTML = ok
+      ? `<span class="ez-badge-ok">✅ 檢驗通過</span><p style="margin:6px 0 0;">加權總和 = ${sum}，餘數 = <strong>${calc}</strong>，與檢驗數位 (${expectedCd}) 吻合！</p>`
+      : `<span class="ez-badge-err">⚠️ 偵測到輸入錯誤</span><p style="margin:6px 0 0;">加權總和 = ${sum}，算出的餘數 = <strong>${calc}</strong>，與檢驗數位 (${expectedCd}) 不符，系統立即攔截！</p>`;
+  };
+  window.ansG4 = function(ok) {
+    if (ok) showFb("g4Fb", true, "🌟 正確！檢驗數位專門捉出單字錯誤同相鄰數字對調（換位錯誤）！", 4);
+    else showFb("g4Fb", false, "💡 檢驗數位是用來防止編號或條碼輸入時打錯或前後對調喔！");
+  };
+
+  window.checkDouble = function() {
+    const a = document.getElementById("v1").value.trim();
+    const b = document.getElementById("v2").value.trim();
+    document.getElementById("vOut").innerHTML = a === b
+      ? `<span class="ez-badge-ok">✅ 兩次輸入一致（${a}），驗證通過！</span>`
+      : `<span class="ez-badge-err">⚠️ 兩次輸入不一致（${a} ≠ ${b}），系統提示重新核對！</span>`;
+  };
+  window.ansG5 = function(ok) {
+    if (ok) showFb("g5Fb", true, "🌟 睇得好通透！78 喺合理範圍內，校驗唔會攔截，必須靠驗證核對！", 5);
+    else showFb("g5Fb", false, "💡 因為 78 介乎 0–100 之間，符合範圍規則，所以校驗會當佢合理！");
+  };
+
+  window.showAccess = function(mode) {
+    const box = document.getElementById("accBox");
+    box.innerHTML = mode === "seq"
+      ? `<strong>📼 順序存取：</strong>由第 1 筆 → 第 2 筆 → … → 第 500 筆逐一讀取（慢，適合批次處理）。`
+      : `<strong>⚡ 直接存取：</strong>透過關鍵碼／索引一步跳到第 500 筆記錄（極快，適合即時查詢系統）。`;
+  };
+  window.ansG6 = function(ok) {
+    if (ok) showFb("g6Fb", true, "🏆 太棒了！全部 6 關通關成功！你已掌握數據組織與數據控制的全部重點！", 6);
+    else showFb("g6Fb", false, "💡 圖書館拍卡需要即時跳到該學生記錄，應該用「直接存取（Direct access）」！");
+  };
+
+  window.addEventListener("load", () => {
+    showTier(1); showVV("val"); runFormCheck(); showAccess("dir"); updateProgress(1);
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>

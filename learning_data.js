@@ -640,6 +640,44 @@ const learningData = {
                 explanation: "Alice 用自己的私人密碼匙簽署；其他人以 Alice 的公開密碼匙驗證。"
             },
             examTip: "先判斷題目要求保密、簽署還是驗證，再寫清楚密碼匙的擁有者和公開／私人種類。"
+        },
+        "tool-data-representation-lab": {
+            objectives: ["利用位值把無符號二進制與十進制互轉", "辨認二進制補碼加法中的溢出錯誤", "比較 ASCII 與 Unicode，以及點陣圖、向量圖及有損／無損壓縮的取捨"],
+            concepts: [
+                { icon: "💡", label: "二進制位值", detail: "由右至左位值依次為 1、2、4、8、16、32、64、128，開燈（1）相加即得十進制數。" },
+                { icon: "➖", label: "補碼與溢出", detail: "兩正數相加得出符號位 1（負數）或兩負數相加得出符號位 0（正數）即屬溢出。" },
+                { icon: "🔤", label: "Unicode (UTF-8)", detail: "支援繁簡中文、英文及多國字元，避免 Big5 與 GB 互轉出現亂碼。" },
+                { icon: "🖼️", label: "點陣 vs 向量", detail: "點陣圖由像素組成放大易失真；向量圖以數學公式繪製，縮放依然清晰。" }
+            ],
+            misconceptions: [
+                { claim: "檔案壓縮一定會令畫質或音質變差。", correction: "無損壓縮（如 PNG、ZIP）可百分百還原原始數據；只有有損壓縮（如 JPEG、MP3）會捨棄部分細節。" }
+            ],
+            quickCheck: {
+                question: "二進制數 1010₂ 相等於哪一個十進制數？",
+                options: ["8", "10", "12", "14"],
+                answerIndex: 1,
+                explanation: "1010₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10。"
+            },
+            examTip: "遇到 8 位元補碼題目時，先記住範圍是 -128 至 +127，再核對最左符號位有否變號。"
+        },
+        "tool-data-control-lab": {
+            objectives: ["按大小順序分辨位元、字符、欄位、記錄及檔案", "準確區分數據校驗（Validation）與數據驗證（Verification）", "為不同輸入情境選配範圍、存在、長度、檢驗數位及雙重輸入，並比較順序與直接存取"],
+            concepts: [
+                { icon: "🗂️", label: "數據層級", detail: "由細到大：位元（Bit）→ 字符（Byte）→ 欄位（Field）→ 記錄（Record）→ 檔案（File）。" },
+                { icon: "🛡️", label: "數據校驗", detail: "電腦自動檢查輸入是否合理，如範圍、存在、長度、類型、格式及檢驗數位檢查。" },
+                { icon: "✍️", label: "數據驗證", detail: "透過雙重輸入或目測核對，檢查抄錄或打字有否手誤（如把 87 誤打成 78）。" },
+                { icon: "⚡", label: "直接存取", detail: "按關鍵碼直接跳至目標記錄，適合圖書館借書等即時查詢系統。" }
+            ],
+            misconceptions: [
+                { claim: "通過數據校驗的資料就一定百分百正確。", correction: "合理範圍內的抄寫錯誤（例如把 87 誤打成 78）仍會通過範圍檢查，必須靠數據驗證發現。" }
+            ],
+            quickCheck: {
+                question: "註冊新帳戶時要求輸入兩次密碼以防打錯，屬於哪一種數據控制？",
+                options: ["範圍檢查", "數據驗證（雙重輸入）", "存在檢查", "檔案壓縮"],
+                answerIndex: 1,
+                explanation: "輸入兩次並比對一致性屬於數據驗證（Verification）。"
+            },
+            examTip: "作答時先分清「檢查合不合理（校驗）」與「核對有沒有打錯（驗證）」，再舉出具體檢查名稱。"
         }
     }
 };

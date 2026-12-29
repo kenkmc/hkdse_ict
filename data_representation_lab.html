@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 數據表示與二進制輕鬆互動實驗室：電燈開關比喻、二進制補碼、字符編碼與多媒體壓縮。">
+<title>數據表示與二進制輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link rel="stylesheet" href="assets/css/easy-lab.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">💡 必修 A(c) · 輕鬆一步步自學</span>
+        <h1>數據表示與二進制輕鬆自學室</h1>
+      </div>
+      <span class="ez-stars" id="ezStarCount">⭐ 已收集 0 / 6 顆星星</span>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <strong id="ezProgressText" style="font-size:0.86rem;color:var(--ez-brand-dark);">第 1 / 6 關</strong>
+    </div>
+  </section>
+
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" data-step="1"><span class="ez-step-emoji">💡</span><span>1. 電燈與二進制</span></button>
+    <button class="ez-step-btn" data-step="2"><span class="ez-step-emoji">🔢</span><span>2. 8 位元換算</span></button>
+    <button class="ez-step-btn" data-step="3"><span class="ez-step-emoji">➖</span><span>3. 補碼與溢出</span></button>
+    <button class="ez-step-btn" data-step="4"><span class="ez-step-emoji">🔤</span><span>4. ASCII 與 Unicode</span></button>
+    <button class="ez-step-btn" data-step="5"><span class="ez-step-emoji">🖼️</span><span>5. 點陣與向量圖</span></button>
+    <button class="ez-step-btn" data-step="6"><span class="ez-step-emoji">🎵</span><span>6. 多媒體壓縮</span></button>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="ez-stage is-active" data-stage="1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">💡</div>
+      <div class="ez-bubble-text">
+        <strong>電腦其實只懂兩件事：開燈（1）同熄燈（0）！</strong><br>
+        每個電燈代表一個位值（由右至左係 <strong>1、2、4、8</strong>），開著嘅燈加埋就係十進制數字。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 動手試：按電燈開關，砌出十進制數字 10</div>
+      <div class="ez-bulb-row" id="b4Row"></div>
+      <p style="font-size:1.05rem;font-weight:800;margin:10px 0 4px;">
+        二進制：<code id="b4Bin" style="color:var(--ez-brand);">0000</code> ＝ 十進制：<span id="b4Dec" style="color:var(--ez-teal);font-size:1.25rem;">0</span>
+      </p>
+      <p id="b4Calc" style="font-size:0.86rem;color:var(--ez-muted);margin:0;">按上面電燈試下開燈！</p>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：請用上面 4 盞電燈砌出十進制 <strong>10</strong>，再按檢查！</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="checkG1()">✅ 檢查我的電燈組合</button>
+      </div>
+      <div class="ez-fb" id="g1Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <span></span>
+      <button class="ez-btn primary" onclick="goStep(2)">下一關：8 位元換算 →</button>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="ez-stage" data-stage="2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔢</div>
+      <div class="ez-bubble-text">
+        <strong>8 個位元（8 bits）合稱 1 個位元組（1 Byte）！</strong><br>
+        位值由右至左每次乘 2：<strong>128, 64, 32, 16, 8, 4, 2, 1</strong>，全部開著最大可表示 255。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 8 位元換算器（按按鈕可快速示範）</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="setB8(13)">示範 13 (00001101)</button>
+        <button class="ez-btn" onclick="setB8(42)">示範 42 (00101010)</button>
+        <button class="ez-btn" onclick="setB8(255)">全部開燈 255</button>
+        <button class="ez-btn" onclick="setB8(0)">全部重設</button>
+      </div>
+      <div class="ez-bulb-row" id="b8Row"></div>
+      <p style="font-size:1rem;font-weight:800;margin:8px 0 0;">
+        二進制：<code id="b8Bin" style="color:var(--ez-brand);">00000000</code> ＝ 十進制：<span id="b8Dec" style="color:var(--ez-teal);font-size:1.2rem;">0</span>
+      </p>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：無符號二進制數 <code>1101₂</code> 等於哪一個十進制數？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG2(false)">11</button>
+        <button class="ez-btn" onclick="ansG2(true)">13（8 + 4 + 1）</button>
+        <button class="ez-btn" onclick="ansG2(false)">15</button>
+      </div>
+      <div class="ez-fb" id="g2Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(3)">下一關：補碼與溢出 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="ez-stage" data-stage="3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">➖</div>
+      <div class="ez-bubble-text">
+        <strong>要表示負數，電腦會用「二進制補碼（Two's Complement）」！</strong><br>
+        最左邊位元變成「符號位」（0＝正數，1＝負數）。如果兩個正數相加超出上限，結果會跳成負數，稱為<strong>溢出（Overflow）</strong>。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 8 位元補碼溢出示範（上限 +127，下限 -128）</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showOverflowDemo(false)">正常加法：+50 + (+40) = +90</button>
+        <button class="ez-btn" onclick="showOverflowDemo(true)">超出上限：+96 + (+64) = ?</button>
+      </div>
+      <div id="ovBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;">
+        按上方按鈕查看兩個正數相加會發生甚麼事。
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：在 8 位元二進制補碼中，兩個正數相加後，符號位變成 <strong>1（負數）</strong>，這代表甚麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG3(true)">發生溢出（Overflow）錯誤</button>
+        <button class="ez-btn" onclick="ansG3(false)">代表計算結果剛好等於 0</button>
+      </div>
+      <div class="ez-fb" id="g3Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(4)">下一關：ASCII 與 Unicode →</button>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="ez-stage" data-stage="4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔤</div>
+      <div class="ez-bubble-text">
+        <strong>每個文字都有專屬號碼牌（字符編碼）！</strong><br>
+        <strong>ASCII</strong> 只夠放英文字母及符號；<strong>Unicode（UTF-8）</strong>是全球通用字典，繁體中文、簡體中文、英文同 Emoji 都放得落，不易變亂碼。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 點選文字，看看電腦怎樣編碼</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showChar('A')">A</button>
+        <button class="ez-btn" onclick="showChar('a')">a</button>
+        <button class="ez-btn" onclick="showChar('中')">中</button>
+        <button class="ez-btn" onclick="showChar('😊')">😊</button>
+      </div>
+      <div id="charBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.95rem;">
+        按上面任何一個字元，立即查看它的編碼標準與位元組數！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：學校網頁需要同時正確顯示繁體中文、簡體中文、英文及日文，應選用哪種編碼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG4(false)">ASCII</button>
+        <button class="ez-btn" onclick="ansG4(false)">Big5</button>
+        <button class="ez-btn" onclick="ansG4(true)">Unicode（UTF-8）</button>
+      </div>
+      <div class="ez-fb" id="g4Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(5)">下一關：點陣與向量圖 →</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="ez-stage" data-stage="5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🖼️</div>
+      <div class="ez-bubble-text">
+        <strong>點陣圖（Bitmap）像砌馬賽克格仔，放大會起鋸齒；向量圖（Vector）用數學公式畫線，點放大都依然清晰！</strong>
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試按下面格仔畫出你的 4×4 點陣圖（每格＝1 個像素 Pixel）</div>
+      <div>
+        <div class="ez-pixel-grid" id="pixGrid"></div>
+      </div>
+      <p style="font-size:0.86rem;color:var(--ez-muted);margin-top:10px;">
+        已填色像素：<strong id="pixCount">0</strong> / 16 格（點陣圖解像度越高，像素越多，檔案越大）
+      </p>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：學校要設計校徽（Logo），需要同時印在細小名牌同大型禮堂橫額上而唔失真，應該用哪種圖形？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG5(false)">點陣圖（Bitmap）</button>
+        <button class="ez-btn" onclick="ansG5(true)">向量圖（Vector）</button>
+      </div>
+      <div class="ez-fb" id="g5Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(6)">下一關：多媒體壓縮 →</button>
+    </div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="ez-stage" data-stage="6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🎵</div>
+      <div class="ez-bubble-text">
+        <strong>未壓縮檔案好大（如 BMP 相片、WAV 聲音），放上網會載入得好慢！</strong><br>
+        <strong>有損壓縮（JPEG、MP3）</strong>會刪走人眼人耳唔易察覺嘅細節，令檔案大幅縮細；<strong>無損壓縮（PNG、ZIP）</strong>則百分百保留原貌。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 比較檔案體積（按按鈕切換相片／聲音）</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showMedia('img')">🖼️ 相片：BMP vs JPEG</button>
+        <button class="ez-btn" onclick="showMedia('aud')">🎵 聲音：WAV vs MP3</button>
+      </div>
+      <div id="mediaBox" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 最終挑戰：要把校慶相片上載至手機網頁加快載入，並接受極輕微畫質損失，最適合轉成哪種格式？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG6(false)">未壓縮 BMP</button>
+        <button class="ez-btn" onclick="ansG6(true)">JPEG（有損壓縮）</button>
+        <button class="ez-btn" onclick="ansG6(false)">WAV</button>
+      </div>
+      <div class="ez-fb" id="g6Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a class="ez-btn primary" href="cha.3.html" style="text-decoration:none;">回到 A3 數據表示課題頁 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const doneSteps = new Set();
+  function updateProgress(activeStep) {
+    document.getElementById("ezStarCount").textContent = `⭐ 已收集 ${doneSteps.size} / 6 顆星星`;
+    const pct = Math.max(16, Math.round((doneSteps.size / 6) * 100));
+    document.getElementById("ezBarFill").style.width = pct + "%";
+    if (activeStep) document.getElementById("ezProgressText").textContent = `第 ${activeStep} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach(btn => {
+      const s = Number(btn.dataset.step);
+      btn.classList.toggle("is-done", doneSteps.has(s));
+    });
+  }
+  window.goStep = function(step) {
+    document.querySelectorAll(".ez-stage").forEach(el => el.classList.toggle("is-active", Number(el.dataset.stage) === step));
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.step) === step));
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  document.querySelectorAll(".ez-step-btn").forEach(btn => btn.addEventListener("click", () => goStep(Number(btn.dataset.step))));
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-fb " + (ok ? "ok" : "err");
+    el.textContent = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+
+  // Step 1: 4-bit bulbs
+  const b4 = [0, 0, 0, 0];
+  const w4 = [8, 4, 2, 1];
+  function renderB4() {
+    const row = document.getElementById("b4Row");
+    row.innerHTML = "";
+    let sum = 0;
+    const parts = [];
+    b4.forEach((bit, i) => {
+      if (bit) { sum += w4[i]; parts.push(w4[i]); }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ez-bulb" + (bit ? " is-on" : "");
+      btn.innerHTML = `<span>${bit ? "💡" : "⚫"}</span><span class="ez-bulb-bit">${bit}</span><span class="ez-bulb-val">位值 ${w4[i]}</span>`;
+      btn.onclick = () => { b4[i] = bit ? 0 : 1; renderB4(); };
+      row.appendChild(btn);
+    });
+    document.getElementById("b4Bin").textContent = b4.join("");
+    document.getElementById("b4Dec").textContent = sum;
+    document.getElementById("b4Calc").textContent = parts.length ? `算式：${parts.join(" + ")} = ${sum}` : "目前所有電燈熄滅（= 0）";
+  }
+  window.checkG1 = function() {
+    const sum = b4.reduce((a, bit, i) => a + bit * w4[i], 0);
+    if (sum === 10) showFb("g1Fb", true, "🌟 答啱了！8 + 2 = 10，所以 10 的二進制就是 1010₂！", 1);
+    else showFb("g1Fb", false, `💡 現在總和是 ${sum}，提示：開著「位值 8」同「位值 2」就會等於 10！`);
+  };
+
+  // Step 2: 8-bit bulbs
+  const b8 = [0,0,0,0,0,0,0,0];
+  const w8 = [128,64,32,16,8,4,2,1];
+  function renderB8() {
+    const row = document.getElementById("b8Row");
+    row.innerHTML = "";
+    let sum = 0;
+    b8.forEach((bit, i) => {
+      if (bit) sum += w8[i];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ez-bulb" + (bit ? " is-on" : "");
+      btn.style.width = "62px";
+      btn.innerHTML = `<span class="ez-bulb-bit">${bit}</span><span class="ez-bulb-val">${w8[i]}</span>`;
+      btn.onclick = () => { b8[i] = bit ? 0 : 1; renderB8(); };
+      row.appendChild(btn);
+    });
+    document.getElementById("b8Bin").textContent = b8.join("");
+    document.getElementById("b8Dec").textContent = sum;
+  }
+  window.setB8 = function(n) {
+    const bin = n.toString(2).padStart(8, "0");
+    for (let i = 0; i < 8; i++) b8[i] = Number(bin[i]);
+    renderB8();
+  };
+  window.ansG2 = function(ok) {
+    if (ok) showFb("g2Fb", true, "🌟 正確！1101₂ = 8 + 4 + 0 + 1 = 13！", 2);
+    else showFb("g2Fb", false, "💡 把有 1 的位值加起來：8 + 4 + 1 = 13，再試一次！");
+  };
+
+  // Step 3: Overflow
+  window.showOverflowDemo = function(isOv) {
+    const box = document.getElementById("ovBox");
+    if (!isOv) {
+      box.innerHTML = `<span class="ez-badge-ok">✅ 正常計算</span><p style="margin:8px 0 0;"><code>00110010 (+50)</code> + <code>00101000 (+40)</code> = <code>01011010 (+90)</code><br>符號位仍是 0，結果在 +127 以內，沒有溢出。</p>`;
+    } else {
+      box.innerHTML = `<span class="ez-badge-err">⚠️ 發生溢出（Overflow）</span><p style="margin:8px 0 0;"><code>01100000 (+96)</code> + <code>01000000 (+64)</code> = <code>10100000 (-96)</code><br>+160 超出 8 位元上限 +127，最左邊符號位變成 <strong>1（負數）</strong>！</p>`;
+    }
+  };
+  window.ansG3 = function(ok) {
+    if (ok) showFb("g3Fb", true, "🌟 完全正確！兩正數相加變負數（或兩負數相加變正數）就是溢出！", 3);
+    else showFb("g3Fb", false, "💡 兩個正數相加不可能變負數，這正是超出範圍的「溢出（Overflow）」。");
+  };
+
+  // Step 4: Char encoding
+  const charMap = {
+    "A": "<strong>A</strong>：ASCII 編碼為 <code>65</code>（二進制 <code>01000001</code>），只佔 <strong>1 位元組</strong>。",
+    "a": "<strong>a</strong>：ASCII 編碼為 <code>97</code>（二進制 <code>01100001</code>），大細楷編碼不同！",
+    "中": "<strong>中</strong>：超出 ASCII 範圍！在 Unicode（UTF-8）中為 <code>U+4E2D</code>，佔 <strong>3 位元組</strong>。",
+    "😊": "<strong>😊</strong>：Emoji 必須用 Unicode（UTF-8）表示（<code>U+1F60A</code>），佔 <strong>4 位元組</strong>。"
+  };
+  window.showChar = function(ch) { document.getElementById("charBox").innerHTML = charMap[ch]; };
+  window.ansG4 = function(ok) {
+    if (ok) showFb("g4Fb", true, "🌟 答啱了！Unicode（UTF-8）支援全球多國文字，避免亂碼！", 4);
+    else showFb("g4Fb", false, "💡 ASCII 只支援英文，Big5 只支援繁體中文；想同時顯示多種語言要選 Unicode（UTF-8）！");
+  };
+
+  // Step 5: Pixel grid
+  const pixState = Array(16).fill(0);
+  function renderPix() {
+    const g = document.getElementById("pixGrid");
+    g.innerHTML = "";
+    pixState.forEach((v, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ez-pixel" + (v ? " is-filled" : "");
+      b.onclick = () => { pixState[i] = v ? 0 : 1; renderPix(); };
+      g.appendChild(b);
+    });
+    document.getElementById("pixCount").textContent = pixState.filter(Boolean).length;
+  }
+  window.ansG5 = function(ok) {
+    if (ok) showFb("g5Fb", true, "🌟 正確！向量圖以數學公式繪製，無論印在名牌定大橫額都清晰無鋸齒！", 5);
+    else showFb("g5Fb", false, "💡 點陣圖放大會起鋸齒；校徽需要大幅縮放，應該選用向量圖（Vector）！");
+  };
+
+  // Step 6: Compression
+  window.showMedia = function(kind) {
+    const box = document.getElementById("mediaBox");
+    if (kind === "img") {
+      box.innerHTML = `<strong>🖼️ 校慶相片比較：</strong><br>BMP（未壓縮）：約 <strong>12 MB</strong>（載入慢）<br>JPEG（有損壓縮）：約 <strong>0.6 MB</strong>（體積縮細 95%，畫質肉眼幾乎無分別！）`;
+    } else {
+      box.innerHTML = `<strong>🎵 3 分鐘歌曲比較：</strong><br>WAV（未壓縮）：約 <strong>30 MB</strong><br>MP3（有損壓縮）：約 <strong>3 MB</strong>（體積縮細約 90%，適合手機串流！）`;
+    }
+  };
+  window.ansG6 = function(ok) {
+    if (ok) showFb("g6Fb", true, "🏆 太棒了！全部 6 關通關成功！你已掌握數據表示、補碼與多媒體壓縮的核心概念！", 6);
+    else showFb("g6Fb", false, "💡 BMP 太大、WAV 是聲音檔；網頁相片加快載入要選用 JPEG（有損壓縮）！");
+  };
+
+  window.addEventListener("load", () => {
+    renderB4(); renderB8(); renderPix(); showMedia("img"); updateProgress(1);
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>
