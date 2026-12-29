@@ -289,6 +289,22 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "game": false
   },
   {
+    "id": "tool-database-sql-lab",
+    "title": "數據庫與 SQL 輕鬆自學室",
+    "file": "database_sql_lab.html",
+    "type": "tool",
+    "layers": 0,
+    "game": false
+  },
+  {
+    "id": "tool-algorithm-trace-lab",
+    "title": "演算法與程式追蹤輕鬆自學室",
+    "file": "algorithm_trace_lab.html",
+    "type": "tool",
+    "layers": 0,
+    "game": false
+  },
+  {
     "id": "tool-sql-simulator",
     "title": "SQL 互動學習平台",
     "file": "db_simulator.html",

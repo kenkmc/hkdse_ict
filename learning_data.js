@@ -678,6 +678,44 @@ const learningData = {
                 explanation: "輸入兩次並比對一致性屬於數據驗證（Verification）。"
             },
             examTip: "作答時先分清「檢查合不合理（校驗）」與「核對有沒有打錯（驗證）」，再舉出具體檢查名稱。"
+        },
+        "tool-database-sql-lab": {
+            objectives: ["區分主鍵（Primary Key）與外鍵（Foreign Key）的作用", "運用 SELECT、FROM、WHERE、AND/OR 及 ORDER BY 編寫基礎 SQL 查詢", "使用 COUNT、AVG 等彙總函數統計資料表數據"],
+            concepts: [
+                { icon: "🔑", label: "主鍵 Primary Key", detail: "唯一識別資料表每一條記錄的欄位，不可重複亦不可留空（NOT NULL）。" },
+                { icon: "🔗", label: "外鍵 Foreign Key", detail: "指向另一資料表主鍵的欄位，用來建立表與表之間的關聯並減少資料重複。" },
+                { icon: "🔍", label: "SELECT / WHERE", detail: "SELECT 指定輸出欄位，FROM 指定資料表，WHERE 按條件篩選記錄（文字加單引號，數字不加）。" },
+                { icon: "📊", label: "ORDER BY / 統計", detail: "DESC 由高至低排序，ASC 由低至高排序；COUNT(*) 計算記錄數量，AVG() 計算平均值。" }
+            ],
+            misconceptions: [
+                { claim: "學生姓名可以作為學生資料表的主鍵。", correction: "不同學生可能同名同姓，因此姓名不具備唯一性；應選用獨一無二的學生編號作為主鍵。" }
+            ],
+            quickCheck: {
+                question: "要在 STUDENT 表中選出 5A 班學生的姓名（SName），哪一句 SQL 正確？",
+                options: ["SELECT SName FROM STUDENT WHERE SClass = '5A';", "FROM STUDENT SELECT SName WHERE SClass = '5A';", "SELECT STUDENT FROM SName;", "WHERE SClass = '5A' SELECT SName;"],
+                answerIndex: 0,
+                explanation: "SQL 標準子句順序為 SELECT 欄位 FROM 資料表 WHERE 條件。"
+            },
+            examTip: "寫 SQL 時留意文字值要加單引號（如 '5A'），數字值不加引號，且兩個條件需同時成立時用 AND。"
+        },
+        "tool-algorithm-trace-lab": {
+            objectives: ["辨認流程圖四大基本符號及順序、選擇、重複三種控制結構", "理解變數賦值覆蓋舊值，並利用追蹤表逐行記錄變數變化", "比較線性搜尋與二分搜尋的效率及先決條件"],
+            concepts: [
+                { icon: "◇", label: "流程圖符號", detail: "圓角矩形代表開始／結束，平行四邊形代表輸入／輸出，長方形代表處理，菱形代表條件判斷。" },
+                { icon: "🔁", label: "FOR vs WHILE", detail: "已知重複次數適合用 FOR 迴圈；未知次數、按條件結束時適合用 WHILE 迴圈。" },
+                { icon: "📦", label: "變數與追蹤表", detail: "執行 total = total + 5 會先算右邊再覆蓋舊值；畫追蹤表時每執行一行才更新一次數值。" },
+                { icon: "🔎", label: "二分搜尋", detail: "每次比較中間元素並捨棄一半範圍，速度快，但資料必須預先排序（Sorted）。" }
+            ],
+            misconceptions: [
+                { claim: "二分搜尋可以直接用於未經排序的隨機數列。", correction: "二分搜尋依賴大小比較來捨棄一半範圍，因此資料必須先按順序排列。" }
+            ],
+            quickCheck: {
+                question: "Python 程式 for i in range(1, 4): 會依次產生哪些數值？",
+                options: ["1, 2, 3", "1, 2, 3, 4", "0, 1, 2, 3", "1, 4"],
+                answerIndex: 0,
+                explanation: "range(1, 4) 由 1 開始至 4 之前結束，因此輸出 1、2、3。"
+            },
+            examTip: "遇上追蹤題切勿心算，在草稿紙列出每個變數欄，逐行抄寫最新數值最穩陣。"
         }
     }
 };

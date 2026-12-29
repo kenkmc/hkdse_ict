@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 演算法、流程圖與程式追蹤輕鬆互動實驗室：日常比喻、逐行播放追蹤表與三大控制結構。">
+<title>演算法與程式追蹤輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link rel="stylesheet" href="assets/css/easy-lab.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">🧩 必修 D · 選修 C · 輕鬆一步步自學</span>
+        <h1>演算法與程式追蹤輕鬆自學室</h1>
+      </div>
+      <span class="ez-stars" id="ezStarCount">⭐ 已收集 0 / 6 顆星星</span>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <strong id="ezProgressText" style="font-size:0.86rem;color:var(--ez-brand-dark);">第 1 / 6 關</strong>
+    </div>
+  </section>
+
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" data-step="1"><span class="ez-step-emoji">🍜</span><span>1. 順序與流程圖</span></button>
+    <button class="ez-step-btn" data-step="2"><span class="ez-step-emoji">☔</span><span>2. 選擇 IF-ELSE</span></button>
+    <button class="ez-step-btn" data-step="3"><span class="ez-step-emoji">🔁</span><span>3. 重複迴圈</span></button>
+    <button class="ez-step-btn" data-step="4"><span class="ez-step-emoji">📦</span><span>4. 變數像儲物盒</span></button>
+    <button class="ez-step-btn" data-step="5"><span class="ez-step-emoji">🎬</span><span>5. 逐行追蹤動畫</span></button>
+    <button class="ez-step-btn" data-step="6"><span class="ez-step-emoji">🔎</span><span>6. 線性 vs 二分</span></button>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="ez-stage is-active" data-stage="1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🍜</div>
+      <div class="ez-bubble-text">
+        <strong>演算法（Algorithm）就像「煮公仔麵食譜」，一定要有清楚步驟同次序！</strong><br>
+        畫流程圖時記住 4 個形狀：<strong>圓角＝開始／結束</strong>、<strong>平行四邊形＝輸入／輸出</strong>、<strong>長方形＝處理計算</strong>、<strong>菱形＝判斷決定</strong>。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 按一下流程圖形狀，查看它的用途</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showShape('term')">⬭ 圓角矩形</button>
+        <button class="ez-btn" onclick="showShape('io')">▱ 平行四邊形</button>
+        <button class="ez-btn" onclick="showShape('proc')">▭ 長方形</button>
+        <button class="ez-btn" onclick="showShape('dec')">◇ 菱形</button>
+      </div>
+      <div id="shapeOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;">
+        點選上方任何一個形狀！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：在流程圖中，用來表示「判斷條件（例如：分數是否 &gt;= 50？）」應該用哪一個形狀？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG1(true)">菱形（Decision）</button>
+        <button class="ez-btn" onclick="ansG1(false)">長方形（Process）</button>
+        <button class="ez-btn" onclick="ansG1(false)">平行四邊形（Input/Output）</button>
+      </div>
+      <div class="ez-fb" id="g1Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <span></span>
+      <button class="ez-btn primary" onclick="goStep(2)">下一關：選擇結構 →</button>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="ez-stage" data-stage="2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">☔</div>
+      <div class="ez-bubble-text">
+        <strong>選擇結構（Selection / IF-ELSE）就像出門前睇天氣：</strong><br>
+        「<strong>如果（IF）</strong>落雨 → 帶雨傘；<strong>否則（ELSE）</strong>→ 戴太陽眼鏡。」每次只會行其中一條路！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試調校學生分數，睇程式行邊一條分岔路</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="runIfDemo(82)">輸入分數：82</button>
+        <button class="ez-btn" onclick="runIfDemo(50)">輸入分數：50（邊界值！）</button>
+        <button class="ez-btn" onclick="runIfDemo(42)">輸入分數：42</button>
+      </div>
+      <div style="margin:10px auto;padding:10px 14px;background:#1e1b4b;color:#e0e7ff;border-radius:10px;font-family:monospace;font-size:0.9rem;max-width:440px;text-align:left;">
+        IF score &gt;= 50 THEN<br>
+        &nbsp;&nbsp;輸出 "合格"<br>
+        ELSE<br>
+        &nbsp;&nbsp;輸出 "再接再厲"
+      </div>
+      <div id="ifOut" style="margin-top:8px;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：以上述程式為例，若 <code>score = 50</code>，程式會輸出甚麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG2(true)">合格（因為條件是 &gt;= 50，包含 50）</button>
+        <button class="ez-btn" onclick="ansG2(false)">再接再厲</button>
+      </div>
+      <div class="ez-fb" id="g2Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(3)">下一關：重複迴圈 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="ez-stage" data-stage="3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔁</div>
+      <div class="ez-bubble-text">
+        <strong>重複結構（Iteration / 迴圈）幫電腦自動做重複工夫！</strong><br>
+        • <strong><code>FOR</code> 迴圈</strong>：事前<strong>知道做幾多次</strong>（例如全班 30 個學生逐個計分）。<br>
+        • <strong><code>WHILE</code> 迴圈</strong>：<strong>未知要做幾多次</strong>，做到條件不再成立為止（例如輸入密碼直至正確）。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ Python 陷阱示範：<code>for i in range(1, 4):</code> 會輸出幾多個數字？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="playLoopDemo()">▶️ 播放 FOR 迴圈執行動畫</button>
+      </div>
+      <div id="loopOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.95rem;">
+        按上方按鈕觀看 <code>range(1, 4)</code> 逐次輸出的數值！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：程式要不斷要求用戶輸入密碼，直到輸入正確為止（未知用戶會試幾多次），最適合用哪種迴圈？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG3(true)">WHILE 迴圈</button>
+        <button class="ez-btn" onclick="ansG3(false)">固定次數的 FOR 迴圈</button>
+      </div>
+      <div class="ez-fb" id="g3Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(4)">下一關：變數像儲物盒 →</button>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="ez-stage" data-stage="4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📦</div>
+      <div class="ez-bubble-text">
+        <strong>變數（Variable）就像貼了標籤的儲物盒！</strong><br>
+        記住：<code>total = total + 5</code> 唔係數學等式，而係「<strong>把盒子原本嘅數加 5，再放返入同一個盒</strong>」，舊數值會被新數值覆蓋！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試按按鈕把新分數放入 <code>total</code> 儲物盒</div>
+      <p style="font-size:1.15rem;font-weight:800;margin:6px 0;">📦 total 盒內目前數值：<span id="boxVal" style="color:var(--ez-brand);font-size:1.45rem;">0</span></p>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="chgBox(10)">total = total + 10</button>
+        <button class="ez-btn" onclick="chgBox(5)">total = total + 5</button>
+        <button class="ez-btn" onclick="resetBox()">重設 total = 0</button>
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：原本 <code>x = 4</code>，執行 <code>x = x + 3</code> 後，<code>x</code> 的新數值是多少？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG4(false)">4</button>
+        <button class="ez-btn" onclick="ansG4(true)">7</button>
+        <button class="ez-btn" onclick="ansG4(false)">3</button>
+      </div>
+      <div class="ez-fb" id="g4Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(5)">下一關：逐行追蹤動畫 →</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="ez-stage" data-stage="5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🎬</div>
+      <div class="ez-bubble-text">
+        <strong>考試最常考「追蹤表（Trace Table）」！秘訣：唔好靠心算，每行執行完先改一次格仔！</strong><br>
+        下面按「執行下一步」按鈕，一步步看程式如何計算 <code>1 + 2 + 3</code>。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 互動追蹤表播放器（逐步執行動畫）</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="nextTrace()">⏭️ 執行下一步</button>
+        <button class="ez-btn" onclick="resetTrace()">🔄 重新開始</button>
+      </div>
+      <p id="traceMsg" style="font-weight:700;color:var(--ez-brand-dark);margin:8px 0;">按「執行下一步」開始追蹤！</p>
+      <table class="ez-grid">
+        <thead><tr><th>步驟</th><th>變數 i</th><th>變數 sum</th></tr></thead>
+        <tbody id="traceBody"></tbody>
+      </table>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：完成上面追蹤後，迴圈結束時 <code>sum</code> 的最終數值是多少？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG5(false)">3</button>
+        <button class="ez-btn" onclick="ansG5(true)">6（1 + 2 + 3）</button>
+        <button class="ez-btn" onclick="ansG5(false)">10</button>
+      </div>
+      <div class="ez-fb" id="g5Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(6)">下一關：線性 vs 二分搜尋 →</button>
+    </div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="ez-stage" data-stage="6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔎</div>
+      <div class="ez-bubble-text">
+        <strong>搜尋資料有兩招（選修 C 核心）：</strong><br>
+        • <strong>線性搜尋（Linear Search）</strong>：由頭逐格查到尾（資料唔使排好次序都用到，但慢）。<br>
+        • <strong>二分搜尋（Binary Search）</strong>：像查字典每次翻正中間、砍走一半（超快，但<strong>資料必須先排好序</strong>！）。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 在已排序數列 [10, 20, 30, 40, 50, 60, 70] 找 60</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showSearch('lin')">🐢 線性搜尋（需比較 6 次）</button>
+        <button class="ez-btn primary" onclick="showSearch('bin')">⚡ 二分搜尋（只需比較 2 次！）</button>
+      </div>
+      <div id="searchOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 最終挑戰：使用<strong>二分搜尋（Binary Search）</strong>之前，資料必須符合甚麼先決條件？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG6(true)">資料必須已經預先排序（Sorted）</button>
+        <button class="ez-btn" onclick="ansG6(false)">資料必須全部是負數</button>
+      </div>
+      <div class="ez-fb" id="g6Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a class="ez-btn primary" href="chd.2.html" style="text-decoration:none;">回到 D2 算法設計課題頁 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const doneSteps = new Set();
+  function updateProgress(activeStep) {
+    document.getElementById("ezStarCount").textContent = `⭐ 已收集 ${doneSteps.size} / 6 顆星星`;
+    document.getElementById("ezBarFill").style.width = Math.max(16, Math.round((doneSteps.size / 6) * 100)) + "%";
+    if (activeStep) document.getElementById("ezProgressText").textContent = `第 ${activeStep} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-done", doneSteps.has(Number(btn.dataset.step))));
+  }
+  window.goStep = function(step) {
+    document.querySelectorAll(".ez-stage").forEach(el => el.classList.toggle("is-active", Number(el.dataset.stage) === step));
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.step) === step));
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  document.querySelectorAll(".ez-step-btn").forEach(btn => btn.addEventListener("click", () => goStep(Number(btn.dataset.step))));
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-fb " + (ok ? "ok" : "err");
+    el.textContent = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+
+  const shapes = {
+    term: "<strong>⬭ 圓角矩形（Start / End）</strong>：代表程式的開始同結束。",
+    io: "<strong>▱ 平行四邊形（Input / Output）</strong>：代表輸入資料（如鍵盤輸入）或輸出結果（如螢幕顯示）。",
+    proc: "<strong>▭ 長方形（Process）</strong>：代表計算或賦值，例如 <code>sum = sum + 1</code>。",
+    dec: "<strong>◇ 菱形（Decision）</strong>：代表條件判斷，會有「是（Yes）」同「否（No）」兩條分岔箭頭。"
+  };
+  window.showShape = k => { document.getElementById("shapeOut").innerHTML = shapes[k]; };
+  window.ansG1 = ok => showFb("g1Fb", ok, ok ? "🌟 正確！菱形專門用來畫條件判斷（是／否分岔）！" : "💡 長方形是計算，平行四邊形是輸入輸出；判斷決定要用「菱形」喔！", 1);
+
+  window.runIfDemo = function(score) {
+    const pass = score >= 50;
+    document.getElementById("ifOut").innerHTML = pass
+      ? `<span class="ez-badge-ok">條件 ${score} &gt;= 50 成立（True）</span> → 進入 IF 分支 → 輸出「<strong>合格</strong>」`
+      : `<span class="ez-badge-err">條件 ${score} &gt;= 50 不成立（False）</span> → 進入 ELSE 分支 → 輸出「<strong>再接再厲</strong>」`;
+  };
+  window.ansG2 = ok => showFb("g2Fb", ok, ok ? "🌟 答啱了！>= 代表大於或等於，所以 50 分剛好合格！" : "💡 留意符號是 >=（大於或等於），50 也是符合條件的！", 2);
+
+  let loopTimer = null;
+  window.playLoopDemo = function() {
+    clearTimeout(loopTimer);
+    const out = document.getElementById("loopOut");
+    const seq = [1, 2, 3];
+    let idx = 0;
+    out.innerHTML = "開始執行 <code>for i in range(1, 4):</code>…";
+    function tick() {
+      if (idx < seq.length) {
+        out.innerHTML += ` <span class="ez-badge-ok">輸出 ${seq[idx]}</span>`;
+        idx++;
+        loopTimer = setTimeout(tick, 650);
+      } else {
+        out.innerHTML += `<br><small style="color:var(--ez-muted);">（結束！Python 的 range(1, 4) 不包括終止值 4）</small>`;
+      }
+    }
+    loopTimer = setTimeout(tick, 400);
+  };
+  window.ansG3 = ok => showFb("g3Fb", ok, ok ? "🌟 正確！事前不知道要重複幾多次時，應使用 WHILE 迴圈！" : "💡 因為不知道用戶會試錯幾多次，用「滿足條件先停」的 WHILE 迴圈最合適！", 3);
+
+  let boxTotal = 0;
+  window.chgBox = n => { boxTotal += n; document.getElementById("boxVal").textContent = boxTotal; };
+  window.resetBox = () => { boxTotal = 0; document.getElementById("boxVal").textContent = 0; };
+  window.ansG4 = ok => showFb("g4Fb", ok, ok ? "🌟 答啱了！原本 4 加上 3 變成 7，再放回 x 盒內！" : "💡 先計右邊 4 + 3 = 7，再把結果 7 存回變數 x！", 4);
+
+  const traceSteps = [
+    { step: "初始化", i: "-", sum: 0, msg: "開始前：設定 sum = 0。" },
+    { step: "第 1 圈", i: 1, sum: 1, msg: "i = 1 → sum = 0 + 1 = 1。" },
+    { step: "第 2 圈", i: 2, sum: 3, msg: "i = 2 → sum = 1 + 2 = 3。" },
+    { step: "第 3 圈", i: 3, sum: 6, msg: "i = 3 → sum = 3 + 3 = 6（完成！）。" }
+  ];
+  let traceIdx = 0;
+  window.nextTrace = function() {
+    if (traceIdx >= traceSteps.length) return;
+    const s = traceSteps[traceIdx++];
+    document.getElementById("traceMsg").textContent = s.msg;
+    document.getElementById("traceBody").innerHTML += `<tr><td>${s.step}</td><td>${s.i}</td><td><strong>${s.sum}</strong></td></tr>`;
+  };
+  window.resetTrace = function() {
+    traceIdx = 0;
+    document.getElementById("traceMsg").textContent = "按「執行下一步」開始追蹤！";
+    document.getElementById("traceBody").innerHTML = "";
+  };
+  window.ansG5 = ok => showFb("g5Fb", ok, ok ? "🌟 正確！逐行記錄追蹤表就唔會計錯，最後 sum = 6！" : "💡 試按上面「執行下一步」三次：0 → 1 → 3 → 6！", 5);
+
+  window.showSearch = function(kind) {
+    document.getElementById("searchOut").innerHTML = kind === "lin"
+      ? `<strong>🐢 線性搜尋：</strong>逐格檢查 10 → 20 → 30 → 40 → 50 → <strong>60（找到！）</strong>，共比較 <strong>6 次</strong>。`
+      : `<strong>⚡ 二分搜尋：</strong>第 1 次看正中間 <code>40</code>（60 較大，直接捨棄左邊全部！）→ 第 2 次看右邊中間 <strong><code>60</code>（找到！）</strong>，只需 <strong>2 次</strong>！`;
+  };
+  window.ansG6 = ok => showFb("g6Fb", ok, ok ? "🏆 太棒了！全部 6 關通關成功！你已掌握流程圖、控制結構、追蹤表與搜尋算法！" : "💡 二分搜尋要靠「比中間數大定細」來砍走一半，所以資料一定要先排好序（Sorted）！", 6);
+
+  window.addEventListener("load", () => {
+    showShape("dec"); runIfDemo(82); showSearch("bin"); updateProgress(1);
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>

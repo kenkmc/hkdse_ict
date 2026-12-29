@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 數據庫與 SQL 輕鬆互動實驗室：主鍵與外鍵比喻、互動積木組裝 SELECT/WHERE 查詢與分步動畫演示。">
+<title>數據庫與 SQL 輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link rel="stylesheet" href="assets/css/easy-lab.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">🗄️ 必修 A(e) · 選修 A · 輕鬆一步步自學</span>
+        <h1>數據庫與 SQL 輕鬆自學室</h1>
+      </div>
+      <span class="ez-stars" id="ezStarCount">⭐ 已收集 0 / 6 顆星星</span>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <strong id="ezProgressText" style="font-size:0.86rem;color:var(--ez-brand-dark);">第 1 / 6 關</strong>
+    </div>
+  </section>
+
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" data-step="1"><span class="ez-step-emoji">🔑</span><span>1. 主鍵是身份證</span></button>
+    <button class="ez-step-btn" data-step="2"><span class="ez-step-emoji">🔗</span><span>2. 外鍵連兩張表</span></button>
+    <button class="ez-step-btn" data-step="3"><span class="ez-step-emoji">🍽️</span><span>3. SELECT 點菜法</span></button>
+    <button class="ez-step-btn" data-step="4"><span class="ez-step-emoji">🔍</span><span>4. WHERE 篩選器</span></button>
+    <button class="ez-step-btn" data-step="5"><span class="ez-step-emoji">➕</span><span>5. AND 與 OR</span></button>
+    <button class="ez-step-btn" data-step="6"><span class="ez-step-emoji">📊</span><span>6. 排序與統計</span></button>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="ez-stage is-active" data-stage="1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔑</div>
+      <div class="ez-bubble-text">
+        <strong>主鍵（Primary Key）就像每個人的「香港身份證號碼」！</strong><br>
+        全校可能有兩個學生都叫「陳大文」，但<strong>學生編號（StudentID）一定獨一無二、唔可以留空</strong>，所以最適合作為主鍵！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 動畫演示：為何「姓名」唔可以做主鍵？按欄位標題測試</div>
+      <table class="ez-grid">
+        <thead>
+          <tr>
+            <th class="clickable" onclick="testPK('id')" style="cursor:pointer;">🔑 StudentID</th>
+            <th class="clickable" onclick="testPK('name')" style="cursor:pointer;">👤 SName</th>
+            <th class="clickable" onclick="testPK('cls')" style="cursor:pointer;">🏫 SClass</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>S001</td><td>陳大文</td><td>5A</td></tr>
+          <tr><td>S002</td><td>陳大文</td><td>5B</td></tr>
+          <tr><td>S003</td><td>李小美</td><td>5A</td></tr>
+        </tbody>
+      </table>
+      <div id="pkOut" style="margin-top:12px;font-size:0.93rem;">按上面任何一個欄位標題，測試它能不能當主鍵！</div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：主鍵（Primary Key）必須同時符合哪兩個條件？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG1(true)">獨一無二（不可重複）且不可留空（NOT NULL）</button>
+        <button class="ez-btn" onclick="ansG1(false)">必須是中文字且可以重複</button>
+      </div>
+      <div class="ez-fb" id="g1Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <span></span>
+      <button class="ez-btn primary" onclick="goStep(2)">下一關：外鍵連兩張表 →</button>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="ez-stage" data-stage="2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔗</div>
+      <div class="ez-bubble-text">
+        <strong>外鍵（Foreign Key）就像一條「拉鏈」，把兩張資料表扣在一起！</strong><br>
+        「借書記錄」表只記低 <strong>StudentID（外鍵）</strong>，需要查學生姓名時就順著這條線連回「學生」表的主鍵，不用每次重複寫全名同班別！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 動畫演示：按「播放連線動畫」睇外鍵點樣找回學生姓名</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="playFKAnim()">▶️ 播放外鍵連線動畫</button>
+      </div>
+      <div id="fkAnimBox" style="max-width:520px;margin:10px auto 0;padding:14px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.92rem;text-align:left;line-height:1.7;">
+        按上方「播放外鍵連線動畫」，一步步看 <code>LOAN.StudentID</code> 如何連去 <code>STUDENT.StudentID</code>。
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：在「借書記錄（LOAN）」表中，用來對應「學生（STUDENT）」表主鍵的 <code>StudentID</code> 欄位稱為什麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG2(true)">外鍵（Foreign Key）</button>
+        <button class="ez-btn" onclick="ansG2(false)">檔案壓縮碼</button>
+        <button class="ez-btn" onclick="ansG2(false)">字元編碼</button>
+      </div>
+      <div class="ez-fb" id="g2Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(3)">下一關：SELECT 點菜法 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="ez-stage" data-stage="3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🍽️</div>
+      <div class="ez-bubble-text">
+        <strong>寫 SQL 其實就像去茶餐廳點菜！</strong><br>
+        <code>SELECT</code> ＝ 你想睇邊幾欄（點邊幾碟菜）；<code>FROM</code> ＝ 由邊張資料表攞（邊個廚房出菜）。記住順序：<strong>先 SELECT，後 FROM</strong>！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 點選你想顯示的欄位，即時生成 SQL 及結果</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="runSelect('SName')">只要姓名 (SName)</button>
+        <button class="ez-btn" onclick="runSelect('SName, SClass')">姓名＋班別 (SName, SClass)</button>
+        <button class="ez-btn" onclick="runSelect('*')">全部欄位 (*)</button>
+      </div>
+      <div style="margin:10px auto;padding:10px 14px;background:#1e1b4b;color:#e0e7ff;border-radius:10px;font-family:monospace;font-size:0.95rem;max-width:480px;" id="sqlPreview3">SELECT SName FROM STUDENT;</div>
+      <div id="sqlResult3" style="margin-top:10px;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：想從 <code>STUDENT</code> 表只顯示 <code>SName</code> 一欄，哪一句 SQL 語法正確？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG3(true)">SELECT SName FROM STUDENT;</button>
+        <button class="ez-btn" onclick="ansG3(false)">FROM STUDENT SELECT SName;</button>
+        <button class="ez-btn" onclick="ansG3(false)">SELECT STUDENT FROM SName;</button>
+      </div>
+      <div class="ez-fb" id="g3Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(4)">下一關：WHERE 篩選器 →</button>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="ez-stage" data-stage="4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔍</div>
+      <div class="ez-bubble-text">
+        <strong><code>WHERE</code> 就像一個「過濾網」，只留低符合條件的學生記錄！</strong><br>
+        小貼士：<strong>文字條件要加單引號</strong>（例如 <code>SClass = '5A'</code>），<strong>數字就唔使加引號</strong>（例如 <code>Score &gt;= 60</code>）。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試切換不同的 WHERE 條件，看過濾網留低邊幾列</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="runWhere('5A')">WHERE SClass = '5A'</button>
+        <button class="ez-btn" onclick="runWhere('pass')">WHERE Score &gt;= 60</button>
+        <button class="ez-btn" onclick="runWhere('all')">不加 WHERE（顯示全部）</button>
+      </div>
+      <div style="margin:10px auto;padding:10px 14px;background:#1e1b4b;color:#e0e7ff;border-radius:10px;font-family:monospace;font-size:0.93rem;max-width:520px;" id="sqlPreview4">SELECT SName, SClass, Score FROM STUDENT WHERE SClass = '5A';</div>
+      <div id="sqlResult4" style="margin-top:10px;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：要找出所有 <code>Score</code> 大於或等於 80 分的學生，<code>WHERE</code> 條件應該怎樣寫？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG4(true)">WHERE Score &gt;= 80</button>
+        <button class="ez-btn" onclick="ansG4(false)">WHERE Score = '80'</button>
+        <button class="ez-btn" onclick="ansG4(false)">SELECT Score &gt;= 80</button>
+      </div>
+      <div class="ez-fb" id="g4Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(5)">下一關：AND 與 OR →</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="ez-stage" data-stage="5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">➕</div>
+      <div class="ez-bubble-text">
+        <strong>有兩個條件時，用 <code>AND</code> 定 <code>OR</code>？</strong><br>
+        • <strong><code>AND</code>（而且）</strong>：嚴格！兩個條件<strong>都要同時滿足</strong>先合格。<br>
+        • <strong><code>OR</code>（或者）</strong>：寬鬆！只要<strong>滿足其中一個</strong>就合格。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 比較 AND 與 OR 的篩選結果</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="runLogic('AND')">SClass = '5A' AND Score &gt;= 80</button>
+        <button class="ez-btn" onclick="runLogic('OR')">SClass = '5A' OR Score &gt;= 80</button>
+      </div>
+      <div id="sqlResult5" style="margin-top:10px;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：要找出分類（Category）為 'ICT' <strong>而且</strong> 價錢（Price）少於 100 的書，兩個條件之間應該用哪個字？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG5(true)">AND</button>
+        <button class="ez-btn" onclick="ansG5(false)">OR</button>
+        <button class="ez-btn" onclick="ansG5(false)">FROM</button>
+      </div>
+      <div class="ez-fb" id="g5Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(6)">下一關：排序與統計 →</button>
+    </div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="ez-stage" data-stage="6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📊</div>
+      <div class="ez-bubble-text">
+        <strong>想把分數由高至低排好，或者快速計人數、平均分？</strong><br>
+        • <code>ORDER BY Score DESC</code> ＝ 由高至低排（<code>ASC</code> 是由低至高）。<br>
+        • <code>COUNT(*)</code> 數人數、<code>AVG(Score)</code> 計平均分、<code>MAX(Score)</code> 找最高分！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試用統計函數與排序</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="runAgg('DESC')">ORDER BY Score DESC（高至低）</button>
+        <button class="ez-btn" onclick="runAgg('COUNT')">COUNT(*)（計算總人數）</button>
+        <button class="ez-btn" onclick="runAgg('AVG')">AVG(Score)（計算平均分）</button>
+      </div>
+      <div id="sqlResult6" style="margin-top:10px;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 最終挑戰：要把學生成績由<strong>最高分排到最低分</strong>，應該在 <code>ORDER BY Score</code> 後加上哪個關鍵字？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG6(true)">DESC（遞減／由高至低）</button>
+        <button class="ez-btn" onclick="ansG6(false)">ASC（遞增／由低至高）</button>
+      </div>
+      <div class="ez-fb" id="g6Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a class="ez-btn primary" href="ea.2.html" style="text-decoration:none;">回到選修 A SQL 課題頁 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const students = [
+    { id: "S001", name: "陳大文", cls: "5A", score: 86 },
+    { id: "S002", name: "李小美", cls: "5A", score: 54 },
+    { id: "S003", name: "張志明", cls: "5B", score: 92 },
+    { id: "S004", name: "黃嘉欣", cls: "5B", score: 68 }
+  ];
+  const doneSteps = new Set();
+  function updateProgress(activeStep) {
+    document.getElementById("ezStarCount").textContent = `⭐ 已收集 ${doneSteps.size} / 6 顆星星`;
+    document.getElementById("ezBarFill").style.width = Math.max(16, Math.round((doneSteps.size / 6) * 100)) + "%";
+    if (activeStep) document.getElementById("ezProgressText").textContent = `第 ${activeStep} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-done", doneSteps.has(Number(btn.dataset.step))));
+  }
+  window.goStep = function(step) {
+    document.querySelectorAll(".ez-stage").forEach(el => el.classList.toggle("is-active", Number(el.dataset.stage) === step));
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.step) === step));
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  document.querySelectorAll(".ez-step-btn").forEach(btn => btn.addEventListener("click", () => goStep(Number(btn.dataset.step))));
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-fb " + (ok ? "ok" : "err");
+    el.textContent = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+  function makeTable(rows, cols) {
+    if (!rows.length) return "<p>（沒有符合條件的記錄）</p>";
+    const th = cols.map(c => `<th>${c.label}</th>`).join("");
+    const tr = rows.map(r => `<tr>${cols.map(c => `<td>${r[c.key]}</td>`).join("")}</tr>`).join("");
+    return `<table class="ez-grid"><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table>`;
+  }
+
+  window.testPK = function(col) {
+    const out = document.getElementById("pkOut");
+    if (col === "id") out.innerHTML = `<span class="ez-badge-ok">✅ 適合做主鍵！</span> S001、S002、S003 全部獨一無二，可準確識別每位學生。`;
+    else if (col === "name") out.innerHTML = `<span class="ez-badge-err">❌ 不可做主鍵！</span> 有兩位學生都叫「陳大文」，出現重複！`;
+    else out.innerHTML = `<span class="ez-badge-err">❌ 不可做主鍵！</span> 有多位學生同屬 5A 班，無法分辨個人。`;
+  };
+  window.ansG1 = ok => showFb("g1Fb", ok, ok ? "🌟 答啱了！主鍵一定要「獨一無二」同「不可留空」！" : "💡 主鍵用來唯一識別每條記錄，所以絕不可重複或留空！", 1);
+
+  let fkTimer = null;
+  window.playFKAnim = function() {
+    clearTimeout(fkTimer);
+    const box = document.getElementById("fkAnimBox");
+    box.innerHTML = `<strong>步驟 1/3：</strong>在 <code>LOAN（借書表）</code> 見到一筆記錄：書名《Python 入門》，借書人外鍵 <code>StudentID = S001</code>。`;
+    fkTimer = setTimeout(() => {
+      box.innerHTML += `<br><strong>步驟 2/3：</strong>沿著外鍵 <code>S001</code> 跳去 <code>STUDENT（學生表）</code> 尋找主鍵 <code>S001</code>… 🔗`;
+      fkTimer = setTimeout(() => {
+        box.innerHTML += `<br><strong>步驟 3/3：</strong><span class="ez-badge-ok">✅ 找到對應學生！</span> <code>S001</code> 就是 <strong>5A 班陳大文</strong>，毋須在借書表重複儲存姓名！`;
+      }, 900);
+    }, 900);
+  };
+  window.ansG2 = ok => showFb("g2Fb", ok, ok ? "🌟 正確！在借書表指向學生表主鍵的欄位就是「外鍵（Foreign Key）」！" : "💡 用來連接另一張表主鍵的欄位叫「外鍵（Foreign Key）」喔！", 2);
+
+  window.runSelect = function(cols) {
+    document.getElementById("sqlPreview3").textContent = `SELECT ${cols} FROM STUDENT;`;
+    const map = {
+      "SName": [{ key: "name", label: "SName" }],
+      "SName, SClass": [{ key: "name", label: "SName" }, { key: "cls", label: "SClass" }],
+      "*": [{ key: "id", label: "StudentID" }, { key: "name", label: "SName" }, { key: "cls", label: "SClass" }, { key: "score", label: "Score" }]
+    };
+    document.getElementById("sqlResult3").innerHTML = makeTable(students, map[cols]);
+  };
+  window.ansG3 = ok => showFb("g3Fb", ok, ok ? "🌟 完全正確！記住點菜順序：SELECT 欄位 FROM 資料表！" : "💡 順序是 SELECT（欄位）在前，FROM（資料表）在後！", 3);
+
+  window.runWhere = function(mode) {
+    let rows = students, sql = "SELECT SName, SClass, Score FROM STUDENT;";
+    if (mode === "5A") { rows = students.filter(s => s.cls === "5A"); sql = "SELECT SName, SClass, Score FROM STUDENT WHERE SClass = '5A';"; }
+    else if (mode === "pass") { rows = students.filter(s => s.score >= 60); sql = "SELECT SName, SClass, Score FROM STUDENT WHERE Score >= 60;"; }
+    document.getElementById("sqlPreview4").textContent = sql;
+    document.getElementById("sqlResult4").innerHTML = makeTable(rows, [{ key: "name", label: "SName" }, { key: "cls", label: "SClass" }, { key: "score", label: "Score" }]);
+  };
+  window.ansG4 = ok => showFb("g4Fb", ok, ok ? "🌟 正確！數字 80 毋須加單引號，並用 >= 表示大於或等於！" : "💡 篩選條件寫在 WHERE 後面，而且數字 80 不用加單引號！", 4);
+
+  window.runLogic = function(op) {
+    const rows = op === "AND"
+      ? students.filter(s => s.cls === "5A" && s.score >= 80)
+      : students.filter(s => s.cls === "5A" || s.score >= 80);
+    const note = op === "AND" ? "（同時是 5A 班「而且」80 分以上：只有 1 人）" : "（是 5A 班「或者」80 分以上：有 3 人）";
+    document.getElementById("sqlResult5").innerHTML = `<p style="font-size:0.86rem;color:var(--ez-muted);margin:0 0 8px;">${note}</p>` +
+      makeTable(rows, [{ key: "name", label: "SName" }, { key: "cls", label: "SClass" }, { key: "score", label: "Score" }]);
+  };
+  window.ansG5 = ok => showFb("g5Fb", ok, ok ? "🌟 正確！兩個條件都要同時成立時用 AND！" : "💡 「而且」代表兩個條件都要成立，應選用 AND！", 5);
+
+  window.runAgg = function(mode) {
+    const box = document.getElementById("sqlResult6");
+    if (mode === "DESC") {
+      const sorted = [...students].sort((a, b) => b.score - a.score);
+      box.innerHTML = makeTable(sorted, [{ key: "name", label: "SName" }, { key: "score", label: "Score (由高至低)" }]);
+    } else if (mode === "COUNT") {
+      box.innerHTML = `<span class="ez-badge-ok">SELECT COUNT(*) FROM STUDENT;</span> → 結果：<strong>4</strong> 位學生`;
+    } else {
+      const avg = (students.reduce((s, x) => s + x.score, 0) / students.length).toFixed(1);
+      box.innerHTML = `<span class="ez-badge-ok">SELECT AVG(Score) FROM STUDENT;</span> → 結果：<strong>${avg}</strong> 分`;
+    }
+  };
+  window.ansG6 = ok => showFb("g6Fb", ok, ok ? "🏆 太棒了！全部 6 關通關成功！你已掌握主鍵、外鍵與 SQL 查詢核心！" : "💡 ASC 是由低至高；想由高分排到低分要選 DESC（Descending）！", 6);
+
+  window.addEventListener("load", () => {
+    runSelect("SName"); runWhere("5A"); runLogic("AND"); runAgg("DESC"); updateProgress(1);
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>

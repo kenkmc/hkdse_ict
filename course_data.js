@@ -392,6 +392,24 @@ const courseData = [
                 tags: ["數據校驗", "數據驗證", "檢驗數位", "雙重輸入", "直接存取", "輕鬆自學"]
             },
             {
+                id: "tool-database-sql-lab",
+                title: "數據庫與 SQL 輕鬆自學室",
+                file: "database_sql_lab.html",
+                desc: "6 關互動微課：主鍵身份證比喻、外鍵連線動畫、SELECT 點菜法、WHERE 篩選、AND/OR 與排序統計",
+                type: "tool",
+                syllabusRef: "A(e) / 選修 A · 數據庫與 SQL",
+                tags: ["數據庫", "主鍵", "外鍵", "SQL", "SELECT", "WHERE", "輕鬆自學"]
+            },
+            {
+                id: "tool-algorithm-trace-lab",
+                title: "演算法與程式追蹤輕鬆自學室",
+                file: "algorithm_trace_lab.html",
+                desc: "6 關互動微課：流程圖形狀、IF-ELSE 選擇、FOR/WHILE 迴圈、變數儲物盒、逐行追蹤表動畫與二分搜尋",
+                type: "tool",
+                syllabusRef: "Core D / 選修 C · 演算法與追蹤",
+                tags: ["演算法", "流程圖", "追蹤表", "迴圈", "IF-ELSE", "二分搜尋", "輕鬆自學"]
+            },
+            {
                 id: "tool-sql-simulator",
                 title: "SQL 互動學習平台",
                 file: "db_simulator.html",
