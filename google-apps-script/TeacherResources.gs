@@ -305,6 +305,14 @@ const TEACHER_ADMIN_RESOURCES = Object.freeze([
     "game": false
   },
   {
+    "id": "tool-network-security-lab",
+    "title": "網絡與資訊保安輕鬆自學室",
+    "file": "network_security_lab.html",
+    "type": "tool",
+    "layers": 0,
+    "game": false
+  },
+  {
     "id": "tool-sql-simulator",
     "title": "SQL 互動學習平台",
     "file": "db_simulator.html",

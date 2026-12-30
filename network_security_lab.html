@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="專為自學設計的 HKDSE ICT 網絡協定、IP、DNS 與資訊保安輕鬆互動實驗室：日常比喻、DNS 動畫、封包重組、HTTPS 加密與防釣魚實戰。">
+<title>網絡與資訊保安輕鬆自學室 - ICT 學習資源網</title>
+<link rel="stylesheet" href="assets/css/platform.css?v=5&unified=20261203">
+<link rel="stylesheet" href="assets/css/viewport-fixes.css?v=1&review=20261017" data-viewport-fixes="true">
+<link rel="stylesheet" href="assets/css/learning.css?v=6">
+<link rel="stylesheet" href="assets/css/easy-lab.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="platform-page">
+<main class="ez-wrap">
+  <section class="ez-hero">
+    <div class="ez-hero-top">
+      <div>
+        <span class="ez-pill-tag">🌐 必修 C · 輕鬆一步步自學</span>
+        <h1>網絡與資訊保安輕鬆自學室</h1>
+      </div>
+      <span class="ez-stars" id="ezStarCount">⭐ 已收集 0 / 6 顆星星</span>
+    </div>
+    <div class="ez-progress-row">
+      <div class="ez-bar-bg"><div class="ez-bar-fill" id="ezBarFill"></div></div>
+      <strong id="ezProgressText" style="font-size:0.86rem;color:var(--ez-brand-dark);">第 1 / 6 關</strong>
+    </div>
+  </section>
+
+  <nav class="ez-stepper" aria-label="學習關卡">
+    <button class="ez-step-btn is-active" data-step="1"><span class="ez-step-emoji">📡</span><span>1. 網絡硬件</span></button>
+    <button class="ez-step-btn" data-step="2"><span class="ez-step-emoji">📖</span><span>2. DNS 與 IP</span></button>
+    <button class="ez-step-btn" data-step="3"><span class="ez-step-emoji">📦</span><span>3. 封包傳送</span></button>
+    <button class="ez-step-btn" data-step="4"><span class="ez-step-emoji">🔒</span><span>4. HTTPS 加密</span></button>
+    <button class="ez-step-btn" data-step="5"><span class="ez-step-emoji">🛡️</span><span>5. 防釣魚與保安</span></button>
+    <button class="ez-step-btn" data-step="6"><span class="ez-step-emoji">🔑</span><span>6. 公開與私匙</span></button>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="ez-stage is-active" data-stage="1">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📡</div>
+      <div class="ez-bubble-text">
+        <strong>電腦要上網，靠四位硬件拍檔分工合作：</strong><br>
+        <strong>交換器（Switch）</strong>連起同一個課室（區域網絡）內的電腦；<strong>路由器（Router）</strong>負責幫封包揀路，連接去外面的互聯網！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 按一下網絡裝置，查看它的生活比喻</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showDev('ap')">📶 無線接達點（AP）</button>
+        <button class="ez-btn" onclick="showDev('sw')">🔌 交換器（Switch）</button>
+        <button class="ez-btn" onclick="showDev('rt')">🧭 路由器（Router）</button>
+        <button class="ez-btn" onclick="showDev('md')">☎️ 數據機（Modem）</button>
+      </div>
+      <div id="devOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;">
+        點選上方任何一個網絡硬件！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：要把學校的區域網絡（LAN）連接至外部互聯網，並為數據封包決定最佳路徑，應使用哪種裝置？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG1(true)">路由器（Router）</button>
+        <button class="ez-btn" onclick="ansG1(false)">打印機（Printer）</button>
+        <button class="ez-btn" onclick="ansG1(false)">鍵盤（Keyboard）</button>
+      </div>
+      <div class="ez-fb" id="g1Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <span></span>
+      <button class="ez-btn primary" onclick="goStep(2)">下一關：DNS 與 IP →</button>
+    </div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="ez-stage" data-stage="2">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📖</div>
+      <div class="ez-bubble-text">
+        <strong>域名系統（DNS）就像一部「互聯網電話簿」！</strong><br>
+        人類容易記住網址（如 <code>www.edb.gov.hk</code>），但電腦只認得數字門牌（<strong>IP 位址</strong>），所以瀏覽器會先問 DNS 查出對應 IP！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 動畫演示：按「播放 DNS 查詢動畫」睇網頁點樣開出嚟</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="playDnsAnim()">▶️ 播放 DNS 查詢動畫</button>
+      </div>
+      <div id="dnsOut" style="max-width:540px;margin:10px auto 0;padding:14px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.93rem;text-align:left;line-height:1.75;">
+        按上方按鈕，逐步觀看瀏覽器如何把網址翻譯成 IP 位址！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：域名系統（DNS）的主要功能是甚麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG2(true)">把人類易記的域名轉換成電腦使用的 IP 位址</button>
+        <button class="ez-btn" onclick="ansG2(false)">把相片壓縮成較小的檔案</button>
+      </div>
+      <div class="ez-fb" id="g2Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(1)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(3)">下一關：封包傳送 →</button>
+    </div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="ez-stage" data-stage="3">
+    <div class="ez-bubble">
+      <div class="ez-mascot">📦</div>
+      <div class="ez-bubble-text">
+        <strong>網上檔案太大點送？電腦會把它切成幾個「編號速遞包裹（封包 Packet）」！</strong><br>
+        每個封包寫上收件人 IP 及順序編號，各自經最快路線送達目的地後，再按編號重新砌回完整檔案；如有遺失，<strong>TCP</strong> 會要求重傳。
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🎬 動畫演示：按「傳送相片封包」睇 3 個封包如何分路送達再重組</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn primary" onclick="playPacketAnim()">▶️ 傳送相片封包</button>
+      </div>
+      <div id="pktOut" style="max-width:540px;margin:10px auto 0;padding:14px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.93rem;text-align:left;line-height:1.75;">
+        按上方按鈕查看封包交換（Packet Switching）過程！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：當傳送的封包不按順序到達目的地時，接收端電腦靠甚麼把檔案正確還原？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG3(true)">按照每個封包標頭內的順序編號重新排列</button>
+        <button class="ez-btn" onclick="ansG3(false)">把整部電腦重新啟動</button>
+      </div>
+      <div class="ez-fb" id="g3Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(2)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(4)">下一關：HTTPS 加密 →</button>
+    </div>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="ez-stage" data-stage="4">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔒</div>
+      <div class="ez-bubble-text">
+        <strong>HTTP 像寄「明信片」，途人一望就睇到你的密碼；HTTPS 像寄「上鎖保險箱」，即使被截聽都只會見到亂碼！</strong>
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 試比較：你在免費 Wi-Fi 登入密碼時，黑客截聽會見到甚麼？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showHttp('http')">⚠️ 用 HTTP（無鎖頭）</button>
+        <button class="ez-btn primary" onclick="showHttp('https')">🔒 用 HTTPS（有鎖頭加密）</button>
+      </div>
+      <div id="httpOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：在網上銀行或學校系統輸入密碼時，為甚麼應確認網址以 <strong>https://</strong> 開頭？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG4(true)">HTTPS 會把傳輸中的資料加密，防止中途被竊聽及竄改</button>
+        <button class="ez-btn" onclick="ansG4(false)">HTTPS 會令電腦字體自動變大</button>
+      </div>
+      <div class="ez-fb" id="g4Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(3)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(5)">下一關：防釣魚與保安 →</button>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="ez-stage" data-stage="5">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🛡️</div>
+      <div class="ez-bubble-text">
+        <strong>資訊保安要「多層防護」，唔可以只靠一招！</strong><br>
+        • <strong>防火牆（Firewall）</strong>：把守大門，阻擋可疑連線。<br>
+        • <strong>雙重認證（2FA）</strong>：密碼以外再加手機驗證碼。<br>
+        • <strong>離線備份</strong>：中勒索軟件時仍能還原檔案！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 釣魚電郵偵探：下面哪一封是假冒學校的釣魚電郵？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="checkPhish('fake')">📧 「緊急！你的帳號 10 分鐘後被鎖，立即按此輸入密碼」</button>
+        <button class="ez-btn" onclick="checkPhish('real')">📧 「校務處通告：下週三陸運會時間表已上載內聯網」</button>
+      </div>
+      <div id="phishOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.93rem;">
+        點選上方電郵主旨檢查真偽！
+      </div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 小挑戰：即使電腦不幸感染勒索軟件令檔案全部被鎖，哪一項措施最能確保學校能恢復原有資料？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG5(true)">定期製作離線備份（Offline Backup）</button>
+        <button class="ez-btn" onclick="ansG5(false)">把螢幕亮度調低</button>
+      </div>
+      <div class="ez-fb" id="g5Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(4)">← 上一關</button>
+      <button class="ez-btn primary" onclick="goStep(6)">下一關：公開與私匙 →</button>
+    </div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="ez-stage" data-stage="6">
+    <div class="ez-bubble">
+      <div class="ez-mascot">🔑</div>
+      <div class="ez-bubble-text">
+        <strong>非對稱加密有一對拍檔鎖匙：公開密碼匙（公匙）＋ 私人密碼匙（私匙）！</strong><br>
+        想寄秘密文件給陳老師：用<strong>陳老師的公開密碼匙</strong>把箱子上鎖（加密），送到後<strong>只有陳老師的私人密碼匙</strong>先開到（解密）！
+      </div>
+    </div>
+    <div class="ez-visual-box">
+      <div class="ez-visual-title">🕹️ 記住口訣：加密與數碼簽署點樣用兩條鎖匙？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="showKey('enc')">🔒 傳輸保密（加密）</button>
+        <button class="ez-btn" onclick="showKey('sig')">✍️ 確認寄件人身分（數碼簽署）</button>
+      </div>
+      <div id="keyOut" style="margin-top:10px;padding:12px;border-radius:12px;background:#fff;border:1px solid #cbd5e1;font-size:0.94rem;"></div>
+    </div>
+    <div class="ez-game">
+      <div class="ez-game-q">🎯 最終挑戰：小明想發送一封<strong>只有小美能閱讀</strong>的加密訊息，小明應用哪一條密碼匙把訊息加密？</div>
+      <div class="ez-btn-row">
+        <button class="ez-btn" onclick="ansG6(true)">小美的公開密碼匙（收件人的公匙）</button>
+        <button class="ez-btn" onclick="ansG6(false)">小美的私人密碼匙</button>
+      </div>
+      <div class="ez-fb" id="g6Fb"></div>
+    </div>
+    <div class="ez-nav-foot">
+      <button class="ez-btn" onclick="goStep(5)">← 上一關</button>
+      <a class="ez-btn primary" href="chc.5.html" style="text-decoration:none;">回到 C5 資訊保安課題頁 →</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  const doneSteps = new Set();
+  function updateProgress(activeStep) {
+    document.getElementById("ezStarCount").textContent = `⭐ 已收集 ${doneSteps.size} / 6 顆星星`;
+    document.getElementById("ezBarFill").style.width = Math.max(16, Math.round((doneSteps.size / 6) * 100)) + "%";
+    if (activeStep) document.getElementById("ezProgressText").textContent = `第 ${activeStep} / 6 關`;
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-done", doneSteps.has(Number(btn.dataset.step))));
+  }
+  window.goStep = function(step) {
+    document.querySelectorAll(".ez-stage").forEach(el => el.classList.toggle("is-active", Number(el.dataset.stage) === step));
+    document.querySelectorAll(".ez-step-btn").forEach(btn => btn.classList.toggle("is-active", Number(btn.dataset.step) === step));
+    updateProgress(step);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  document.querySelectorAll(".ez-step-btn").forEach(btn => btn.addEventListener("click", () => goStep(Number(btn.dataset.step))));
+
+  function showFb(id, ok, msg, stepNum) {
+    const el = document.getElementById(id);
+    el.className = "ez-fb " + (ok ? "ok" : "err");
+    el.textContent = msg;
+    if (ok && stepNum) { doneSteps.add(stepNum); updateProgress(); }
+  }
+
+  const devs = {
+    ap: "<strong>📶 無線接達點（AP）</strong>：像 Wi-Fi 廣播塔，讓手機同平板以無線方式連入學校網絡。",
+    sw: "<strong>🔌 交換器（Switch）</strong>：像課室內的分線總機，按 MAC 位址把資料準確送去同一個區域網絡（LAN）內的電腦。",
+    rt: "<strong>🧭 路由器（Router）</strong>：像交通指揮官，連接不同網絡（例如學校內網連出互聯網）並選擇最佳傳送路徑。",
+    md: "<strong>☎️ 數據機（Modem）</strong>：負責把電腦數碼訊號與寬頻線路訊號互相轉換（調制與解調）。"
+  };
+  window.showDev = k => { document.getElementById("devOut").innerHTML = devs[k]; };
+  window.ansG1 = ok => showFb("g1Fb", ok, ok ? "🌟 正確！路由器負責連接不同網絡及為封包揀路！" : "💡 連接區域網絡去外部互聯網的裝置是「路由器（Router）」喔！", 1);
+
+  let dnsTimer = null;
+  window.playDnsAnim = function() {
+    clearTimeout(dnsTimer);
+    const out = document.getElementById("dnsOut");
+    out.innerHTML = "<strong>步驟 1/3：</strong>你在瀏覽器輸入網址 <code>www.edb.gov.hk</code>。";
+    dnsTimer = setTimeout(() => {
+      out.innerHTML += "<br><strong>步驟 2/3：</strong>瀏覽器向 <strong>DNS 伺服器（電話簿）</strong>查詢，取得 IP 位址 <code>202.128.227.10</code>。";
+      dnsTimer = setTimeout(() => {
+        out.innerHTML += "<br><strong>步驟 3/3：</strong><span class=\"ez-badge-ok\">✅ 連線成功！</span> 瀏覽器用 IP 位址直接向教育局網頁伺服器取得網頁畫面！";
+      }, 900);
+    }, 900);
+  };
+  window.ansG2 = ok => showFb("g2Fb", ok, ok ? "🌟 答啱了！DNS 負責把域名翻譯成 IP 位址！" : "💡 記住 DNS 像電話簿，負責把易記的域名查成 IP 位址！", 2);
+
+  let pktTimer = null;
+  window.playPacketAnim = function() {
+    clearTimeout(pktTimer);
+    const out = document.getElementById("pktOut");
+    out.innerHTML = "<strong>步驟 1/3：</strong>把相片切成 3 個封包：<code>[封包 1/3]</code>、<code>[封包 2/3]</code>、<code>[封包 3/3]</code>。";
+    pktTimer = setTimeout(() => {
+      out.innerHTML += "<br><strong>步驟 2/3：</strong>封包各自走不同路線避開擠塞，到達次序可能是 <code>[2/3] → [1/3] → [3/3]</code>。";
+      pktTimer = setTimeout(() => {
+        out.innerHTML += "<br><strong>步驟 3/3：</strong><span class=\"ez-badge-ok\">✅ 重組完成！</span> 接收端按編號排回 <code>1 → 2 → 3</code>，還原完整相片！";
+      }, 900);
+    }, 900);
+  };
+  window.ansG3 = ok => showFb("g3Fb", ok, ok ? "🌟 正確！封包標頭內的順序編號讓接收端可重新排好還原！" : "💡 每個封包都有順序編號，接收端就是靠編號重新砌回完整檔案！", 3);
+
+  window.showHttp = function(mode) {
+    document.getElementById("httpOut").innerHTML = mode === "http"
+      ? `<span class="ez-badge-err">⚠️ 明文暴露！</span> 黑客截獲內容：<code>user=s001&amp;pass=Abc12345</code>（密碼一清二楚！）`
+      : `<span class="ez-badge-ok">🔒 已加密保護！</span> 黑客截獲內容：<code>9f$k2@xQ!7vL#mP8...</code>（完全無法解讀！）`;
+  };
+  window.ansG4 = ok => showFb("g4Fb", ok, ok ? "🌟 正確！HTTPS 透過加密保障資料傳輸安全！" : "💡 HTTPS 的「S」代表安全（Secure），會把傳送中的資料加密！", 4);
+
+  window.checkPhish = function(kind) {
+    document.getElementById("phishOut").innerHTML = kind === "fake"
+      ? `<span class="ez-badge-err">🎣 這是釣魚電郵！</span> 刻意製造「10 分鐘鎖帳」恐慌，並誘騙你按連結輸入密碼！`
+      : `<span class="ez-badge-ok">✅ 正常通告</span> 沒有索取密碼或恐嚇字眼，亦可自行登入官方內聯網核實。`;
+  };
+  window.ansG5 = ok => showFb("g5Fb", ok, ok ? "🌟 完全正確！離線備份不會被勒索軟件同時加密，是最可靠的復原防線！" : "💡 檔案被勒索軟件鎖住後，只有事前做好的「離線備份」能還原資料！", 5);
+
+  window.showKey = function(mode) {
+    document.getElementById("keyOut").innerHTML = mode === "enc"
+      ? `<strong>🔒 傳輸保密：</strong>用<strong>收件人的公開密碼匙</strong>加密 → 只有<strong>收件人的私人密碼匙</strong>能解密。`
+      : `<strong>✍️ 數碼簽署：</strong>用<strong>寄件人的私人密碼匙</strong>簽署 → 收件人用<strong>寄件人的公開密碼匙</strong>驗證真偽。`;
+  };
+  window.ansG6 = ok => showFb("g6Fb", ok, ok ? "🏆 太棒了！全部 6 關通關成功！你已掌握網絡硬件、DNS、封包、HTTPS 與加密核心！" : "💡 小美的私人密碼匙只有小美自己有；小明要用「小美的公開密碼匙」加密，小美收到後才能用私匙解開！", 6);
+
+  window.addEventListener("load", () => {
+    showDev("rt"); showHttp("https"); showKey("enc"); updateProgress(1);
+  });
+})();
+</script>
+<script src="course_data.js?v=9"></script>
+<script src="assets/js/progress_store.js?v=3&manual=20261018"></script>
+<script src="assets/js/site_navigation.js?v=9&unified=20261203"></script>
+<script src="learning_data.js?v=15"></script>
+<script src="assets/js/lesson_companion.js?v=8&review=20261016"></script>
+</body>
+</html>

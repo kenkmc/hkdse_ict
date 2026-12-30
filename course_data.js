@@ -410,6 +410,15 @@ const courseData = [
                 tags: ["演算法", "流程圖", "追蹤表", "迴圈", "IF-ELSE", "二分搜尋", "輕鬆自學"]
             },
             {
+                id: "tool-network-security-lab",
+                title: "網絡與資訊保安輕鬆自學室",
+                file: "network_security_lab.html",
+                desc: "6 關全中文互動微課：網絡硬件分工、DNS 電話簿動畫、封包傳送重組、HTTPS 加密、防釣魚與公開／私人密碼匙",
+                type: "tool",
+                syllabusRef: "Core C · 網絡與資訊保安",
+                tags: ["網絡", "DNS", "IP", "封包", "HTTPS", "防火牆", "加密", "輕鬆自學"]
+            },
+            {
                 id: "tool-sql-simulator",
                 title: "SQL 互動學習平台",
                 file: "db_simulator.html",
